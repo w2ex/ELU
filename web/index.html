@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ELU — démo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="barre">
+    <div class="marque">ELU <span class="version">démo</span></div>
+    <div class="tour" id="tour" hidden></div>
+  </header>
+
+  <section class="jauges" id="jauges" aria-label="Indicateurs" hidden></section>
+
+  <main id="scene">
+    <!-- Écran d'accueil -->
+    <article class="carte accueil" id="ecran-accueil">
+      <h1>Présidentielle 2027</h1>
+      <p>Vous êtes candidat. Pendant <strong>50 tours</strong>, vous trancherez des dossiers tirés des programmes et déclarations des candidats déclarés.</p>
+      <p>Six indicateurs partent de 50. Si l'un d'eux tombe à <strong>0</strong>, votre campagne s'arrête.</p>
+      <p class="discret">L'auteur de chaque mesure n'est révélé qu'après votre décision. Les effets sont des estimations simplifiées, discutables, et ne constituent pas une évaluation des programmes.</p>
+      <fieldset class="difficulte">
+        <legend>Difficulté</legend>
+        <label><input type="radio" name="diff" value="2" checked> Découverte <span class="discret">(1 unité = 2 points)</span></label>
+        <label><input type="radio" name="diff" value="3"> Normale <span class="discret">(3 points)</span></label>
+        <label><input type="radio" name="diff" value="4"> Exigeante <span class="discret">(4 points)</span></label>
+      </fieldset>
+      <button class="bouton principal" id="commencer">Commencer la campagne</button>
+    </article>
+
+    <!-- Dossier en cours -->
+    <article class="carte dossier" id="ecran-dossier" hidden>
+      <div class="etiquette" id="d-theme"></div>
+      <h2 id="d-titre"></h2>
+      <ol class="fil" id="d-fil" aria-label="Réponses déjà données"></ol>
+      <p class="question" id="d-question"></p>
+      <div class="reponses" id="d-reponses"></div>
+    </article>
+
+    <!-- Détail de la décision : affiché pendant l'animation des jauges -->
+    <article class="carte mesure" id="ecran-mesure" hidden aria-live="polite">
+      <div class="etiquette" id="m-etiquette"></div>
+      <h2 id="m-titre"></h2>
+      <div id="m-contenu"></div>
+      <button class="bouton principal" id="m-suivant" type="button">Dossier suivant</button>
+    </article>
+
+    <!-- Fin de partie -->
+    <article class="carte fin" id="ecran-fin" hidden>
+      <h1 id="f-titre"></h1>
+      <p id="f-texte"></p>
+      <ul class="effets" id="f-valeurs"></ul>
+      <details>
+        <summary>Revoir vos décisions</summary>
+        <ol class="historique" id="f-historique"></ol>
+      </details>
+      <button class="bouton principal" id="rejouer">Nouvelle partie</button>
+    </article>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

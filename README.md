@@ -13,7 +13,25 @@ Le joueur incarne un candidat. À chaque tour, le jeu lui propose une mesure iss
 | `securite_defense` | Sécurité intérieure, ordre public, capacité militaire, souveraineté |
 | `environnement` | Émissions, biodiversité, pollutions, ressources |
 
-Ce dépôt contient le corpus de mesures, leur notation et les outils qui servent à les produire. Il ne contient pas le moteur du jeu.
+Ce dépôt contient le corpus de mesures, leur notation, les outils qui servent à les produire et une première démo jouable.
+
+## Démo
+
+Ouvrir `web/index.html` dans un navigateur (aucun serveur nécessaire).
+
+- 50 tours ; à chaque tour, un **dossier** tiré au hasard parmi les 213 de `data/dossiers.json`.
+- Un dossier est un arbre de questions binaires : la racine est un oui/non, les nœuds intermédiaires sont des choix entre deux options, les feuilles sont des mesures. Répondre « non » applique l'inverse de l'effet moyen des feuilles situées sous la question.
+- Les six indicateurs partent de 50 ; la partie est perdue dès que l'un d'eux atteint 0 (ils plafonnent à 100).
+- La difficulté fixe la valeur d'une unité d'impact : 2, 3 ou 4 points.
+- Le nom des candidats n'apparaît jamais pendant la décision. Une fois le dossier tranché, une carte révèle la ou les mesures retenues (candidat, parti, statut, chiffrage, justification des effets, lien vers la source), ou, en cas de statu quo, les mesures écartées. Les jauges s'animent en même temps.
+
+Après toute modification de `data/dossiers.json` ou `data/impacts_mesures.csv`, régénérer les données du jeu :
+
+```sh
+python3 outils/build_data.py   # écrit web/data.js
+```
+
+Fichiers : `web/engine.js` (logique du jeu, sans DOM), `web/app.js` (interface), `web/style.css`.
 
 ## Contenu
 
@@ -22,8 +40,12 @@ data/
   mesures_candidats.csv       Corpus des mesures, avec leurs sources
   matrice_themes.csv          Intensités par défaut de chaque indicateur, par thème
   impacts_mesures_passe1.csv  Première passe de notation des impacts
-  impacts_mesures.csv         Notation retenue (deuxième passe)
+  impacts_mesures.csv         Notation retenue (deuxième passe, à l'aveugle)
+  dossiers.json               Mesures regroupées en arbres de décision (213 dossiers)
+  dossiers_a_relire.md        Fiche de relecture des dossiers à plusieurs feuilles
+web/                          Démo jouable (voir ci-dessus)
 outils/
+  build_data.py               Génère web/data.js pour la démo
   merge.py                    Fusion et contrôle qualité des CSV par candidat
   consignes_aveugle.md        Consignes de notation à l'aveugle des impacts
 ```

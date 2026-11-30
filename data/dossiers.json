@@ -1,0 +1,6300 @@
+[
+ {
+  "id": "D001",
+  "titre": "Pesticides",
+  "theme": "Agriculture",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il réduire l'usage des pesticides ?",
+   "oui": {
+    "type": "choix",
+    "question": "À quel rythme ?",
+    "options": [
+     {
+      "libelle": "Progressivement",
+      "suite": {
+       "type": "choix",
+       "question": "Avec quel objectif ?",
+       "options": [
+        {
+         "libelle": "Réduire de moitié d'ici 2030",
+         "suite": {
+          "feuille": {
+           "libelle": "Réduire de moitié l'usage des produits phytosanitaires d'ici 2030",
+           "mesures": [
+            "M325"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "Sortir d'ici 2050",
+         "suite": {
+          "feuille": {
+           "libelle": "Sortir des pesticides de synthèse et des engrais azotés d'ici 2050",
+           "mesures": [
+            "M284"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "libelle": "Immédiatement",
+      "suite": {
+       "feuille": {
+        "libelle": "Interdire tout de suite glyphosate et néonicotinoïdes, importations comprises",
+        "mesures": [
+         "M056"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D002",
+  "titre": "Principe de précaution",
+  "theme": "Agriculture",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il retirer le principe de précaution de la Constitution et de la Charte de l'environnement ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Retirer le principe de précaution de la Constitution",
+     "mesures": [
+      "M208"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D003",
+  "titre": "Importations agricoles",
+  "theme": "Agriculture",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il interdire l'importation de produits agricoles interdits de production en France ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Interdire l'importation de produits agricoles interdits de production en France",
+     "mesures": [
+      "M209"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D004",
+  "titre": "Retenues d'eau agricoles",
+  "theme": "Agriculture",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il modifier les règles sur les retenues d'eau agricoles ?",
+   "oui": {
+    "type": "choix",
+    "question": "Dans quel sens ?",
+    "options": [
+     {
+      "libelle": "Les suspendre",
+      "suite": {
+       "feuille": {
+        "libelle": "Décréter un moratoire sur les projets de mégabassines",
+        "mesures": [
+         "M285"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Les faciliter",
+      "suite": {
+       "feuille": {
+        "libelle": "Autoriser les retenues d'eau décidées localement et les nouvelles techniques génomiques",
+        "mesures": [
+         "M088"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D005",
+  "titre": "Cotisations sociales agricoles",
+  "theme": "Agriculture",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il supprimer les cotisations sociales agricoles ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Supprimer les cotisations sociales agricoles",
+     "mesures": [
+      "M367"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D006",
+  "titre": "Prix planchers agricoles",
+  "theme": "Agriculture",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il instaurer des prix planchers pour les produits agricoles ?",
+   "oui": {
+    "type": "choix",
+    "question": "Sous quelle forme ?",
+    "options": [
+     {
+      "libelle": "Indexés sur les coûts",
+      "suite": {
+       "feuille": {
+        "libelle": "Prix planchers indexés sur les coûts de production",
+        "mesures": [
+         "M178"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Avec un encadrement des élevages",
+      "suite": {
+       "feuille": {
+        "libelle": "Prix planchers et interdiction des fermes-usines",
+        "mesures": [
+         "M055"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D007",
+  "titre": "Accords de libre-échange",
+  "theme": "Agriculture",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il s'opposer aux accords de libre-échange comme le CETA ou le Mercosur ?",
+   "oui": {
+    "type": "choix",
+    "question": "Jusqu'où ?",
+    "options": [
+     {
+      "libelle": "Accords en attente",
+      "suite": {
+       "feuille": {
+        "libelle": "Refuser de ratifier les accords en attente, dont le Mercosur",
+        "mesures": [
+         "M269",
+         "M300"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Accords en vigueur aussi",
+      "suite": {
+       "feuille": {
+        "libelle": "Dénoncer les accords de libre-échange, dont le CETA et le Mercosur",
+        "mesures": [
+         "M365"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D008",
+  "titre": "Transition vers le bio",
+  "theme": "Agriculture",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il créer un « revenu de transition » pour accompagner les agriculteurs vers le bio ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Créer un « revenu de transition » pour accompagner les agriculteurs vers le bio",
+     "mesures": [
+      "M118"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D009",
+  "titre": "Politique agricole commune",
+  "theme": "Agriculture",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il sortir de la PAC au profit de primes nationales avec prix garantis ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Sortir de la PAC au profit de primes nationales avec prix garantis",
+     "mesures": [
+      "M366"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D010",
+  "titre": "Effectifs de la fonction publique",
+  "theme": "Budget et dette",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il réduire le nombre d'emplois publics ?",
+   "oui": {
+    "type": "choix",
+    "question": "Dans quelle proportion ?",
+    "options": [
+     {
+      "libelle": "Jusqu'à 250 000 postes",
+      "suite": {
+       "type": "choix",
+       "question": "Combien de postes ?",
+       "options": [
+        {
+         "libelle": "100 000",
+         "suite": {
+          "feuille": {
+           "libelle": "Supprimer 100 000 postes dans l'État et les collectivités, sans licenciement",
+           "mesures": [
+            "M151"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "250 000",
+         "suite": {
+          "feuille": {
+           "libelle": "Supprimer 250 000 postes de fonctionnaires sur le quinquennat",
+           "mesures": [
+            "M122"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "libelle": "400 000 postes ou plus",
+      "suite": {
+       "type": "choix",
+       "question": "Combien de postes ?",
+       "options": [
+        {
+         "libelle": "Environ 400 000",
+         "suite": {
+          "feuille": {
+           "libelle": "Environ 400 000 postes en moins d'ici 2032, par non-remplacement ou réaffectation",
+           "mesures": [
+            "M063",
+            "M183"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "800 000",
+         "suite": {
+          "feuille": {
+           "libelle": "Ne pas remplacer 800 000 départs de fonctionnaires sur le quinquennat",
+           "mesures": [
+            "M231"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D011",
+  "titre": "Plan d'économies budgétaires",
+  "theme": "Budget et dette",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il fixer un objectif chiffré de baisse des dépenses publiques ?",
+   "oui": {
+    "type": "choix",
+    "question": "Quelle ampleur ?",
+    "options": [
+     {
+      "libelle": "Jusqu'à 140 Md€",
+      "suite": {
+       "type": "choix",
+       "question": "Quel montant ?",
+       "options": [
+        {
+         "libelle": "100 Md€",
+         "suite": {
+          "feuille": {
+           "libelle": "Supprimer 100 milliards d'euros de dépenses de l'État",
+           "mesures": [
+            "M361"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "140 Md€",
+         "suite": {
+          "feuille": {
+           "libelle": "Réaliser 140 milliards d'euros d'économies nettes d'ici 2032",
+           "mesures": [
+            "M001"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "libelle": "Plus de 140 Md€",
+      "suite": {
+       "type": "choix",
+       "question": "Quel montant ?",
+       "options": [
+        {
+         "libelle": "Environ 200 Md€",
+         "suite": {
+          "feuille": {
+           "libelle": "Réaliser 197 Md€ d'économies sur le quinquennat, sans impôt nouveau",
+           "mesures": [
+            "M181"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "Plus de 250 Md€",
+         "suite": {
+          "type": "choix",
+          "question": "Selon quel calendrier ?",
+          "options": [
+           {
+            "libelle": "Une baisse globale",
+            "suite": {
+             "feuille": {
+              "libelle": "Baisser de 280 milliards d'euros les dépenses publiques",
+              "mesures": [
+               "M230"
+              ]
+             }
+            }
+           },
+           {
+            "libelle": "Une montée progressive",
+            "suite": {
+             "feuille": {
+              "libelle": "80 Md€ d'économies la première année, 200 à 300 Md€ par an en fin de mandat",
+              "mesures": [
+               "M061"
+              ]
+             }
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D012",
+  "titre": "Objectif de déficit public",
+  "theme": "Budget et dette",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il fixer un objectif de réduction du déficit public ?",
+   "oui": {
+    "type": "choix",
+    "question": "Quel objectif ?",
+    "options": [
+     {
+      "libelle": "Un plafond de déficit",
+      "suite": {
+       "type": "choix",
+       "question": "Quel plafond ?",
+       "options": [
+        {
+         "libelle": "3 % du PIB",
+         "suite": {
+          "feuille": {
+           "libelle": "Ramener le déficit public à 3 % du PIB vers 2030-2032",
+           "mesures": [
+            "M307",
+            "M003"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "2,5 % du PIB",
+         "suite": {
+          "feuille": {
+           "libelle": "Ramener le déficit public sous 2,5 % du PIB d'ici la fin du quinquennat",
+           "mesures": [
+            "M123"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "libelle": "L'équilibre",
+      "suite": {
+       "feuille": {
+        "libelle": "Atteindre l'équilibre des comptes publics en 2037",
+        "mesures": [
+         "M152"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D013",
+  "titre": "Austérité budgétaire",
+  "theme": "Budget et dette",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il refuser une politique d'austérité justifiée par la dette publique ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Refuser l'austérité justifiée par la dette publique",
+     "mesures": [
+      "M348"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D014",
+  "titre": "Rôle de la BCE",
+  "theme": "Budget et dette",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il demander à la BCE de reprendre ses rachats de dette publique et de réformer ses statuts ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Demander à la BCE de racheter de la dette publique et réformer ses statuts",
+     "mesures": [
+      "M053"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D015",
+  "titre": "Règle d'or budgétaire",
+  "theme": "Budget et dette",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il inscrire une règle d'or budgétaire dans la Constitution par référendum ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Inscrire par référendum une règle d'or limitant le déficit public",
+     "mesures": [
+      "M002",
+      "M182",
+      "M153"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D016",
+  "titre": "Budget de la culture",
+  "theme": "Culture et société",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il porter les dépenses publiques consacrées à la culture à 1 % du PIB par an ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Porter les dépenses publiques consacrées à la culture à 1 % du PIB par an",
+     "mesures": [
+      "M060"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D017",
+  "titre": "Statut des artistes",
+  "theme": "Culture et société",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il créer un statut des artistes garantissant un revenu de 1 000 euros par mois ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Créer un statut des artistes garantissant un revenu de 1 000 euros par mois",
+     "mesures": [
+      "M329"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D018",
+  "titre": "Fin de vie",
+  "theme": "Culture et société",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il légaliser une aide active à mourir ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Légaliser l'aide à mourir avec garde-fous, en garantissant les soins palliatifs",
+     "mesures": [
+      "M351",
+      "M288"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D019",
+  "titre": "Contenus générés par IA",
+  "theme": "Culture et société",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il taxer à l'acte les contenus culturels générés par IA pour financer la création humaine ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Taxer les contenus culturels générés par IA pour financer la création",
+     "mesures": [
+      "M330"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D020",
+  "titre": "Port du voile",
+  "theme": "Culture et société",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il étendre l'interdiction du port du voile ?",
+   "oui": {
+    "type": "choix",
+    "question": "Dans quel périmètre ?",
+    "options": [
+     {
+      "libelle": "À l'université",
+      "suite": {
+       "feuille": {
+        "libelle": "Interdire le port du voile à l'université",
+        "mesures": [
+         "M083"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Dans tout l'espace public",
+      "suite": {
+       "feuille": {
+        "libelle": "Interdire le port du voile islamique dans l'espace public, par référendum",
+        "mesures": [
+         "M027"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D021",
+  "titre": "Service national",
+  "theme": "Culture et société",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il créer un service national pour les jeunes ?",
+   "oui": {
+    "type": "choix",
+    "question": "Pour qui ?",
+    "options": [
+     {
+      "libelle": "Une partie des jeunes",
+      "suite": {
+       "feuille": {
+        "libelle": "Service national d'environ 600 000 jeunes par an, militaire ou civil",
+        "mesures": [
+         "M144"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Tous les jeunes, obligatoirement",
+      "suite": {
+       "type": "choix",
+       "question": "Quelle durée ?",
+       "options": [
+        {
+         "libelle": "Courte",
+         "suite": {
+          "type": "choix",
+          "question": "Combien de temps ?",
+          "options": [
+           {
+            "libelle": "Un mois",
+            "suite": {
+             "feuille": {
+              "libelle": "Un mois d'engagement civique obligatoire avant 25 ans",
+              "mesures": [
+               "M180"
+              ]
+             }
+            }
+           },
+           {
+            "libelle": "Trois mois",
+            "suite": {
+             "feuille": {
+              "libelle": "Service national civique obligatoire de trois mois à 18 ans",
+              "mesures": [
+               "M370"
+              ]
+             }
+            }
+           }
+          ]
+         }
+        },
+        {
+         "libelle": "Longue",
+         "suite": {
+          "type": "choix",
+          "question": "Sous quelle forme ?",
+          "options": [
+           {
+            "libelle": "Service civique",
+            "suite": {
+             "feuille": {
+              "libelle": "Service civique obligatoire de dix mois",
+              "mesures": [
+               "M107"
+              ]
+             }
+            }
+           },
+           {
+            "libelle": "Conscription écologique",
+            "suite": {
+             "feuille": {
+              "libelle": "Conscription citoyenne écologique obligatoire de neuf mois, rémunérée",
+              "mesures": [
+               "M047"
+              ]
+             }
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D022",
+  "titre": "Audiovisuel public",
+  "theme": "Culture et société",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il modifier le statut ou le financement de l'audiovisuel public ?",
+   "oui": {
+    "type": "choix",
+    "question": "Dans quel sens ?",
+    "options": [
+     {
+      "libelle": "Garantir son financement",
+      "suite": {
+       "feuille": {
+        "libelle": "Garantir un financement pluriannuel à France Télévisions et Radio France",
+        "mesures": [
+         "M270"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Le privatiser",
+      "suite": {
+       "feuille": {
+        "libelle": "Privatiser l'audiovisuel public",
+        "mesures": [
+         "M238"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D023",
+  "titre": "Colonies de vacances",
+  "theme": "Culture et société",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il garantir à chaque enfant de partir au moins une fois en séjour collectif (colonie de vacances) ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Garantir à chaque enfant au moins un séjour collectif",
+     "mesures": [
+      "M106"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D024",
+  "titre": "Soutien à l'Ukraine",
+  "theme": "Défense",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il modifier le soutien de la France à l'Ukraine ?",
+   "oui": {
+    "type": "choix",
+    "question": "Dans quelle direction ?",
+    "options": [
+     {
+      "libelle": "Renforcer l'aide militaire",
+      "suite": {
+       "type": "choix",
+       "question": "Avec quels moyens ?",
+       "options": [
+        {
+         "libelle": "Défense aérienne",
+         "suite": {
+          "feuille": {
+           "libelle": "Augmenter l'aide militaire et contribuer à protéger le ciel ukrainien",
+           "mesures": [
+            "M120"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "Défense aérienne et frappe",
+         "suite": {
+          "feuille": {
+           "libelle": "Fournir des capacités de frappe à longue portée et de défense antiaérienne",
+           "mesures": [
+            "M298"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "libelle": "Négocier la paix",
+      "suite": {
+       "feuille": {
+        "libelle": "Négocier la paix contre la neutralité de l'Ukraine hors de l'OTAN et de l'UE",
+        "mesures": [
+         "M364"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D025",
+  "titre": "Haut conseil militaire européen",
+  "theme": "Défense",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il créer un haut conseil militaire intégré rattaché au Conseil européen ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Créer un haut conseil militaire intégré rattaché au Conseil européen",
+     "mesures": [
+      "M299"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D026",
+  "titre": "Place dans l'OTAN",
+  "theme": "Défense",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il modifier la place de la France dans l'OTAN ?",
+   "oui": {
+    "type": "choix",
+    "question": "Jusqu'où ?",
+    "options": [
+     {
+      "libelle": "Quitter le commandement intégré",
+      "suite": {
+       "feuille": {
+        "libelle": "Sortir du commandement intégré de l'OTAN",
+        "mesures": [
+         "M368"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Quitter l'OTAN",
+      "suite": {
+       "type": "choix",
+       "question": "Selon quel calendrier ?",
+       "options": [
+        {
+         "libelle": "En une fois",
+         "suite": {
+          "feuille": {
+           "libelle": "Faire sortir la France de l'OTAN",
+           "mesures": [
+            "M266"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "Par étapes",
+         "suite": {
+          "feuille": {
+           "libelle": "Quitter le commandement intégré, puis l'organisation par étapes",
+           "mesures": [
+            "M051"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D027",
+  "titre": "Avoirs russes",
+  "theme": "Défense",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il saisir les avoirs publics russes pour financer l'aide à l'Ukraine ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Saisir les avoirs publics russes pour financer l'aide à l'Ukraine",
+     "mesures": [
+      "M112"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D028",
+  "titre": "Budget des armées",
+  "theme": "Défense",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il modifier la trajectoire du budget des armées ?",
+   "oui": {
+    "type": "choix",
+    "question": "Dans quel sens ?",
+    "options": [
+     {
+      "libelle": "Le geler",
+      "suite": {
+       "feuille": {
+        "libelle": "Geler le budget des armées et ne pas l'augmenter",
+        "mesures": [
+         "M267",
+         "M347"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "L'augmenter",
+      "suite": {
+       "feuille": {
+        "libelle": "Porter le budget de la défense à 2,5 % du PIB",
+        "mesures": [
+         "M369"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D029",
+  "titre": "Dissuasion nucléaire et Europe",
+  "theme": "Défense",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il étendre le parapluie nucléaire français à la protection de l'Europe ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Étendre le parapluie nucléaire français à la protection de l'Europe",
+     "mesures": [
+      "M171"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D030",
+  "titre": "Droit de veto dans l'UE",
+  "theme": "Europe et international",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il supprimer le droit de veto des États au sein de l'Union européenne ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Supprimer le droit de veto des États au sein de l'Union européenne",
+     "mesures": [
+      "M113"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D031",
+  "titre": "Primauté du droit national",
+  "theme": "Europe et international",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il affirmer la primauté du droit national sur le droit européen en matière migratoire ?",
+   "oui": {
+    "type": "choix",
+    "question": "Jusqu'où ?",
+    "options": [
+     {
+      "libelle": "Sans sortir de la CEDH",
+      "suite": {
+       "type": "choix",
+       "question": "Par quelle voie ?",
+       "options": [
+        {
+         "libelle": "Par la loi",
+         "suite": {
+          "feuille": {
+           "libelle": "Faire primer le droit français en matière d'immigration et de sécurité",
+           "mesures": [
+            "M197"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "Par référendum",
+         "suite": {
+          "feuille": {
+           "libelle": "Affirmer par référendum la primauté du droit national en matière migratoire",
+           "mesures": [
+            "M025"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "libelle": "Quitte à sortir de la CEDH",
+      "suite": {
+       "feuille": {
+        "libelle": "Primauté sur la CEDH et la CJUE en matière migratoire, quitte à sortir de la CEDH",
+        "mesures": [
+         "M077"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D032",
+  "titre": "Appartenance à l'Union européenne",
+  "theme": "Europe et international",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il se prononcer sur l'appartenance de la France à l'Union européenne ?",
+   "oui": {
+    "type": "choix",
+    "question": "Quelle position ?",
+    "options": [
+     {
+      "libelle": "Rester dans l'UE",
+      "suite": {
+       "feuille": {
+        "libelle": "Écarter toute sortie de l'Union européenne",
+        "mesures": [
+         "M349"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Sortir de l'UE",
+      "suite": {
+       "feuille": {
+        "libelle": "Sortir de l'Union européenne",
+        "mesures": [
+         "M362"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D033",
+  "titre": "Démocratisation de l'UE",
+  "theme": "Europe et international",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il négocier un traité de démocratisation de l'Union européenne fondé sur la subsidiarité ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Négocier un traité de démocratisation de l'UE fondé sur la subsidiarité",
+     "mesures": [
+      "M078"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D034",
+  "titre": "Contribution au budget de l'UE",
+  "theme": "Europe et international",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il réduire fortement la contribution de la France au budget de l'Union européenne ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Réduire fortement la contribution de la France au budget de l'Union européenne",
+     "mesures": [
+      "M004"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D035",
+  "titre": "Préférence dans la commande publique",
+  "theme": "Europe et international",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il réserver une part de la commande publique à certaines productions ?",
+   "oui": {
+    "type": "choix",
+    "question": "À quelle échelle ?",
+    "options": [
+     {
+      "libelle": "Européenne",
+      "suite": {
+       "feuille": {
+        "libelle": "Adopter un « Buy European Act » pour la commande publique",
+        "mesures": [
+         "M328"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Nationale",
+      "suite": {
+       "feuille": {
+        "libelle": "Réserver 60 % de la commande publique aux produits fabriqués en France",
+        "mesures": [
+         "M260"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D036",
+  "titre": "Emprunt européen",
+  "theme": "Europe et international",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il lancer un grand emprunt européen ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Lancer un grand emprunt européen",
+     "mesures": [
+      "M114"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D037",
+  "titre": "Règles budgétaires européennes",
+  "theme": "Europe et international",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il ne plus appliquer certaines règles européennes et suspendre la règle des 3 % de déficit ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Ne plus appliquer certaines règles européennes et suspendre la règle des 3 %",
+     "mesures": [
+      "M052"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D038",
+  "titre": "Produits des territoires occupés",
+  "theme": "Europe et international",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il interdire l'importation de tout produit provenant des territoires palestiniens occupés ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Interdire l'importation des produits des territoires palestiniens occupés",
+     "mesures": [
+      "M268"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D039",
+  "titre": "Aide publique au développement",
+  "theme": "Europe et international",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il supprimer l'aide publique au développement et l'Agence française de développement ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Supprimer l'aide publique au développement et l'AFD",
+     "mesures": [
+      "M239"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D040",
+  "titre": "Bouclier antimissile européen",
+  "theme": "Europe et international",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il construire un bouclier européen antimissile et antidrone avec une coalition de pays volontaires ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Bouclier européen antimissile et antidrone avec des pays volontaires",
+     "mesures": [
+      "M172"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D041",
+  "titre": "Équipements militaires européens",
+  "theme": "Europe et international",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il consacrer au moins 1 % du PIB des pays de l'UE à des équipements militaires fabriqués en Europe ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Consacrer 1 % du PIB de l'UE à des équipements militaires européens",
+     "mesures": [
+      "M145"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D042",
+  "titre": "Collecte de la TVA",
+  "theme": "Fiscalité",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il instaurer un prélèvement de la TVA à la source ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Instaurer un prélèvement de la TVA à la source",
+     "mesures": [
+      "M009"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D043",
+  "titre": "Impôt sur la fortune",
+  "theme": "Fiscalité",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il modifier l'impôt sur la fortune immobilière (IFI) ?",
+   "oui": {
+    "type": "choix",
+    "question": "Dans quel sens ?",
+    "options": [
+     {
+      "libelle": "Le supprimer",
+      "suite": {
+       "feuille": {
+        "libelle": "Supprimer l'impôt sur la fortune immobilière",
+        "mesures": [
+         "M229"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Le remplacer",
+      "suite": {
+       "type": "choix",
+       "question": "Par quel impôt ?",
+       "options": [
+        {
+         "libelle": "Un impôt sur la fortune financière",
+         "suite": {
+          "feuille": {
+           "libelle": "Créer un impôt sur la fortune financière pour les plus aisés",
+           "mesures": [
+            "M008"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "Un ISF rétabli",
+         "suite": {
+          "type": "choix",
+          "question": "Sous quelle forme ?",
+          "options": [
+           {
+            "libelle": "ISF classique",
+            "suite": {
+             "feuille": {
+              "libelle": "Rétablir l'ISF, avec un barème proche de celui de 2016",
+              "mesures": [
+               "M303",
+               "M263"
+              ]
+             }
+            }
+           },
+           {
+            "libelle": "ISF avec volet climatique",
+            "suite": {
+             "feuille": {
+              "libelle": "Rétablir l'ISF en lui ajoutant une composante climatique",
+              "mesures": [
+               "M272",
+               "M034"
+              ]
+             }
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D044",
+  "titre": "Droits de succession",
+  "theme": "Fiscalité",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il modifier les droits de succession ?",
+   "oui": {
+    "type": "choix",
+    "question": "Dans quel sens ?",
+    "options": [
+     {
+      "libelle": "Les alourdir",
+      "suite": {
+       "type": "choix",
+       "question": "Sur quel périmètre ?",
+       "options": [
+        {
+         "libelle": "Les très gros héritages",
+         "suite": {
+          "type": "choix",
+          "question": "Comment ?",
+          "options": [
+           {
+            "libelle": "Nouvelles tranches",
+            "suite": {
+             "feuille": {
+              "libelle": "Créer deux tranches au-delà de 4 M€ et de 13 M€",
+              "mesures": [
+               "M273"
+              ]
+             }
+            }
+           },
+           {
+            "libelle": "Réforme des exonérations",
+            "suite": {
+             "feuille": {
+              "libelle": "Alourdir la taxation des gros héritages et réformer l'exonération des entreprises",
+              "mesures": [
+               "M102"
+              ]
+             }
+            }
+           }
+          ]
+         }
+        },
+        {
+         "libelle": "L'ensemble du barème",
+         "suite": {
+          "type": "choix",
+          "question": "Comment ?",
+          "options": [
+           {
+            "libelle": "Avec exonération des donations",
+            "suite": {
+             "feuille": {
+              "libelle": "Renforcer l'imposition des successions et exonérer les donations",
+              "mesures": [
+               "M304"
+              ]
+             }
+            }
+           },
+           {
+            "libelle": "Avec plafond et franchise",
+            "suite": {
+             "feuille": {
+              "libelle": "Plafonner l'héritage à 12 M€ et exonérer les successions sous 150 000 €",
+              "mesures": [
+               "M036"
+              ]
+             }
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     },
+     {
+      "libelle": "Les supprimer",
+      "suite": {
+       "feuille": {
+        "libelle": "Supprimer les droits de succession",
+        "mesures": [
+         "M228"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D045",
+  "titre": "Avenir de la CSG",
+  "theme": "Fiscalité",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il réformer la CSG ?",
+   "oui": {
+    "type": "choix",
+    "question": "Dans quel sens ?",
+    "options": [
+     {
+      "libelle": "L'étendre",
+      "suite": {
+       "feuille": {
+        "libelle": "Transférer plus de 200 Md€ de cotisations vers une CSG à taux unique",
+        "mesures": [
+         "M305"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "La supprimer",
+      "suite": {
+       "feuille": {
+        "libelle": "Supprimer la CSG",
+        "mesures": [
+         "M226"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D046",
+  "titre": "Très hauts patrimoines",
+  "theme": "Fiscalité",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il taxer spécifiquement les patrimoines de plus de 100 M€ ?",
+   "oui": {
+    "type": "choix",
+    "question": "Sous quelle forme ?",
+    "options": [
+     {
+      "libelle": "Un impôt annuel",
+      "suite": {
+       "feuille": {
+        "libelle": "Impôt minimum de 2 % par an sur les patrimoines de plus de 100 M€",
+        "mesures": [
+         "M271"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Une contribution unique",
+      "suite": {
+       "feuille": {
+        "libelle": "Contribution exceptionnelle unique de 5 % sur les patrimoines de plus de 100 M€",
+        "mesures": [
+         "M091"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D047",
+  "titre": "Impôts de production",
+  "theme": "Fiscalité",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il baisser les impôts de production ?",
+   "oui": {
+    "type": "choix",
+    "question": "Dans quelle mesure ?",
+    "options": [
+     {
+      "libelle": "En partie",
+      "suite": {
+       "type": "choix",
+       "question": "Comment ?",
+       "options": [
+        {
+         "libelle": "Cibler certains impôts",
+         "suite": {
+          "type": "choix",
+          "question": "Lesquels ?",
+          "options": [
+           {
+            "libelle": "Sans précision",
+            "suite": {
+             "feuille": {
+              "libelle": "Supprimer une partie des impôts de production",
+              "mesures": [
+               "M184"
+              ]
+             }
+            }
+           },
+           {
+            "libelle": "La C3S",
+            "suite": {
+             "feuille": {
+              "libelle": "Supprimer la C3S et ramener les impôts de production à 1 % du PIB",
+              "mesures": [
+               "M070"
+              ]
+             }
+            }
+           }
+          ]
+         }
+        },
+        {
+         "libelle": "Contre moins d'aides",
+         "suite": {
+          "feuille": {
+           "libelle": "Baisser de 50 Md€ les impôts de production en réduisant les aides aux entreprises",
+           "mesures": [
+            "M125"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "libelle": "Entièrement",
+      "suite": {
+       "feuille": {
+        "libelle": "Supprimer les impôts de production",
+        "mesures": [
+         "M306"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D048",
+  "titre": "Stabilité fiscale",
+  "theme": "Fiscalité",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il s'engager à ne pas alourdir les impôts pendant le quinquennat ?",
+   "oui": {
+    "type": "choix",
+    "question": "Quel engagement ?",
+    "options": [
+     {
+      "libelle": "Aucun nouvel impôt",
+      "suite": {
+       "feuille": {
+        "libelle": "Ne créer aucun nouvel impôt pendant le quinquennat",
+        "mesures": [
+         "M124"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Aucune hausse d'impôts",
+      "suite": {
+       "feuille": {
+        "libelle": "Ne procéder à aucune hausse d'impôts pendant le quinquennat",
+        "mesures": [
+         "M155"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D049",
+  "titre": "Barème de l'impôt sur le revenu",
+  "theme": "Fiscalité",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il passer l'impôt sur le revenu de 5 à 14 tranches pour le rendre plus progressif ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Passer l'impôt sur le revenu de 5 à 14 tranches",
+     "mesures": [
+      "M033"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D050",
+  "titre": "Taxe sur le kérosène",
+  "theme": "Fiscalité",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il supprimer l'exonération de taxe sur le kérosène pour les vols intérieurs ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Supprimer l'exonération de taxe sur le kérosène pour les vols intérieurs",
+     "mesures": [
+      "M100"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D051",
+  "titre": "Profits exceptionnels des entreprises",
+  "theme": "Fiscalité",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il prélever les profits exceptionnels de certaines entreprises ?",
+   "oui": {
+    "type": "choix",
+    "question": "Lesquels ?",
+    "options": [
+     {
+      "libelle": "Les superprofits",
+      "suite": {
+       "feuille": {
+        "libelle": "Taxer les superprofits des entreprises",
+        "mesures": [
+         "M011"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Les profits liés à la guerre",
+      "suite": {
+       "feuille": {
+        "libelle": "Confisquer les bénéfices liés à la guerre pour financer hôpitaux et écoles",
+        "mesures": [
+         "M340"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D052",
+  "titre": "Impôt sur les sociétés",
+  "theme": "Fiscalité",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il baisser l'impôt sur les sociétés ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Baisser l'impôt sur les sociétés",
+     "mesures": [
+      "M010"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D053",
+  "titre": "Imposition des revenus du capital",
+  "theme": "Fiscalité",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il supprimer la flat tax et imposer les revenus du capital comme ceux du travail ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Supprimer la flat tax et imposer les revenus du capital comme ceux du travail",
+     "mesures": [
+      "M035"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D054",
+  "titre": "Suppression de la TVA",
+  "theme": "Fiscalité",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il supprimer la TVA et faire reposer l'impôt sur les plus riches et les revenus du capital ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Supprimer la TVA, l'impôt reposant sur les plus riches et le capital",
+     "mesures": [
+      "M341"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D055",
+  "titre": "TVA sur les produits de première nécessité",
+  "theme": "Fiscalité",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il appliquer une TVA à 0 % sur 50 produits de première nécessité ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Appliquer une TVA à 0 % sur 50 produits de première nécessité",
+     "mesures": [
+      "M354"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D056",
+  "titre": "Niches fiscales et sociales",
+  "theme": "Fiscalité",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il supprimer l'ensemble des niches fiscales et sociales par une loi d'extinction progressive ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Supprimer progressivement toutes les niches fiscales et sociales",
+     "mesures": [
+      "M301"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D057",
+  "titre": "Simplification des impôts",
+  "theme": "Fiscalité",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il remplacer plus de 400 taxes par neuf grands impôts ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Remplacer plus de 400 taxes par neuf grands impôts",
+     "mesures": [
+      "M302"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D058",
+  "titre": "Baisse générale des impôts",
+  "theme": "Fiscalité",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il baisser les impôts de 30 milliards d'euros ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Baisser les impôts de 30 milliards d'euros",
+     "mesures": [
+      "M007"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D059",
+  "titre": "Centres de rétention",
+  "theme": "Immigration",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il spécialiser la moitié des centres de rétention administrative ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Spécialiser la moitié des centres de rétention administrative",
+     "mesures": [
+      "M321"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D060",
+  "titre": "Aide médicale d'État",
+  "theme": "Santé",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il supprimer l'aide médicale d'État (AME) ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Supprimer l'AME, remplacée par une aide limitée aux urgences",
+     "mesures": [
+      "M073",
+      "M218",
+      "M378"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D061",
+  "titre": "Droit du sol",
+  "theme": "Immigration",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il modifier le droit du sol ?",
+   "oui": {
+    "type": "choix",
+    "question": "Dans quel sens ?",
+    "options": [
+     {
+      "libelle": "Le rétablir partout",
+      "suite": {
+       "feuille": {
+        "libelle": "Garantir le droit du sol à tout enfant né en France, y compris à Mayotte",
+        "mesures": [
+         "M043",
+         "M294"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Le restreindre",
+      "suite": {
+       "type": "choix",
+       "question": "Jusqu'où ?",
+       "options": [
+        {
+         "libelle": "Fin de l'automaticité",
+         "suite": {
+          "feuille": {
+           "libelle": "Mettre fin à l'automaticité du droit du sol",
+           "mesures": [
+            "M075"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "Suppression",
+         "suite": {
+          "feuille": {
+           "libelle": "Supprimer le droit du sol pour l'accès à la nationalité",
+           "mesures": [
+            "M023",
+            "M195"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D062",
+  "titre": "Niveau de l'immigration légale",
+  "theme": "Immigration",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il modifier le niveau de l'immigration légale ?",
+   "oui": {
+    "type": "choix",
+    "question": "Dans quel sens ?",
+    "options": [
+     {
+      "libelle": "L'ouvrir",
+      "suite": {
+       "feuille": {
+        "libelle": "Instaurer la liberté de circulation et d'installation pour tous",
+        "mesures": [
+         "M346"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "La réduire",
+      "suite": {
+       "type": "choix",
+       "question": "Dans quelle proportion ?",
+       "options": [
+        {
+         "libelle": "De moitié",
+         "suite": {
+          "feuille": {
+           "libelle": "Diviser par deux l'immigration légale",
+           "mesures": [
+            "M141"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "Plus fortement",
+         "suite": {
+          "type": "choix",
+          "question": "Jusqu'où ?",
+          "options": [
+           {
+            "libelle": "Diviser par huit",
+            "suite": {
+             "feuille": {
+              "libelle": "Diviser par huit le nombre de titres de séjour délivrés",
+              "mesures": [
+               "M072"
+              ]
+             }
+            }
+           },
+           {
+            "libelle": "L'arrêter",
+            "suite": {
+             "feuille": {
+              "libelle": "Arrêter l'immigration légale et illégale et rétablir le contrôle des frontières",
+              "mesures": [
+               "M215"
+              ]
+             }
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D063",
+  "titre": "Expulsion des étrangers condamnés",
+  "theme": "Immigration",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il expulser systématiquement les étrangers condamnés ?",
+   "oui": {
+    "type": "choix",
+    "question": "Lesquels ?",
+    "options": [
+     {
+      "libelle": "Les détenus",
+      "suite": {
+       "feuille": {
+        "libelle": "Expulser les étrangers détenus dans les prisons françaises",
+        "mesures": [
+         "M213"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Tous les condamnés",
+      "suite": {
+       "feuille": {
+        "libelle": "Expulser systématiquement les délinquants étrangers",
+        "mesures": [
+         "M026"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D064",
+  "titre": "Immigration familiale",
+  "theme": "Immigration",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il restreindre l'immigration familiale ?",
+   "oui": {
+    "type": "choix",
+    "question": "Comment ?",
+    "options": [
+     {
+      "libelle": "La réduire",
+      "suite": {
+       "feuille": {
+        "libelle": "Réduire l'immigration familiale, « préférence travail » dans la Constitution",
+        "mesures": [
+         "M170"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "La suspendre",
+      "suite": {
+       "feuille": {
+        "libelle": "Suspendre le regroupement familial pendant tout le quinquennat",
+        "mesures": [
+         "M142"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D065",
+  "titre": "Régularisation des sans-papiers",
+  "theme": "Immigration",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il régulariser des étrangers sans titre de séjour ?",
+   "oui": {
+    "type": "choix",
+    "question": "Lesquels ?",
+    "options": [
+     {
+      "libelle": "Certaines catégories",
+      "suite": {
+       "type": "choix",
+       "question": "Lesquelles ?",
+       "options": [
+        {
+         "libelle": "Les travailleurs",
+         "suite": {
+          "feuille": {
+           "libelle": "Régulariser les travailleurs sans papiers",
+           "mesures": [
+            "M109"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "Plusieurs catégories",
+         "suite": {
+          "feuille": {
+           "libelle": "Régulariser travailleurs, étudiants et parents d'enfants scolarisés",
+           "mesures": [
+            "M293",
+            "M042"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "libelle": "Tous",
+      "suite": {
+       "feuille": {
+        "libelle": "Régulariser tous les sans-papiers",
+        "mesures": [
+         "M345"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D066",
+  "titre": "Accord franco-algérien de 1968",
+  "theme": "Immigration",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il dénoncer l'accord franco-algérien de 1968 ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Dénoncer l'accord franco-algérien de 1968",
+     "mesures": [
+      "M143",
+      "M076"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D067",
+  "titre": "Consultation sur l'immigration",
+  "theme": "Immigration",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il consulter directement les citoyens sur la politique migratoire ?",
+   "oui": {
+    "type": "choix",
+    "question": "Sous quelle forme ?",
+    "options": [
+     {
+      "libelle": "Une convention citoyenne",
+      "suite": {
+       "feuille": {
+        "libelle": "Convention citoyenne tirée au sort, propositions soumises au Parlement",
+        "mesures": [
+         "M108"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Un référendum",
+      "suite": {
+       "feuille": {
+        "libelle": "Organiser un référendum sur la politique migratoire",
+        "mesures": [
+         "M021",
+         "M214"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D068",
+  "titre": "Nombre d'immigrés présents",
+  "theme": "Immigration",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il réduire de deux millions le nombre d'immigrés présents en France d'ici la fin du quinquennat ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Réduire de deux millions le nombre d'immigrés d'ici la fin du quinquennat",
+     "mesures": [
+      "M211"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D069",
+  "titre": "Espace Schengen",
+  "theme": "Immigration",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il sortir de l'espace Schengen et rétablir les contrôles aux frontières nationales ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Sortir de l'espace Schengen et rétablir les contrôles aux frontières nationales",
+     "mesures": [
+      "M363"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D070",
+  "titre": "Biométrie des étrangers sans titre",
+  "theme": "Immigration",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il rendre obligatoire l'enregistrement biométrique des étrangers sans titre de séjour ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Rendre obligatoire l'enregistrement biométrique des étrangers sans titre de séjour",
+     "mesures": [
+      "M320"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D071",
+  "titre": "Durée de rétention administrative",
+  "theme": "Immigration",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il porter la durée maximale de rétention administrative à 24 mois ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Porter la durée maximale de rétention administrative à 24 mois",
+     "mesures": [
+      "M074"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D072",
+  "titre": "Étrangers sans emploi",
+  "theme": "Immigration",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il retirer le droit au séjour aux étrangers sans emploi depuis plus de six mois ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Ne plus laisser séjourner un étranger sans emploi depuis plus de six mois",
+     "mesures": [
+      "M212",
+      "M022"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D073",
+  "titre": "Demandes d'asile",
+  "theme": "Immigration",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il examiner les demandes d'asile hors du territoire français ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Traiter les demandes d'asile depuis l'étranger",
+     "mesures": [
+      "M194",
+      "M024"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D074",
+  "titre": "Plafonds migratoires",
+  "theme": "Immigration",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il instaurer des plafonds migratoires par une révision constitutionnelle ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Instaurer des plafonds migratoires par une révision constitutionnelle",
+     "mesures": [
+      "M196"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D075",
+  "titre": "Conditions de naturalisation",
+  "theme": "Immigration",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il exiger dix ans de résidence pour la naturalisation ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Exiger dix ans de résidence pour la naturalisation",
+     "mesures": [
+      "M377"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D076",
+  "titre": "Immigration à points",
+  "theme": "Immigration",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il sélectionner l'immigration par un système à points inspiré du Canada ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Sélectionner l'immigration par un système à points inspiré du Canada",
+     "mesures": [
+      "M169"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D077",
+  "titre": "Prestations sociales des étrangers",
+  "theme": "Immigration",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il restreindre l'accès des étrangers aux prestations sociales non contributives ?",
+   "oui": {
+    "type": "choix",
+    "question": "Comment ?",
+    "options": [
+     {
+      "libelle": "Après une durée de séjour",
+      "suite": {
+       "feuille": {
+        "libelle": "Conditionner ces prestations à cinq ans de séjour légal et de travail",
+        "mesures": [
+         "M193"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Les réserver aux Français",
+      "suite": {
+       "feuille": {
+        "libelle": "Réserver aux Français les aides non contributives et les allocations familiales",
+        "mesures": [
+         "M216"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D078",
+  "titre": "République écologique",
+  "theme": "Institutions",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il inscrire la « République écologique » à l'article 1er de la Constitution ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Inscrire la « République écologique » à l'article 1er de la Constitution",
+     "mesures": [
+      "M099"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D079",
+  "titre": "Vote des étrangers aux élections locales",
+  "theme": "Institutions",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il accorder le droit de vote aux élections locales aux étrangers non européens après 5 ans de résidence ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Droit de vote local pour les étrangers non européens après 5 ans de résidence",
+     "mesures": [
+      "M297"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D080",
+  "titre": "Règles du vote",
+  "theme": "Institutions",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il modifier les règles du vote ?",
+   "oui": {
+    "type": "choix",
+    "question": "Quelle réforme ?",
+    "options": [
+     {
+      "libelle": "Vote à 16 ans",
+      "suite": {
+       "feuille": {
+        "libelle": "Abaisser le droit de vote à 16 ans",
+        "mesures": [
+         "M314"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Vote obligatoire",
+      "suite": {
+       "type": "choix",
+       "question": "Avec quelles autres mesures ?",
+       "options": [
+        {
+         "libelle": "Aucune",
+         "suite": {
+          "feuille": {
+           "libelle": "Rendre le vote obligatoire",
+           "mesures": [
+            "M315"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "Vote à 16 ans et vote blanc",
+         "suite": {
+          "feuille": {
+           "libelle": "Vote obligatoire, vote dès 16 ans et reconnaissance du vote blanc",
+           "mesures": [
+            "M050"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D081",
+  "titre": "Mode de scrutin législatif",
+  "theme": "Institutions",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il élire les députés à la proportionnelle ?",
+   "oui": {
+    "type": "choix",
+    "question": "Dans quel cadre ?",
+    "options": [
+     {
+      "libelle": "Régional",
+      "suite": {
+       "feuille": {
+        "libelle": "Proportionnelle, de préférence dans un cadre régional",
+        "mesures": [
+         "M116"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "National, intégral",
+      "suite": {
+       "feuille": {
+        "libelle": "Proportionnelle intégrale sans prime majoritaire",
+        "mesures": [
+         "M295"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D082",
+  "titre": "Champ du référendum",
+  "theme": "Institutions",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il élargir le référendum de l'article 11 à l'ensemble du domaine de la loi ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Élargir le référendum de l'article 11 à l'ensemble du domaine de la loi",
+     "mesures": [
+      "M198"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D083",
+  "titre": "Durée du mandat présidentiel",
+  "theme": "Institutions",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il rétablir le septennat présidentiel ?",
+   "oui": {
+    "type": "choix",
+    "question": "Sous quelle forme ?",
+    "options": [
+     {
+      "libelle": "Septennat simple",
+      "suite": {
+       "feuille": {
+        "libelle": "Rétablir le septennat",
+        "mesures": [
+         "M065"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Avec référendum révocatoire",
+      "suite": {
+       "feuille": {
+        "libelle": "Septennat avec référendum révocatoire à mi-mandat",
+        "mesures": [
+         "M372"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D084",
+  "titre": "Nombre de parlementaires",
+  "theme": "Institutions",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il réduire le nombre de parlementaires ?",
+   "oui": {
+    "type": "choix",
+    "question": "Dans quelle proportion ?",
+    "options": [
+     {
+      "libelle": "Vers 500 députés",
+      "suite": {
+       "feuille": {
+        "libelle": "500 députés et 300 sénateurs, indemnités baissées de 25 %",
+        "mesures": [
+         "M373"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Vers 350 députés",
+      "suite": {
+       "feuille": {
+        "libelle": "350 députés et 200 sénateurs",
+        "mesures": [
+         "M174"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D085",
+  "titre": "Inéligibilité pour propos haineux",
+  "theme": "Institutions",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il rendre inéligibles les personnes condamnées pour injure ou incitation à la haine raciale ou antisémitisme ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Inéligibilité des condamnés pour injure ou incitation à la haine raciale ou antisémite",
+     "mesures": [
+      "M115"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D086",
+  "titre": "Référendum d'initiative citoyenne",
+  "theme": "Institutions",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il créer un référendum d'initiative citoyenne (RIC) ?",
+   "oui": {
+    "type": "choix",
+    "question": "Pour quel usage ?",
+    "options": [
+     {
+      "libelle": "Proposer ou abroger des lois",
+      "suite": {
+       "feuille": {
+        "libelle": "Créer un RIC propositionnel ou abrogatif, par exemple à un million de signatures",
+        "mesures": [
+         "M316",
+         "M371",
+         "M296"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Aussi révoquer des élus",
+      "suite": {
+       "feuille": {
+        "libelle": "Créer un RIC, y compris révocatoire",
+        "mesures": [
+         "M049"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D087",
+  "titre": "Candidatures ouvrières et employées",
+  "theme": "Institutions",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il obliger les partis à présenter 50 % d'ouvriers et d'employés aux élections législatives ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Imposer 50 % d'ouvriers et d'employés parmi les candidats aux législatives",
+     "mesures": [
+      "M265"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D088",
+  "titre": "Lois censurées par le Conseil constitutionnel",
+  "theme": "Institutions",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il permettre de soumettre au référendum ou au Congrès une loi censurée par le Conseil constitutionnel ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Soumettre au référendum ou au Congrès une loi censurée par le Conseil constitutionnel",
+     "mesures": [
+      "M199"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D089",
+  "titre": "Gouvernement resserré",
+  "theme": "Institutions",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il nommer un gouvernement resserré chargé de lancer les réformes dans les 200 premiers jours ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Gouvernement resserré chargé de lancer les réformes en 200 jours",
+     "mesures": [
+      "M066"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D090",
+  "titre": "Assemblée constituante",
+  "theme": "Institutions",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il convoquer une Assemblée constituante par référendum pour passer à une 6e République ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Convoquer une Assemblée constituante par référendum pour une 6e République",
+     "mesures": [
+      "M048"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D091",
+  "titre": "Échelons territoriaux",
+  "theme": "Institutions",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il supprimer un échelon de collectivités territoriales ?",
+   "oui": {
+    "type": "choix",
+    "question": "Lequel ?",
+    "options": [
+     {
+      "libelle": "À définir",
+      "suite": {
+       "feuille": {
+        "libelle": "Supprimer un échelon de collectivités territoriales",
+        "mesures": [
+         "M176"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Désigné dès maintenant",
+      "suite": {
+       "type": "choix",
+       "question": "Lequel ?",
+       "options": [
+        {
+         "libelle": "Départements et régions",
+         "suite": {
+          "feuille": {
+           "libelle": "Remplacer départements et régions par 40 à 50 provinces",
+           "mesures": [
+            "M064"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "Intercommunalités",
+         "suite": {
+          "feuille": {
+           "libelle": "Supprimer les intercommunalités (EPCI) et les métropoles",
+           "mesures": [
+            "M005"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D092",
+  "titre": "Agences de l'État",
+  "theme": "Institutions",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il supprimer la quasi-totalité des agences de l'État ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Supprimer la quasi-totalité des agences de l'État",
+     "mesures": [
+      "M006"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D093",
+  "titre": "Statut de fonctionnaire",
+  "theme": "Institutions",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il réserver le statut de fonctionnaire aux fonctions régaliennes et aux enseignants ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Réserver le statut de fonctionnaire aux fonctions régaliennes et aux enseignants",
+     "mesures": [
+      "M126"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D094",
+  "titre": "Journée référendaire annuelle",
+  "theme": "Institutions",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il organiser chaque année une journée référendaire à date fixe ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Organiser chaque année une journée référendaire à date fixe",
+     "mesures": [
+      "M175"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D095",
+  "titre": "Frais de notaire",
+  "theme": "Logement",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il supprimer les frais de notaire pour le premier achat immobilier des moins de 35 ans ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Supprimer les frais de notaire du premier achat pour les moins de 35 ans",
+     "mesures": [
+      "M133"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D096",
+  "titre": "Location des passoires thermiques",
+  "theme": "Logement",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il suspendre pendant le quinquennat l'interdiction de louer les passoires thermiques ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Suspendre l'interdiction de louer les passoires thermiques",
+     "mesures": [
+      "M134"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D097",
+  "titre": "Encadrement des loyers",
+  "theme": "Logement",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il modifier l'encadrement des loyers ?",
+   "oui": {
+    "type": "choix",
+    "question": "Dans quel sens ?",
+    "options": [
+     {
+      "libelle": "L'étendre",
+      "suite": {
+       "type": "choix",
+       "question": "Jusqu'où ?",
+       "options": [
+        {
+         "libelle": "Le généraliser",
+         "suite": {
+          "feuille": {
+           "libelle": "Généraliser et pérenniser l'encadrement des loyers",
+           "mesures": [
+            "M280"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "Geler puis baisser",
+         "suite": {
+          "feuille": {
+           "libelle": "Geler les loyers, puis les encadrer partout, à la baisse dans les grandes villes",
+           "mesures": [
+            "M057"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "libelle": "Le supprimer",
+      "suite": {
+       "feuille": {
+        "libelle": "Supprimer l'encadrement des loyers sur tout le territoire",
+        "mesures": [
+         "M207"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D098",
+  "titre": "Logements vides",
+  "theme": "Logement",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il agir pour remettre en usage les logements vides ?",
+   "oui": {
+    "type": "choix",
+    "question": "Comment ?",
+    "options": [
+     {
+      "libelle": "Recenser et planifier",
+      "suite": {
+       "feuille": {
+        "libelle": "Recenser les logements vides et planifier construction et rénovation",
+        "mesures": [
+         "M350"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Objectif chiffré",
+      "suite": {
+       "feuille": {
+        "libelle": "Remettre 1 million de logements vides sur le marché et encadrer les meublés touristiques",
+        "mesures": [
+         "M255"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D099",
+  "titre": "Logements étudiants",
+  "theme": "Logement",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il réserver en priorité les logements étudiants aux étudiants français ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Réserver en priorité les logements étudiants aux étudiants français",
+     "mesures": [
+      "M020"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D100",
+  "titre": "Accès au logement social",
+  "theme": "Logement",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il favoriser les Français dans l'accès au logement social ?",
+   "oui": {
+    "type": "choix",
+    "question": "Comment ?",
+    "options": [
+     {
+      "libelle": "Une priorité",
+      "suite": {
+       "feuille": {
+        "libelle": "Instaurer une priorité nationale pour l'accès au logement social",
+        "mesures": [
+         "M019"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Une exclusivité",
+      "suite": {
+       "feuille": {
+        "libelle": "Réserver le logement social aux Français",
+        "mesures": [
+         "M217"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D101",
+  "titre": "Construction de logements",
+  "theme": "Logement",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il fixer un objectif d'environ 400 000 logements construits par an ?",
+   "oui": {
+    "type": "choix",
+    "question": "Avec quelle composition ?",
+    "options": [
+     {
+      "libelle": "Sans part fixée",
+      "suite": {
+       "feuille": {
+        "libelle": "Construire au moins 400 000 logements par an d'ici 2028",
+        "mesures": [
+         "M382"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Dont 200 000 sociaux ou publics",
+      "suite": {
+       "feuille": {
+        "libelle": "400 000 logements par an, dont 200 000 sociaux ou publics",
+        "mesures": [
+         "M058",
+         "M256"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D102",
+  "titre": "Rénovation des logements",
+  "theme": "Logement",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il rénover un million de logements par an et allouer 10 Md€ à la rénovation et au logement social ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Rénover un million de logements par an, 10 Md€ pour rénovation et logement social",
+     "mesures": [
+      "M257"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D103",
+  "titre": "Garantie locative universelle",
+  "theme": "Logement",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il créer une garantie locative universelle et une banque publique du logement ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Créer une garantie locative universelle et une banque publique du logement",
+     "mesures": [
+      "M324"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D104",
+  "titre": "Obligation de logements sociaux",
+  "theme": "Logement",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il supprimer l'obligation de logements sociaux de l'article 55 de la loi SRU ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Supprimer l'obligation de logements sociaux de l'article 55 de la loi SRU",
+     "mesures": [
+      "M090"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D105",
+  "titre": "Intérêts d'emprunt immobilier",
+  "theme": "Logement",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il rendre déductibles de l'impôt les intérêts d'emprunt immobilier selon le nombre d'enfants ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Rendre déductibles les intérêts d'emprunt immobilier selon le nombre d'enfants",
+     "mesures": [
+      "M205"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D106",
+  "titre": "Artificialisation des sols et DPE",
+  "theme": "Logement",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il supprimer l'objectif de zéro artificialisation nette et le DPE ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Supprimer l'objectif de zéro artificialisation nette et le DPE",
+     "mesures": [
+      "M206"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D107",
+  "titre": "Écrans et réseaux sociaux des mineurs",
+  "theme": "Numérique",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il interdire les réseaux sociaux aux plus jeunes ?",
+   "oui": {
+    "type": "choix",
+    "question": "Jusqu'à quel âge ?",
+    "options": [
+     {
+      "libelle": "13 ans",
+      "suite": {
+       "feuille": {
+        "libelle": "Interdire écrans avant 3 ans et réseaux sociaux avant 13 ans",
+        "mesures": [
+         "M150"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "15 ans",
+      "suite": {
+       "feuille": {
+        "libelle": "Interdire les réseaux sociaux aux moins de 15 ans, par référendum",
+        "mesures": [
+         "M163"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D108",
+  "titre": "Autorisation des IA à haut risque",
+  "theme": "Numérique",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il créer une autorité nationale délivrant une autorisation de mise sur le marché aux IA à haut risque ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Autorité nationale d'autorisation de mise sur le marché des IA à haut risque",
+     "mesures": [
+      "M059"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D109",
+  "titre": "Investissement dans l'IA",
+  "theme": "Numérique",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il investir 200 milliards d'euros sur dix ans dans l'intelligence artificielle ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Investir 200 milliards d'euros sur dix ans dans l'intelligence artificielle",
+     "mesures": [
+      "M164"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D110",
+  "titre": "Tokens d'IA et CSG",
+  "theme": "Numérique",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il assujettir à la CSG la consommation de tokens d'IA des entreprises ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Assujettir à la CSG la consommation de tokens d'IA des entreprises",
+     "mesures": [
+      "M308"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D111",
+  "titre": "Allocation universelle de tokens",
+  "theme": "Numérique",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il obliger les fournisseurs de modèles d'IA à offrir une allocation universelle de tokens aux usagers ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Obliger les fournisseurs d'IA à offrir une allocation universelle de tokens",
+     "mesures": [
+      "M309"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D112",
+  "titre": "IA dans l'administration",
+  "theme": "Numérique",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il lancer un plan IA de 5 milliards d'euros pour l'administration ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Lancer un plan IA de 5 milliards d'euros pour l'administration",
+     "mesures": [
+      "M210"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D113",
+  "titre": "Avenir du RSA",
+  "theme": "Pouvoir d'achat et social",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il réformer le RSA ?",
+   "oui": {
+    "type": "choix",
+    "question": "Dans quel sens ?",
+    "options": [
+     {
+      "libelle": "Le restreindre",
+      "suite": {
+       "type": "choix",
+       "question": "Comment ?",
+       "options": [
+        {
+         "libelle": "Limiter sa durée",
+         "suite": {
+          "feuille": {
+           "libelle": "Limiter à trois ans le RSA des personnes aptes au travail",
+           "mesures": [
+            "M235"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "Réduire les bénéficiaires",
+         "suite": {
+          "feuille": {
+           "libelle": "Réduire de 30 % le nombre d'allocataires du RSA",
+           "mesures": [
+            "M131"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "libelle": "Le remplacer",
+      "suite": {
+       "type": "choix",
+       "question": "Par quel revenu ?",
+       "options": [
+        {
+         "libelle": "50 % du Smic net",
+         "suite": {
+          "feuille": {
+           "libelle": "Garantie d'autonomie à 50 % du Smic net, ouverte dès 18 ans",
+           "mesures": [
+            "M279"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "Seuil de pauvreté",
+         "suite": {
+          "feuille": {
+           "libelle": "Garantie d'autonomie portant chaque revenu au seuil de pauvreté",
+           "mesures": [
+            "M040"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D114",
+  "titre": "Salaire net et prélèvements",
+  "theme": "Pouvoir d'achat et social",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il augmenter le salaire net en baissant les prélèvements sur les salaires ?",
+   "oui": {
+    "type": "choix",
+    "question": "Quel prélèvement ?",
+    "options": [
+     {
+      "libelle": "Les cotisations",
+      "suite": {
+       "type": "choix",
+       "question": "Comment ?",
+       "options": [
+        {
+         "libelle": "Supprimer des cotisations",
+         "suite": {
+          "feuille": {
+           "libelle": "Supprimer des cotisations salariales (« droit au brut »)",
+           "mesures": [
+            "M156"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "Y affecter des économies",
+         "suite": {
+          "feuille": {
+           "libelle": "Consacrer 60 % des économies publiques à baisser les cotisations salariales",
+           "mesures": [
+            "M062"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "libelle": "La CSG",
+      "suite": {
+       "feuille": {
+        "libelle": "Baisser la CSG sur les salaires, financée par une taxe sur les gros héritages",
+        "mesures": [
+         "M103"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D115",
+  "titre": "Chèque énergie exceptionnel",
+  "theme": "Pouvoir d'achat et social",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il verser un chèque énergie exceptionnel de 500 € à 6 millions de familles ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Verser un chèque énergie exceptionnel de 500 € à 6 millions de familles",
+     "mesures": [
+      "M095"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D116",
+  "titre": "Montant du Smic",
+  "theme": "Pouvoir d'achat et social",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il augmenter le Smic au-delà des revalorisations prévues ?",
+   "oui": {
+    "type": "choix",
+    "question": "Quelle ampleur ?",
+    "options": [
+     {
+      "libelle": "Hausse modérée",
+      "suite": {
+       "type": "choix",
+       "question": "Quel montant ?",
+       "options": [
+        {
+         "libelle": "1 600 € net",
+         "suite": {
+          "feuille": {
+           "libelle": "Porter le Smic à 1 600 € net par mois",
+           "mesures": [
+            "M353",
+            "M117"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "2 000 € brut",
+         "suite": {
+          "feuille": {
+           "libelle": "Porter le Smic à 2 000 € brut dès 2027",
+           "mesures": [
+            "M274"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "libelle": "Hausse forte",
+      "suite": {
+       "type": "choix",
+       "question": "Quel montant ?",
+       "options": [
+        {
+         "libelle": "1 700 € net",
+         "suite": {
+          "feuille": {
+           "libelle": "Smic à 1 700 € net et indexation des salaires sur l'inflation",
+           "mesures": [
+            "M031"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "2 200 €",
+         "suite": {
+          "type": "choix",
+          "question": "Brut ou net ?",
+          "options": [
+           {
+            "libelle": "2 200 € brut",
+            "suite": {
+             "feuille": {
+              "libelle": "Porter le Smic à 2 200 € brut par mois",
+              "mesures": [
+               "M241"
+              ]
+             }
+            }
+           },
+           {
+            "libelle": "2 200 € net",
+            "suite": {
+             "feuille": {
+              "libelle": "Porter le Smic à 2 200 € net par mois",
+              "mesures": [
+               "M331"
+              ]
+             }
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D117",
+  "titre": "Allocations familiales",
+  "theme": "Pouvoir d'achat et social",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il remplacer les allocations familiales par une allocation unique de 350 € par mois dès le premier enfant ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Allocation unique de 350 € par mois dès le premier enfant",
+     "mesures": [
+      "M132"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D118",
+  "titre": "Prix des produits de première nécessité",
+  "theme": "Pouvoir d'achat et social",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il bloquer les prix des produits de première nécessité et interdire la « réduflation » ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Bloquer les prix des produits de première nécessité et interdire la réduflation",
+     "mesures": [
+      "M032"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D119",
+  "titre": "Hausse générale des salaires",
+  "theme": "Pouvoir d'achat et social",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il augmenter tous les salaires, du privé comme du public, de 400 à 500 euros par mois ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Augmenter tous les salaires, du privé comme du public, de 400 à 500 euros par mois",
+     "mesures": [
+      "M333"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D120",
+  "titre": "Prix des carburants",
+  "theme": "Pouvoir d'achat et social",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il agir pour faire baisser le prix des carburants ?",
+   "oui": {
+    "type": "choix",
+    "question": "Par quel moyen ?",
+    "options": [
+     {
+      "libelle": "La fiscalité",
+      "suite": {
+       "type": "choix",
+       "question": "Laquelle ?",
+       "options": [
+        {
+         "libelle": "Taxes sur les carburants",
+         "suite": {
+          "feuille": {
+           "libelle": "Baisser de 40 centimes par litre les taxes sur les carburants",
+           "mesures": [
+            "M227",
+            "M356"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "Certificats d'économies d'énergie",
+         "suite": {
+          "feuille": {
+           "libelle": "Supprimer les certificats d'économies d'énergie",
+           "mesures": [
+            "M191"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "libelle": "L'encadrement des prix",
+      "suite": {
+       "type": "choix",
+       "question": "Lequel ?",
+       "options": [
+        {
+         "libelle": "Un prix plafond",
+         "suite": {
+          "feuille": {
+           "libelle": "Plafonner le gazole et l'essence sans plomb à 1,60 € le litre",
+           "mesures": [
+            "M243"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "Une vente à prix coûtant",
+         "suite": {
+          "feuille": {
+           "libelle": "Obliger TotalEnergies à vendre son carburant à prix coûtant",
+           "mesures": [
+            "M342"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D121",
+  "titre": "Fiscalité de l'énergie",
+  "theme": "Pouvoir d'achat et social",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il alléger les taxes sur l'énergie domestique ?",
+   "oui": {
+    "type": "choix",
+    "question": "Comment ?",
+    "options": [
+     {
+      "libelle": "Geler les hausses",
+      "suite": {
+       "feuille": {
+        "libelle": "Moratoire sur les hausses de taxes sur l'électricité",
+        "mesures": [
+         "M096"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Baisser la TVA",
+      "suite": {
+       "feuille": {
+        "libelle": "TVA à 5,5 % au lieu de 20 % sur l'électricité, le gaz et le fioul",
+        "mesures": [
+         "M016"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D122",
+  "titre": "Parents isolés",
+  "theme": "Pouvoir d'achat et social",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il créer un statut pour les parents isolés ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Créer un statut pour les parents isolés",
+     "mesures": [
+      "M119"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D123",
+  "titre": "Places en Ehpad",
+  "theme": "Pouvoir d'achat et social",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il construire 100 000 places en Ehpad et en logements intermédiaires ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Construire 100 000 places en Ehpad et en logements intermédiaires",
+     "mesures": [
+      "M323"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D124",
+  "titre": "Indexation sur l'inflation",
+  "theme": "Pouvoir d'achat et social",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il indexer les salaires et les pensions sur l'inflation ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Indexer automatiquement salaires, retraites et pensions sur l'inflation",
+     "mesures": [
+      "M332",
+      "M242"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D125",
+  "titre": "Péages autoroutiers",
+  "theme": "Pouvoir d'achat et social",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il supprimer les péages autoroutiers d'ici 2030 en renationalisant les autoroutes ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Supprimer les péages d'ici 2030 en renationalisant les autoroutes",
+     "mesures": [
+      "M358"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D126",
+  "titre": "Pass mobilité des jeunes",
+  "theme": "Pouvoir d'achat et social",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il créer un « pass mobilité durable » à 1 € par jour pour les moins de 25 ans ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Créer un « pass mobilité durable » à 1 € par jour pour les moins de 25 ans",
+     "mesures": [
+      "M094"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D127",
+  "titre": "Gel des prestations sociales",
+  "theme": "Pouvoir d'achat et social",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il geler l'ensemble des prestations sociales en 2028 sauf les petites retraites ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Geler l'ensemble des prestations sociales en 2028 sauf les petites retraites",
+     "mesures": [
+      "M154"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D128",
+  "titre": "Allocation sociale unique",
+  "theme": "Pouvoir d'achat et social",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il fusionner les prestations sociales en une allocation unique ?",
+   "oui": {
+    "type": "choix",
+    "question": "Avec quel plafond ?",
+    "options": [
+     {
+      "libelle": "Sans plafond fixé",
+      "suite": {
+       "feuille": {
+        "libelle": "Fusionner les prestations sociales en une allocation unique",
+        "mesures": [
+         "M017"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Avec un plafond",
+      "suite": {
+       "feuille": {
+        "libelle": "Allocation sociale unique plafonnée, par exemple à 70 % du Smic",
+        "mesures": [
+         "M071",
+         "M186"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D129",
+  "titre": "Permis de conduire gratuit",
+  "theme": "Pouvoir d'achat et social",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il rendre le permis de conduire gratuit pour les jeunes sans casier judiciaire ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Rendre le permis de conduire gratuit pour les jeunes sans casier judiciaire",
+     "mesures": [
+      "M018"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D130",
+  "titre": "Retraite par capitalisation",
+  "theme": "Retraites",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il introduire de la capitalisation dans les retraites ?",
+   "oui": {
+    "type": "choix",
+    "question": "Dans quelle mesure ?",
+    "options": [
+     {
+      "libelle": "Une part complémentaire",
+      "suite": {
+       "type": "choix",
+       "question": "Pour qui ?",
+       "options": [
+        {
+         "libelle": "Pour tous",
+         "suite": {
+          "type": "choix",
+          "question": "Sous quelle forme ?",
+          "options": [
+           {
+            "libelle": "Pilier universel",
+            "suite": {
+             "feuille": {
+              "libelle": "Créer un pilier de capitalisation obligatoire et universel",
+              "mesures": [
+               "M014"
+              ]
+             }
+            }
+           },
+           {
+            "libelle": "Part de 25 à 30 %",
+            "suite": {
+             "feuille": {
+              "libelle": "Introduire progressivement 25 à 30 % de capitalisation",
+              "mesures": [
+               "M069"
+              ]
+             }
+            }
+           }
+          ]
+         }
+        },
+        {
+         "libelle": "Pour les jeunes générations",
+         "suite": {
+          "type": "choix",
+          "question": "Sous quelle forme ?",
+          "options": [
+           {
+            "libelle": "Jeunes actifs",
+            "suite": {
+             "feuille": {
+              "libelle": "Introduire une part de capitalisation pour les jeunes actifs",
+              "mesures": [
+               "M189"
+              ]
+             }
+            }
+           },
+           {
+            "libelle": "Dès la naissance",
+            "suite": {
+             "feuille": {
+              "libelle": "Pilier de capitalisation et PER de 1 000 € ouvert à chaque naissance",
+              "mesures": [
+               "M159"
+              ]
+             }
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     },
+     {
+      "libelle": "Un basculement",
+      "suite": {
+       "feuille": {
+        "libelle": "Basculer vers la capitalisation les actifs nés après 1980",
+        "mesures": [
+         "M233"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D131",
+  "titre": "Revenu minimum des retraités",
+  "theme": "Retraites",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il garantir aux retraités, chômeurs et personnes invalides un revenu d'au moins 2 200 euros ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Revenu d'au moins 2 200 € pour retraités, chômeurs et personnes invalides",
+     "mesures": [
+      "M334"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D132",
+  "titre": "Critère de départ à la retraite",
+  "theme": "Retraites",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il remplacer l'âge légal unique par un autre critère de départ ?",
+   "oui": {
+    "type": "choix",
+    "question": "Quel type de critère ?",
+    "options": [
+     {
+      "libelle": "Lié à la carrière",
+      "suite": {
+       "type": "choix",
+       "question": "Lequel ?",
+       "options": [
+        {
+         "libelle": "Durée de cotisation",
+         "suite": {
+          "feuille": {
+           "libelle": "Fonder le départ sur la durée de cotisation plutôt que sur un âge",
+           "mesures": [
+            "M158"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "Âge de début de carrière",
+         "suite": {
+          "feuille": {
+           "libelle": "Départ entre 60 et 62 ans selon l'âge d'entrée dans la vie active",
+           "mesures": [
+            "M012"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "libelle": "Autre",
+      "suite": {
+       "type": "choix",
+       "question": "Lequel ?",
+       "options": [
+        {
+         "libelle": "Espérance de vie en bonne santé",
+         "suite": {
+          "feuille": {
+           "libelle": "Moduler l'âge de départ selon l'espérance de vie en bonne santé",
+           "mesures": [
+            "M111"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "Choix individuel",
+         "suite": {
+          "feuille": {
+           "libelle": "Retraite par points avec un âge de départ choisi par chacun",
+           "mesures": [
+            "M310"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D133",
+  "titre": "Système de retraite à trois étages",
+  "theme": "Retraites",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il réorganiser le système de retraite autour de trois étages obligatoires ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Réorganiser le système de retraite autour de trois étages obligatoires",
+     "mesures": [
+      "M311"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D134",
+  "titre": "Âge légal de départ à la retraite",
+  "theme": "Retraites",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il légiférer sur l'âge légal de départ à la retraite ?",
+   "oui": {
+    "type": "choix",
+    "question": "Dans quel sens ?",
+    "options": [
+     {
+      "libelle": "Le maintenir ou l'abaisser",
+      "suite": {
+       "type": "choix",
+       "question": "Lequel ?",
+       "options": [
+        {
+         "libelle": "Le maintenir",
+         "suite": {
+          "feuille": {
+           "libelle": "Maintenir l'âge légal à 62 ans et 9 mois",
+           "mesures": [
+            "M360"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "L'abaisser",
+         "suite": {
+          "type": "choix",
+          "question": "Jusqu'où ?",
+          "options": [
+           {
+            "libelle": "62 ans",
+            "suite": {
+             "feuille": {
+              "libelle": "Abroger la réforme de 2023 et revenir à 62 ans",
+              "mesures": [
+               "M110",
+               "M013",
+               "M278"
+              ]
+             }
+            }
+           },
+           {
+            "libelle": "60 ans",
+            "suite": {
+             "feuille": {
+              "libelle": "Abroger la réforme de 2023 et rétablir la retraite à 60 ans à taux plein",
+              "mesures": [
+               "M248",
+               "M038"
+              ]
+             }
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     },
+     {
+      "libelle": "Le relever",
+      "suite": {
+       "type": "choix",
+       "question": "Jusqu'où ?",
+       "options": [
+        {
+         "libelle": "63 ou 64 ans",
+         "suite": {
+          "type": "choix",
+          "question": "Lequel ?",
+          "options": [
+           {
+            "libelle": "63 ans",
+            "suite": {
+             "feuille": {
+              "libelle": "Âge minimal à 63 ans, taux plein automatique à 65 ans",
+              "mesures": [
+               "M188"
+              ]
+             }
+            }
+           },
+           {
+            "libelle": "64 puis 65 ans",
+            "suite": {
+             "feuille": {
+              "libelle": "Relever l'âge légal à 64 ans puis à 65 ans",
+              "mesures": [
+               "M232"
+              ]
+             }
+            }
+           }
+          ]
+         }
+        },
+        {
+         "libelle": "65 ans",
+         "suite": {
+          "type": "choix",
+          "question": "Avec quelle durée de cotisation ?",
+          "options": [
+           {
+            "libelle": "43,5 ans",
+            "suite": {
+             "feuille": {
+              "libelle": "65 ans avec 43,5 années de cotisation",
+              "mesures": [
+               "M068"
+              ]
+             }
+            }
+           },
+           {
+            "libelle": "45 ans",
+            "suite": {
+             "feuille": {
+              "libelle": "65 ans avec 45 années de cotisation",
+              "mesures": [
+               "M121"
+              ]
+             }
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D135",
+  "titre": "Capital retraite à la naissance",
+  "theme": "Retraites",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il verser un capital retraite de 10 000 euros placé pour chaque nouveau-né français ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Verser un capital retraite placé de 10 000 € à chaque nouveau-né français",
+     "mesures": [
+      "M359"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D136",
+  "titre": "Majorations de pension pour enfants",
+  "theme": "Retraites",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il supprimer la majoration de pension des pères de trois enfants et porter celle des mères à 12 % ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Supprimer la majoration des pères de trois enfants, porter celle des mères à 12 %",
+     "mesures": [
+      "M015"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D137",
+  "titre": "Embauches dans les services publics",
+  "theme": "Santé",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il imposer des embauches massives dans les hôpitaux, les Ehpad, l'éducation et les transports publics ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Embauches massives dans hôpitaux, Ehpad, éducation et transports publics",
+     "mesures": [
+      "M343"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D138",
+  "titre": "Jours de carence",
+  "theme": "Santé",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il instaurer des jours de carence obligatoires pour les arrêts maladie ?",
+   "oui": {
+    "type": "choix",
+    "question": "Combien ?",
+    "options": [
+     {
+      "libelle": "Un jour, dans le privé",
+      "suite": {
+       "feuille": {
+        "libelle": "Un jour de carence d'ordre public dans le privé et plus de contrôles",
+        "mesures": [
+         "M190"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Trois jours, partout",
+      "suite": {
+       "feuille": {
+        "libelle": "Trois jours de carence dans le public comme dans le privé",
+        "mesures": [
+         "M129"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D139",
+  "titre": "Établissements de santé de proximité",
+  "theme": "Santé",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il rouvrir les maternités, cliniques et centres de santé de proximité fermés ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Rouvrir les maternités, cliniques et centres de santé de proximité fermés",
+     "mesures": [
+      "M344"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D140",
+  "titre": "Substances chimiques à risque",
+  "theme": "Santé",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il interdire PFAS, perturbateurs endocriniens et substances CMR dans les produits du quotidien ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Interdire PFAS, perturbateurs endocriniens et CMR dans les produits courants",
+     "mesures": [
+      "M286"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D141",
+  "titre": "Emplois à l'hôpital public",
+  "theme": "Santé",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il créer 100 000 emplois dans l'hôpital public ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Créer 100 000 emplois dans l'hôpital public",
+     "mesures": [
+      "M249"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D142",
+  "titre": "Formation des médecins",
+  "theme": "Santé",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il augmenter fortement le nombre de médecins formés ?",
+   "oui": {
+    "type": "choix",
+    "question": "Comment ?",
+    "options": [
+     {
+      "libelle": "Objectif annuel",
+      "suite": {
+       "feuille": {
+        "libelle": "Former 12 000 médecins par an, études financées contre installation en zone sous-dotée",
+        "mesures": [
+         "M379"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Doublement",
+      "suite": {
+       "feuille": {
+        "libelle": "Doubler les étudiants en médecine d'ici 2030 et supprimer Parcoursup pour ces études",
+        "mesures": [
+         "M086"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D143",
+  "titre": "Reste à charge des soins",
+  "theme": "Santé",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il réduire le reste à charge des patients ?",
+   "oui": {
+    "type": "choix",
+    "question": "Comment ?",
+    "options": [
+     {
+      "libelle": "Le plafonner",
+      "suite": {
+       "feuille": {
+        "libelle": "Plafonner le reste à charge annuel selon les revenus",
+        "mesures": [
+         "M322"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Le supprimer",
+      "suite": {
+       "feuille": {
+        "libelle": "Rembourser à 100 % les soins prescrits par la Sécurité sociale",
+        "mesures": [
+         "M041",
+         "M250"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D144",
+  "titre": "Assistant médical par IA",
+  "theme": "Santé",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il fournir à chaque Français un assistant médical fondé sur l'IA ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Fournir à chaque Français un assistant médical fondé sur l'IA",
+     "mesures": [
+      "M179"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D145",
+  "titre": "Médecins en zones sous-dotées",
+  "theme": "Santé",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il obliger chaque médecin à exercer au moins une semaine par an dans une zone sous-dotée ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Obliger chaque médecin à exercer une semaine par an en zone sous-dotée",
+     "mesures": [
+      "M148"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D146",
+  "titre": "Alimentation dans les cantines",
+  "theme": "Santé",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il interdire les produits ultratransformés dans les cantines ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Interdire les produits ultratransformés dans les cantines",
+     "mesures": [
+      "M287"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D147",
+  "titre": "Agences régionales de santé",
+  "theme": "Santé",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il supprimer les agences régionales de santé ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Supprimer les agences régionales de santé",
+     "mesures": [
+      "M087"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D148",
+  "titre": "Vaccination contre les papillomavirus",
+  "theme": "Santé",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il rendre obligatoire la vaccination contre les papillomavirus entre 11 et 14 ans ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Rendre obligatoire la vaccination contre les papillomavirus entre 11 et 14 ans",
+     "mesures": [
+      "M149"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D149",
+  "titre": "Perpétuité réelle",
+  "theme": "Sécurité et justice",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il appliquer la perpétuité réelle aux prédateurs sexuels en série ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Appliquer la perpétuité réelle aux prédateurs sexuels en série",
+     "mesures": [
+      "M166"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D150",
+  "titre": "Exécution des peines",
+  "theme": "Sécurité et justice",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il restreindre les aménagements de peine ?",
+   "oui": {
+    "type": "choix",
+    "question": "Comment ?",
+    "options": [
+     {
+      "libelle": "Supprimer les aménagements",
+      "suite": {
+       "feuille": {
+        "libelle": "Supprimer les aménagements de peine",
+        "mesures": [
+         "M222"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Supprimer le JAP",
+      "suite": {
+       "type": "choix",
+       "question": "Avec les remises automatiques ?",
+       "options": [
+        {
+         "libelle": "Non",
+         "suite": {
+          "feuille": {
+           "libelle": "Supprimer le juge de l'application des peines",
+           "mesures": [
+            "M201"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "Oui",
+         "suite": {
+          "feuille": {
+           "libelle": "Supprimer le juge d'application des peines et les remises de peine automatiques",
+           "mesures": [
+            "M168"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D151",
+  "titre": "Places de prison à l'étranger",
+  "theme": "Sécurité et justice",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il louer des places de prison à des pays voisins pour y placer des détenus dangereux ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Louer des places de prison à des pays voisins pour des détenus dangereux",
+     "mesures": [
+      "M081"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D152",
+  "titre": "Renseignement contre le narcotrafic",
+  "theme": "Sécurité et justice",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il créer une agence de renseignement contre le narcotrafic sur le modèle de la DEA américaine ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Créer une agence de renseignement dédiée au narcotrafic",
+     "mesures": [
+      "M319"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D153",
+  "titre": "Police de proximité",
+  "theme": "Sécurité et justice",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il rétablir une police de proximité ?",
+   "oui": {
+    "type": "choix",
+    "question": "Avec quelle mesure ?",
+    "options": [
+     {
+      "libelle": "Réorganiser les unités",
+      "suite": {
+       "feuille": {
+        "libelle": "Police de proximité et dissolution des BAC et des BRAV-M",
+        "mesures": [
+         "M044"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Recruter",
+      "suite": {
+       "feuille": {
+        "libelle": "Police de proximité avec 60 000 policiers, gendarmes et douaniers de plus",
+        "mesures": [
+         "M254"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D154",
+  "titre": "Places de prison",
+  "theme": "Sécurité et justice",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il construire de nouvelles places de prison ?",
+   "oui": {
+    "type": "choix",
+    "question": "Combien ?",
+    "options": [
+     {
+      "libelle": "30 000 à 40 000",
+      "suite": {
+       "type": "choix",
+       "question": "Lequel ?",
+       "options": [
+        {
+         "libelle": "30 000, courtes peines",
+         "suite": {
+          "feuille": {
+           "libelle": "Créer 30 000 places de prison pour les courtes peines",
+           "mesures": [
+            "M139"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "40 000",
+         "suite": {
+          "feuille": {
+           "libelle": "Créer 40 000 places de prison",
+           "mesures": [
+            "M374"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "libelle": "100 000",
+      "suite": {
+       "feuille": {
+        "libelle": "Construire 100 000 places de prison en 24 mois",
+        "mesures": [
+         "M225"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D155",
+  "titre": "Justice des mineurs",
+  "theme": "Sécurité et justice",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il modifier l'excuse de minorité ?",
+   "oui": {
+    "type": "choix",
+    "question": "Comment ?",
+    "options": [
+     {
+      "libelle": "La supprimer",
+      "suite": {
+       "feuille": {
+        "libelle": "Supprimer l'excuse de minorité pour les mineurs délinquants",
+        "mesures": [
+         "M223"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Abaisser la majorité pénale",
+      "suite": {
+       "feuille": {
+        "libelle": "Majorité pénale à 16 ans et excuse de minorité levée dès 13 ans",
+        "mesures": [
+         "M079"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D156",
+  "titre": "Contrôles d'identité",
+  "theme": "Sécurité et justice",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il interdire les contrôles d'identité aléatoires et instaurer un récépissé de contrôle ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Interdire les contrôles d'identité aléatoires et instaurer un récépissé de contrôle",
+     "mesures": [
+      "M292"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D157",
+  "titre": "Peines planchers",
+  "theme": "Sécurité et justice",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il instaurer des peines minimales obligatoires ?",
+   "oui": {
+    "type": "choix",
+    "question": "Avec quelle autre réforme ?",
+    "options": [
+     {
+      "libelle": "Aucune",
+      "suite": {
+       "feuille": {
+        "libelle": "Instaurer des peines planchers pour certains crimes et délits graves",
+        "mesures": [
+         "M220",
+         "M200"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Exécution des peines",
+      "suite": {
+       "type": "choix",
+       "question": "Laquelle ?",
+       "options": [
+        {
+         "libelle": "Fin des réductions automatiques",
+         "suite": {
+          "feuille": {
+           "libelle": "Peines planchers pour récidivistes, fin des réductions de peine automatiques",
+           "mesures": [
+            "M080"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "Suppression du JAP",
+         "suite": {
+          "feuille": {
+           "libelle": "Peines planchers et suppression du juge d'application des peines",
+           "mesures": [
+            "M140"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D158",
+  "titre": "Fraude fiscale",
+  "theme": "Sécurité et justice",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il sanctionner pénalement la fraude fiscale et supprimer les transactions pénales pour les fraudeurs ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Sanctionner pénalement la fraude fiscale, sans transaction pénale",
+     "mesures": [
+      "M264"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D159",
+  "titre": "Moyens de la justice",
+  "theme": "Sécurité et justice",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il augmenter les effectifs de magistrats ?",
+   "oui": {
+    "type": "choix",
+    "question": "Dans quelle proportion ?",
+    "options": [
+     {
+      "libelle": "3 000 postes",
+      "suite": {
+       "feuille": {
+        "libelle": "Recruter 3 000 magistrats et greffiers supplémentaires",
+        "mesures": [
+         "M167"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Plus fortement",
+      "suite": {
+       "type": "choix",
+       "question": "Comment ?",
+       "options": [
+        {
+         "libelle": "Doubler les procureurs",
+         "suite": {
+          "feuille": {
+           "libelle": "Doubler les procureurs et porter le budget de la justice à 0,20 % du PIB",
+           "mesures": [
+            "M082"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "Accélérer les recrutements",
+         "suite": {
+          "feuille": {
+           "libelle": "Accélérer le recrutement de magistrats pour décupler les capacités des tribunaux",
+           "mesures": [
+            "M318"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D160",
+  "titre": "Prison en Guyane",
+  "theme": "Sécurité et justice",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il ouvrir en Guyane un établissement pénitentiaire isolé de 600 places ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Ouvrir en Guyane un établissement pénitentiaire isolé de 600 places",
+     "mesures": [
+      "M376"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D161",
+  "titre": "Recouvrement des amendes",
+  "theme": "Sécurité et justice",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il prélever directement les amendes impayées sur les salaires et les aides sociales ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Prélever directement les amendes impayées sur les salaires et les aides sociales",
+     "mesures": [
+      "M224"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D162",
+  "titre": "Cannabis",
+  "theme": "Sécurité et justice",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il modifier le statut légal du cannabis ?",
+   "oui": {
+    "type": "choix",
+    "question": "Dans quelle mesure ?",
+    "options": [
+     {
+      "libelle": "Le dépénaliser",
+      "suite": {
+       "feuille": {
+        "libelle": "Dépénaliser l'usage et la vente de cannabis",
+        "mesures": [
+         "M352"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Le légaliser",
+      "suite": {
+       "type": "choix",
+       "question": "Sous quel régime ?",
+       "options": [
+        {
+         "libelle": "Marché encadré",
+         "suite": {
+          "feuille": {
+           "libelle": "Légaliser et encadrer production, vente et consommation",
+           "mesures": [
+            "M291"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "Monopole d'État",
+         "suite": {
+          "feuille": {
+           "libelle": "Légaliser le cannabis sous monopole d'État",
+           "mesures": [
+            "M045"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D163",
+  "titre": "Castration chimique",
+  "theme": "Sécurité et justice",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il rendre obligatoire la castration chimique pour les délinquants sexuels les plus dangereux ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Castration chimique obligatoire pour les délinquants sexuels les plus dangereux",
+     "mesures": [
+      "M202"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D164",
+  "titre": "RSA des personnes condamnées",
+  "theme": "Sécurité et justice",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il suspendre automatiquement le RSA des délinquants condamnés ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Suspendre automatiquement le RSA des délinquants condamnés",
+     "mesures": [
+      "M138"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D165",
+  "titre": "Jugement des viols",
+  "theme": "Sécurité et justice",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il réattribuer les affaires de viol aux cours d'assises avec jurés populaires ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Réattribuer les affaires de viol aux cours d'assises avec jurés populaires",
+     "mesures": [
+      "M317"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D166",
+  "titre": "Loi anti-casseurs",
+  "theme": "Sécurité et justice",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il adopter une loi anti-casseurs ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Adopter une loi anti-casseurs",
+     "mesures": [
+      "M221"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D167",
+  "titre": "Comparution immédiate des mineurs",
+  "theme": "Sécurité et justice",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il instaurer la comparution immédiate pour les mineurs ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Instaurer la comparution immédiate pour les mineurs",
+     "mesures": [
+      "M165"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D168",
+  "titre": "Effectifs de police et gendarmerie",
+  "theme": "Sécurité et justice",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il recruter 10 000 policiers et gendarmes supplémentaires en cinq ans ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Recruter 10 000 policiers et gendarmes supplémentaires en cinq ans",
+     "mesures": [
+      "M375"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D169",
+  "titre": "Écart des salaires",
+  "theme": "Travail et emploi",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il plafonner l'écart des salaires au sein des entreprises ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Limiter de 1 à 20 l'écart de salaire dans une même entreprise",
+     "mesures": [
+      "M276",
+      "M037"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D170",
+  "titre": "Durée du travail",
+  "theme": "Travail et emploi",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il réduire la durée du travail ?",
+   "oui": {
+    "type": "choix",
+    "question": "Pour qui ?",
+    "options": [
+     {
+      "libelle": "Métiers pénibles",
+      "suite": {
+       "type": "choix",
+       "question": "Avec quelles autres mesures ?",
+       "options": [
+        {
+         "libelle": "Aucune",
+         "suite": {
+          "feuille": {
+           "libelle": "32 heures sans perte de salaire dans les métiers pénibles et de nuit",
+           "mesures": [
+            "M275"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "35 heures et congés",
+         "suite": {
+          "feuille": {
+           "libelle": "35 heures effectives, 32 heures pour les métiers pénibles, 6e semaine de congés",
+           "mesures": [
+            "M039"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "libelle": "Tous les salariés",
+      "suite": {
+       "type": "choix",
+       "question": "Dans quel but ?",
+       "options": [
+        {
+         "libelle": "Partager le travail",
+         "suite": {
+          "feuille": {
+           "libelle": "Réduire le temps de travail de tous sans perte de salaire",
+           "mesures": [
+            "M335"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "Éviter les licenciements",
+         "suite": {
+          "feuille": {
+           "libelle": "Interdire les licenciements en réduisant les horaires de tous",
+           "mesures": [
+            "M336"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D171",
+  "titre": "Contrat de travail unique",
+  "theme": "Travail et emploi",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il créer un contrat de travail unique remplaçant le CDI et le CDD ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Créer un contrat de travail unique remplaçant le CDI et le CDD",
+     "mesures": [
+      "M067"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D172",
+  "titre": "Assurance chômage",
+  "theme": "Travail et emploi",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il durcir les règles de l'assurance chômage ?",
+   "oui": {
+    "type": "choix",
+    "question": "Comment ?",
+    "options": [
+     {
+      "libelle": "Objectif d'économies",
+      "suite": {
+       "type": "choix",
+       "question": "Quel montant ?",
+       "options": [
+        {
+         "libelle": "5 Md€",
+         "suite": {
+          "feuille": {
+           "libelle": "Réformer l'assurance chômage pour économiser 5 Md€",
+           "mesures": [
+            "M157"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "30 Md€",
+         "suite": {
+          "feuille": {
+           "libelle": "Réformer l'assurance chômage pour économiser 30 Md€",
+           "mesures": [
+            "M234"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "libelle": "Règles d'indemnisation",
+      "suite": {
+       "type": "choix",
+       "question": "Lesquelles ?",
+       "options": [
+        {
+         "libelle": "Standards européens",
+         "suite": {
+          "feuille": {
+           "libelle": "Aligner l'assurance chômage sur les standards européens",
+           "mesures": [
+            "M187"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "Durée limitée",
+         "suite": {
+          "feuille": {
+           "libelle": "Limiter l'indemnisation à 12 mois pour les moins de 50 ans",
+           "mesures": [
+            "M128"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D173",
+  "titre": "Heures supplémentaires",
+  "theme": "Travail et emploi",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il exonérer davantage les heures supplémentaires ?",
+   "oui": {
+    "type": "choix",
+    "question": "De quoi ?",
+    "options": [
+     {
+      "libelle": "Cotisations salariales et patronales",
+      "suite": {
+       "feuille": {
+        "libelle": "Exonérer les heures supplémentaires de cotisations salariales et patronales",
+        "mesures": [
+         "M185"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Impôt et cotisations salariales",
+      "suite": {
+       "feuille": {
+        "libelle": "Exonérer d'impôt et de cotisations salariales les heures au-delà de 35 heures",
+        "mesures": [
+         "M130"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D174",
+  "titre": "Congé climatique",
+  "theme": "Travail et emploi",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il créer un congé climatique d'au moins cinq jours par an ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Créer un congé climatique d'au moins cinq jours par an",
+     "mesures": [
+      "M277"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D175",
+  "titre": "Statut de France Travail",
+  "theme": "Travail et emploi",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il privatiser France Travail ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Privatiser France Travail",
+     "mesures": [
+      "M127"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D176",
+  "titre": "Égalité salariale",
+  "theme": "Travail et emploi",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il imposer l'égalité salariale entre femmes et hommes dans un délai d'un an ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Imposer l'égalité salariale entre femmes et hommes dans un délai d'un an",
+     "mesures": [
+      "M261"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D177",
+  "titre": "Droit du travail et gouvernance",
+  "theme": "Travail et emploi",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il abroger la loi Travail, rétablir les CHSCT et donner aux salariés la moitié des sièges en CA ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Abroger la loi Travail, rétablir les CHSCT, parité salariés-actionnaires en CA",
+     "mesures": [
+      "M262"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D178",
+  "titre": "Accidents du travail",
+  "theme": "Travail et emploi",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il viser zéro accident du travail mortel en 2032 ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Viser zéro accident du travail mortel en 2032",
+     "mesures": [
+      "M313"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D179",
+  "titre": "Négociation sociale",
+  "theme": "Travail et emploi",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il inscrire le principe de la négociation sociale dans la Constitution ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Inscrire le principe de la négociation sociale dans la Constitution",
+     "mesures": [
+      "M312"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D180",
+  "titre": "Contrôle public du secteur pétrolier",
+  "theme": "Économie",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il placer le secteur pétrolier sous contrôle public ?",
+   "oui": {
+    "type": "choix",
+    "question": "Comment ?",
+    "options": [
+     {
+      "libelle": "Nationaliser",
+      "suite": {
+       "feuille": {
+        "libelle": "Nationaliser TotalEnergies dans un pôle public avec EDF et Engie",
+        "mesures": [
+         "M244"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Exproprier",
+      "suite": {
+       "feuille": {
+        "libelle": "Exproprier sans indemnité les actionnaires du pétrole et de l'armement",
+        "mesures": [
+         "M339"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D181",
+  "titre": "Épargne réglementée",
+  "theme": "Économie",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il fusionner livret A et LDDS en un livret de souveraineté rémunéré 2,5 %, au plafond doublé ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Fusionner livret A et LDDS en un livret à 2,5 % au plafond doublé",
+     "mesures": [
+      "M098"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D182",
+  "titre": "Importations à perte",
+  "theme": "Économie",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il taxer les importations chinoises vendues à perte ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Taxer les importations chinoises vendues à perte",
+     "mesures": [
+      "M173"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D183",
+  "titre": "Main-d'œuvre et automatisation",
+  "theme": "Économie",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il remplacer la main-d'œuvre immigrée par la robotisation et l'intelligence artificielle ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Remplacer la main-d'œuvre immigrée par la robotisation et l'IA",
+     "mesures": [
+      "M219"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D184",
+  "titre": "Fonds public pour l'industrie",
+  "theme": "Économie",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il doubler la production industrielle grâce à un fonds public de 500 milliards d'euros sur cinq ans ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Doubler la production industrielle avec un fonds public de 500 Md€ sur 5 ans",
+     "mesures": [
+      "M258"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D185",
+  "titre": "Production de voitures électriques",
+  "theme": "Économie",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il produire en France un million de voitures électriques vendues moins de 10 000 euros ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Produire en France un million de voitures électriques à moins de 10 000 €",
+     "mesures": [
+      "M259"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D186",
+  "titre": "Transparence des comptes des entreprises",
+  "theme": "Économie",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il ouvrir les comptes des entreprises à un contrôle extérieur ?",
+   "oui": {
+    "type": "choix",
+    "question": "Comment ?",
+    "options": [
+     {
+      "libelle": "Les rendre publics",
+      "suite": {
+       "feuille": {
+        "libelle": "Lever le secret commercial et bancaire et publier les comptes des entreprises",
+        "mesures": [
+         "M337"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Contrôle des travailleurs",
+      "suite": {
+       "feuille": {
+        "libelle": "Droit de contrôle des travailleurs sur les comptes des entreprises et banques",
+        "mesures": [
+         "M338"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D187",
+  "titre": "Budget de l'Éducation nationale",
+  "theme": "Éducation",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il sanctuariser le budget de l'Éducation nationale et recruter des infirmières scolaires ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Sanctuariser le budget de l'Éducation nationale et recruter des infirmières scolaires",
+     "mesures": [
+      "M028"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D188",
+  "titre": "Programmation scolaire",
+  "theme": "Éducation",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il adopter une loi de programmation scolaire sur cinq ans ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Adopter une loi de programmation scolaire sur cinq ans",
+     "mesures": [
+      "M104"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D189",
+  "titre": "Recrutement d'enseignants",
+  "theme": "Éducation",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il recruter 90 000 enseignants ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Recruter 90 000 enseignants",
+     "mesures": [
+      "M251"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D190",
+  "titre": "Salaire des enseignants",
+  "theme": "Éducation",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il augmenter le salaire des enseignants ?",
+   "oui": {
+    "type": "choix",
+    "question": "De combien ?",
+    "options": [
+     {
+      "libelle": "Environ 20 %",
+      "suite": {
+       "type": "choix",
+       "question": "Avec quel statut ?",
+       "options": [
+        {
+         "libelle": "Statut actuel",
+         "suite": {
+          "feuille": {
+           "libelle": "Augmenter de 20 % en moyenne le salaire des enseignants",
+           "mesures": [
+            "M135"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "Recrutement contractuel",
+         "suite": {
+          "feuille": {
+           "libelle": "Hausse de 20 % en cinq ans, enseignants recrutés comme contractuels",
+           "mesures": [
+            "M085"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "libelle": "200 à 500 € par mois",
+      "suite": {
+       "feuille": {
+        "libelle": "Augmenter le salaire des enseignants de 200 à 500 € nets par mois",
+        "mesures": [
+         "M160"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D191",
+  "titre": "Places dans le supérieur",
+  "theme": "Éducation",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il ouvrir 300 000 places supplémentaires dans l'enseignement supérieur public ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Ouvrir 300 000 places supplémentaires dans l'enseignement supérieur public",
+     "mesures": [
+      "M253"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D192",
+  "titre": "Examens au collège",
+  "theme": "Éducation",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il instaurer des examens de passage dans la scolarité obligatoire ?",
+   "oui": {
+    "type": "choix",
+    "question": "Jusqu'où ?",
+    "options": [
+     {
+      "libelle": "À l'entrée en sixième",
+      "suite": {
+       "feuille": {
+        "libelle": "Examen d'entrée en sixième et groupes de niveau",
+        "mesures": [
+         "M203",
+         "M380"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "À chaque cycle",
+      "suite": {
+       "feuille": {
+        "libelle": "Supprimer le collège unique et instaurer des examens à chaque cycle",
+        "mesures": [
+         "M236"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D193",
+  "titre": "Taille des classes de primaire",
+  "theme": "Éducation",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il réduire la taille des classes de primaire ?",
+   "oui": {
+    "type": "choix",
+    "question": "Avec quel objectif ?",
+    "options": [
+     {
+      "libelle": "Moyenne générale",
+      "suite": {
+       "feuille": {
+        "libelle": "Moins de 20 élèves en moyenne d'ici cinq ans",
+        "mesures": [
+         "M161"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Cible par type d'école",
+      "suite": {
+       "feuille": {
+        "libelle": "19 élèves en 2032, 12 en éducation prioritaire",
+        "mesures": [
+         "M289"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D194",
+  "titre": "Frais d'études des étrangers",
+  "theme": "Éducation",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il mettre fin à la gratuité des études supérieures pour les étudiants étrangers ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Mettre fin à la gratuité des études supérieures pour les étudiants étrangers",
+     "mesures": [
+      "M237"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D195",
+  "titre": "Accès à l'enseignement supérieur",
+  "theme": "Éducation",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il modifier les règles d'accès à l'enseignement supérieur ?",
+   "oui": {
+    "type": "choix",
+    "question": "Dans quel sens ?",
+    "options": [
+     {
+      "libelle": "Plus de sélection",
+      "suite": {
+       "feuille": {
+        "libelle": "Instaurer une sélection à l'entrée de l'université",
+        "mesures": [
+         "M137"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Moins de sélection",
+      "suite": {
+       "type": "choix",
+       "question": "Comment ?",
+       "options": [
+        {
+         "libelle": "Nouvelle plateforme",
+         "suite": {
+          "feuille": {
+           "libelle": "Remplacer Parcoursup et MonMaster par une plateforme sans lettre de motivation",
+           "mesures": [
+            "M290"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "Accès libre",
+         "suite": {
+          "feuille": {
+           "libelle": "Supprimer Parcoursup et garantir l'accès à la formation de son choix",
+           "mesures": [
+            "M046",
+            "M252"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D196",
+  "titre": "Établissements publics autonomes",
+  "theme": "Éducation",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il créer 1 000 établissements publics « libres » pouvant adapter programmes et calendrier ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Créer 1 000 établissements publics pouvant adapter programmes et calendrier",
+     "mesures": [
+      "M204"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D197",
+  "titre": "Téléphone portable à l'école",
+  "theme": "Éducation",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il interdire le téléphone portable à l'école primaire, au collège et au lycée ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Interdire le téléphone portable à l'école primaire, au collège et au lycée",
+     "mesures": [
+      "M136"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D198",
+  "titre": "Mixité sociale dans le privé",
+  "theme": "Éducation",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il appliquer un principe de mixité sociale aux établissements scolaires privés ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Appliquer un principe de mixité sociale aux établissements scolaires privés",
+     "mesures": [
+      "M105"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D199",
+  "titre": "Carte scolaire",
+  "theme": "Éducation",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il supprimer la carte scolaire et instaurer un chèque-éducation ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Supprimer la carte scolaire et instaurer un chèque-éducation",
+     "mesures": [
+      "M084"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D200",
+  "titre": "Collèges en difficulté",
+  "theme": "Éducation",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il fermer les 100 collèges les plus en difficulté et répartir leurs élèves dans d'autres établissements ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Fermer les 100 collèges en plus grande difficulté et répartir leurs élèves",
+     "mesures": [
+      "M162"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D201",
+  "titre": "Voitures électriques en location sociale",
+  "theme": "Énergie et climat",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il proposer un million de voitures électriques en location sociale ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Un million de voitures électriques en location sociale, environ 100 € par mois",
+     "mesures": [
+      "M093",
+      "M326"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D202",
+  "titre": "Prix du carbone",
+  "theme": "Énergie et climat",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il fixer un prix du carbone en France et inscrire l'objectif de neutralité carbone ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Fixer un prix du carbone en France et inscrire l'objectif de neutralité carbone",
+     "mesures": [
+      "M327"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D203",
+  "titre": "Politique nucléaire",
+  "theme": "Énergie et climat",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il modifier la politique nucléaire ?",
+   "oui": {
+    "type": "choix",
+    "question": "Dans quel sens ?",
+    "options": [
+     {
+      "libelle": "Développer le nucléaire",
+      "suite": {
+       "type": "choix",
+       "question": "Avec quel programme ?",
+       "options": [
+        {
+         "libelle": "Sans nombre fixé",
+         "suite": {
+          "type": "choix",
+          "question": "Lequel ?",
+          "options": [
+           {
+            "libelle": "Avec les renouvelables",
+            "suite": {
+             "feuille": {
+              "libelle": "Lancer de nouveaux réacteurs en complément des renouvelables",
+              "mesures": [
+               "M101"
+              ]
+             }
+            }
+           },
+           {
+            "libelle": "Prolonger et construire",
+            "suite": {
+             "feuille": {
+              "libelle": "Prolonger les réacteurs à 60 ans et construire EPR et mini-réacteurs",
+              "mesures": [
+               "M089"
+              ]
+             }
+            }
+           }
+          ]
+         }
+        },
+        {
+         "libelle": "Avec un nombre fixé",
+         "suite": {
+          "type": "choix",
+          "question": "Combien ?",
+          "options": [
+           {
+            "libelle": "14 EPR",
+            "suite": {
+             "feuille": {
+              "libelle": "Lancer 8 EPR en plus des 6 déjà prévus",
+              "mesures": [
+               "M146"
+              ]
+             }
+            }
+           },
+           {
+            "libelle": "20 EPR2 et 12 petits réacteurs",
+            "suite": {
+             "feuille": {
+              "libelle": "Construire 20 EPR2 et 12 petits réacteurs d'ici 2050",
+              "mesures": [
+               "M246"
+              ]
+             }
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     },
+     {
+      "libelle": "Sortir du nucléaire",
+      "suite": {
+       "feuille": {
+        "libelle": "Planifier la sortie du nucléaire vers 100 % de renouvelables",
+        "mesures": [
+         "M054",
+         "M281"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D204",
+  "titre": "Jets privés",
+  "theme": "Énergie et climat",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il interdire l'atterrissage des jets privés en France puis en Europe ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Interdire l'atterrissage des jets privés en France puis en Europe",
+     "mesures": [
+      "M283"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D205",
+  "titre": "Marché européen de l'électricité",
+  "theme": "Énergie et climat",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il sortir des règles du marché européen de l'électricité ?",
+   "oui": {
+    "type": "choix",
+    "question": "Avec quel objectif ?",
+    "options": [
+     {
+      "libelle": "Un prix fondé sur les coûts",
+      "suite": {
+       "feuille": {
+        "libelle": "Fixer le prix de l'électricité sur le coût historique du nucléaire",
+        "mesures": [
+         "M030"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Une baisse chiffrée",
+      "suite": {
+       "type": "choix",
+       "question": "Laquelle ?",
+       "options": [
+        {
+         "libelle": "-30 % gaz et électricité",
+         "suite": {
+          "feuille": {
+           "libelle": "Baisser de 30 % les prix du gaz et de l'électricité",
+           "mesures": [
+            "M245"
+           ]
+          }
+         }
+        },
+        {
+         "libelle": "-50 % électricité",
+         "suite": {
+          "feuille": {
+           "libelle": "Diviser par deux le prix de l'électricité",
+           "mesures": [
+            "M355"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "D206",
+  "titre": "Géoénergie",
+  "theme": "Énergie et climat",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il quintupler la production de géoénergie d'ici 2035 ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Quintupler la production de géoénergie d'ici 2035",
+     "mesures": [
+      "M177"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D207",
+  "titre": "Vitesse sur autoroute",
+  "theme": "Énergie et climat",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il abaisser à 110 km/h la vitesse maximale des véhicules thermiques sur autoroute ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Abaisser à 110 km/h la vitesse des véhicules thermiques sur autoroute",
+     "mesures": [
+      "M282"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D208",
+  "titre": "Soutien aux renouvelables",
+  "theme": "Énergie et climat",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il mettre fin aux subventions à l'éolien et au solaire ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Mettre fin au soutien public à l'éolien et au solaire",
+     "mesures": [
+      "M192",
+      "M029",
+      "M240"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D209",
+  "titre": "Prix du gaz et gaz russe",
+  "theme": "Énergie et climat",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il baisser de 20 % le prix du gaz et réautoriser les importations de gaz russe ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Baisser de 20 % le prix du gaz et réautoriser les importations de gaz russe",
+     "mesures": [
+      "M357"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D210",
+  "titre": "Zones à faibles émissions",
+  "theme": "Énergie et climat",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il supprimer les zones à faibles émissions (ZFE) ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Supprimer les zones à faibles émissions (ZFE)",
+     "mesures": [
+      "M381"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D211",
+  "titre": "Sortie des énergies fossiles",
+  "theme": "Énergie et climat",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il engager 200 Md€ d'investissements pour sortir des énergies fossiles dès les premiers mois du quinquennat ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Engager 200 Md€ dès le début du quinquennat pour sortir des énergies fossiles",
+     "mesures": [
+      "M092"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D212",
+  "titre": "Adaptation au changement climatique",
+  "theme": "Énergie et climat",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il créer un fonds unique d'adaptation au changement climatique de 2 Md€ par an ?",
+   "oui": {
+    "feuille": {
+     "libelle": "Créer un fonds unique d'adaptation au changement climatique de 2 Md€ par an",
+     "mesures": [
+      "M147"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "D213",
+  "titre": "Pompes à chaleur",
+  "theme": "Énergie et climat",
+  "racine": {
+   "type": "oui_non",
+   "question": "Faut-il lancer un programme national de pompes à chaleur ?",
+   "oui": {
+    "type": "choix",
+    "question": "Sous quelle forme ?",
+    "options": [
+     {
+      "libelle": "Volume d'installation",
+      "suite": {
+       "feuille": {
+        "libelle": "Installer 2 millions de pompes à chaleur par an",
+        "mesures": [
+         "M247"
+        ]
+       }
+      }
+     },
+     {
+      "libelle": "Tarif social",
+      "suite": {
+       "feuille": {
+        "libelle": "Vendre un million de pompes à chaleur à tarif social, 1 € par jour",
+        "mesures": [
+         "M097"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+]
