@@ -19,8 +19,23 @@ Ce dépôt contient le corpus de mesures, leur notation, les outils qui servent 
 
 Ouvrir `web/index.html` dans un navigateur (aucun serveur nécessaire).
 
+L'écran d'accueil propose deux modes :
+
+- **Campagne** : le jeu décrit ci-dessous, avec indicateurs, victoire et défaite.
+- **Exploration** : les dossiers des thèmes choisis (tous par défaut), dans un ordre aléatoire, avec les mêmes cartes et la révélation des candidats, mais sans indicateurs ni condition de fin. Après chaque dossier, le joueur peut continuer ou passer au **bilan**, qui présente :
+  - le ou les candidats les plus proches de ses choix (tête du classement, avec un avertissement si le résultat repose sur moins de 3 mesures) ;
+  - son taux d'accord avec chaque candidat, globalement puis par thème ;
+  - le récapitulatif des mesures retenues, par thème, et des dossiers laissés en statu quo.
+
+  Calcul des affinités (`Moteur.affinites`) : une mesure retenue compte comme un accord pour son candidat ; les autres mesures du même dossier (options non choisies, ou toutes en cas de statu quo) comptent comme un désaccord. Le taux affiché est accords ÷ mesures rencontrées ; le classement utilise un taux lissé (accords + 2) ÷ (rencontrées + 4), qui tire les petits échantillons vers 50 % et favorise les candidats dont le joueur a tranché davantage de mesures (constante `LISSAGE` de `web/engine.js`). Les ex æquo sont tous affichés.
+
+  Dans le bilan, les barres d'affinité et l'encadré du candidat le plus proche prennent la couleur habituellement associée au parti de chaque candidat (table `COULEURS_PARTIS` de `web/app.js`). Ces couleurs n'apparaissent qu'une fois les décisions prises.
+
+En mode Campagne :
+
 - 50 tours ; à chaque tour, un **dossier** tiré au hasard parmi les 213 de `data/dossiers.json`.
 - Un dossier est un arbre de questions binaires : la racine est un oui/non, les nœuds intermédiaires sont des choix entre deux options, les feuilles sont des mesures. Répondre « non » applique l'inverse de l'effet moyen des feuilles situées sous la question.
+- Chaque question s'affiche sur une carte carrée qu'on fait glisser : à droite pour « Oui », à gauche pour « Non ». Pour un choix entre deux options, la gauche prend la première, la droite la seconde. On peut glisser au doigt ou à la souris, utiliser les flèches ← → du clavier, ou cliquer sur les boutons sous la carte. La carte de détail qui suit chaque décision se fait glisser de la même façon, d'un côté ou de l'autre, pour passer au dossier suivant (ou avec ← →, Entrée, ou le bouton).
 - Les six indicateurs partent de 50 ; la partie est perdue dès que l'un d'eux atteint 0 (ils plafonnent à 100).
 - La difficulté fixe la valeur d'une unité d'impact : 2, 3 ou 4 points.
 - Le nom des candidats n'apparaît jamais pendant la décision. Une fois le dossier tranché, une carte révèle la ou les mesures retenues (candidat, parti, statut, chiffrage, justification des effets, lien vers la source), ou, en cas de statu quo, les mesures écartées. Les jauges s'animent en même temps.
@@ -62,7 +77,7 @@ outils/
 | `mesure` | Intitulé court (120 caractères au plus) |
 | `detail` | Précisions, chiffrage annoncé |
 | `source_url`, `date_source` | Source consultée et date de publication |
-| `statut` | `programme_officiel` ou `declaration` |
+| `statut` | `programme_officiel`, `declaration`, ou `retiree` pour une mesure abandonnée par le candidat (conservée) |
 
 ### `data/impacts_mesures.csv`
 
@@ -87,6 +102,23 @@ La notation suit [outils/consignes_aveugle.md](outils/consignes_aveugle.md). Les
 
 ## Utilisation
 
+### Mettre à jour les mesures avec Claude Code
+
+```
+/maj-mesures [candidat ...] [--nombre N]
+```
+
+Le skill (`.claude/skills/maj-mesures/`) enchaîne :
+
+1. **Recherche web** par un agent `chercheur-mesures` par candidat : mesures nouvelles, modifiées ou abandonnées, avec leur thème et leur source. `--nombre N` fixe le nombre de mesures actives attendu par candidat.
+2. **Contrôle et anonymisation** (`preparer.py`) : format, thèmes, sources, doublons, noms de candidats ou de partis dans les champs lus par les agents aveugles. Les mesures reçoivent des codes aléatoires.
+3. **Notation à l'aveugle** par des agents `noteur-aveugle`, qui ne voient que les consignes et un lot anonymisé.
+4. **Placement à l'aveugle** dans les dossiers par un agent `placeur-dossiers`.
+5. **Fiche de relecture** (`integrer.py`) : ajouts, modifications et retraits avec sources et notes, dossiers avant et après.
+6. **Intégration après validation** (`integrer.py --appliquer`) : mise à jour de `data/` et régénération de `web/data.js`.
+
+Une modification remplace la mesure et sa note (l'historique est dans git). Un retrait passe la mesure au statut `retiree`. Les fichiers intermédiaires restent dans `travail/`, ignoré par git.
+
 ### Fusionner les CSV par candidat
 
 ```sh
@@ -103,7 +135,7 @@ Il ne demande que la bibliothèque standard de Python 3.
 
 ### Noter les impacts
 
-On donne à un noteur (humain ou modèle) les consignes et un fichier d'entrée qui ne contient que les colonnes `code`, `mesure` et `chiffrage`, sans le nom du candidat. Sa sortie est ensuite rattachée au corpus par l'identifiant.
+C'est ce que fait `/maj-mesures` à l'étape 3. À la main : on donne à un noteur (humain ou modèle) les consignes et un fichier d'entrée qui ne contient que les colonnes `code`, `mesure` et `chiffrage`, sans le nom du candidat. Sa sortie est ensuite rattachée au corpus par l'identifiant.
 
 ## État des données
 

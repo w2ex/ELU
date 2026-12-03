@@ -19,6 +19,7 @@ mesures = {
     i: {
         "candidat": r["candidat"],
         "parti": r["parti"],
+        "theme": r["theme"],
         "intitule": r["mesure"],
         "detail": r["detail"],
         "source": r["source_url"],
