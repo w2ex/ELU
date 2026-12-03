@@ -8,6 +8,8 @@
     pointsParUnite: 2,
     min: 0,
     max: 100,
+    mode: "campagne", // "campagne" : indicateurs, victoire et défaite ; "exploration" : ni l'un ni l'autre
+    themes: null, // exploration : liste des thèmes de dossiers retenus (null = tous)
   };
 
   /** Toutes les feuilles accessibles depuis un nœud. */
@@ -38,7 +40,11 @@
     const cfg = { ...CONFIG, ...config };
     const valeurs = {};
     data.indicateurs.forEach((k) => (valeurs[k] = cfg.valeurInitiale));
-    const pioche = melanger(data.dossiers, rng).slice(0, cfg.nbTours);
+    // En exploration, tous les dossiers sont proposés (dans un ordre aléatoire)
+    const source = cfg.mode === "exploration" && cfg.themes ? data.dossiers.filter((d) => cfg.themes.includes(d.theme)) : data.dossiers;
+    if (!source.length) throw new Error("Aucun dossier pour ces thèmes");
+    const nb = cfg.mode === "exploration" ? source.length : cfg.nbTours;
+    const pioche = melanger(source, rng).slice(0, nb);
     return {
       cfg,
       indicateurs: data.indicateurs,
@@ -49,7 +55,7 @@
       noeud: pioche[0].racine,
       chemin: [], // libellés des réponses données dans le dossier en cours
       historique: [],
-      statut: "en_cours", // en_cours | defaite | victoire
+      statut: "en_cours", // en_cours | defaite | victoire | terminee (exploration)
       causeDefaite: null,
     };
   }
@@ -57,6 +63,10 @@
   /** Applique un effet (en unités) et renvoie les variations réellement appliquées (en points). */
   function appliquer(etat, effet) {
     const delta = {};
+    if (etat.cfg.mode === "exploration") {
+      etat.indicateurs.forEach((k) => (delta[k] = 0));
+      return delta;
+    }
     etat.indicateurs.forEach((k, i) => {
       const avant = etat.valeurs[k];
       const apres = Math.min(etat.cfg.max, Math.max(etat.cfg.min, avant + effet[i] * etat.cfg.pointsParUnite));
@@ -82,12 +92,12 @@
       delta,
     });
     etat.tour += 1;
-    const tombe = etat.indicateurs.find((k) => etat.valeurs[k] <= etat.cfg.min);
+    const tombe = etat.cfg.mode === "campagne" && etat.indicateurs.find((k) => etat.valeurs[k] <= etat.cfg.min);
     if (tombe) {
       etat.statut = "defaite";
       etat.causeDefaite = tombe;
     } else if (etat.tour >= etat.pioche.length) {
-      etat.statut = "victoire";
+      etat.statut = etat.cfg.mode === "campagne" ? "victoire" : "terminee";
     }
     return { decision, delta, retenues, ecartees };
   }
@@ -125,12 +135,55 @@
       etat.chemin.push(opt.libelle);
       suite = opt.suite;
     }
-    if (suite.feuille) return terminerDossier(etat, suite.feuille.libelle, suite.feuille.effet, suite.feuille.mesures, []);
+    if (suite.feuille) {
+      // Les mesures des autres feuilles du dossier sont celles que le joueur n'a pas choisies
+      const retenues = suite.feuille.mesures;
+      const ecartees = feuilles(etat.dossier.racine).flatMap((f) => f.mesures).filter((id) => !retenues.includes(id));
+      return terminerDossier(etat, suite.feuille.libelle, suite.feuille.effet, retenues, ecartees);
+    }
     etat.noeud = suite;
     return null;
   }
 
-  const api = { CONFIG, feuilles, effetNon, nouvellePartie, repondre, dossierSuivant };
+  /**
+   * Affinités du joueur avec chaque candidat, d'après l'historique.
+   * Une mesure retenue = un accord pour son candidat ; une mesure écartée = un désaccord.
+   * `infos(id)` renvoie { candidat, parti, theme } pour une mesure.
+   * Renvoie { global: [...], parTheme: { theme: [...] } }, chaque liste triée de la plus proche à la moins proche.
+   * Le tri utilise un taux lissé (accords + LISSAGE) / (rencontrées + 2 × LISSAGE) : chaque candidat part de
+   * LISSAGE accords et LISSAGE désaccords fictifs, ce qui tire les petits échantillons vers 50 %.
+   */
+  const LISSAGE = 2;
+
+  function affinites(historique, infos) {
+    const global = new Map();
+    const parTheme = new Map();
+    const compter = (table, cle, m, accord) => {
+      if (!table.has(cle)) table.set(cle, { candidat: m.candidat, parti: m.parti, accords: 0, rencontrees: 0 });
+      const c = table.get(cle);
+      c.rencontrees += 1;
+      if (accord) c.accords += 1;
+    };
+    for (const h of historique) {
+      for (const [ids, accord] of [[h.retenues || [], true], [h.ecartees || [], false]]) {
+        for (const id of ids) {
+          const m = infos(id);
+          compter(global, m.candidat, m, accord);
+          if (!parTheme.has(m.theme)) parTheme.set(m.theme, new Map());
+          compter(parTheme.get(m.theme), m.candidat, m, accord);
+        }
+      }
+    }
+    const trier = (table) =>
+      [...table.values()]
+        .map((c) => ({ ...c, taux: c.accords / c.rencontrees, score: (c.accords + LISSAGE) / (c.rencontrees + 2 * LISSAGE) }))
+        .sort((a, b) => b.score - a.score || b.rencontrees - a.rencontrees || a.candidat.localeCompare(b.candidat, "fr"));
+    const themes = {};
+    for (const [t, table] of parTheme) themes[t] = trier(table);
+    return { global: trier(global), parTheme: themes };
+  }
+
+  const api = { CONFIG, feuilles, effetNon, nouvellePartie, repondre, dossierSuivant, affinites };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Moteur = api;
 })(typeof window !== "undefined" ? window : globalThis);

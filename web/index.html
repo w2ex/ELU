@@ -2,61 +2,112 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ELU — démo</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="barre">
     <div class="marque">ELU <span class="version">démo</span></div>
-    <div class="tour" id="tour" hidden></div>
+    <div class="barre-droite">
+      <div class="tour" id="tour" hidden></div>
+      <button class="bouton lien" id="accueil" type="button" hidden>Accueil</button>
+    </div>
   </header>
 
   <section class="jauges" id="jauges" aria-label="Indicateurs" hidden></section>
 
   <main id="scene">
-    <!-- Écran d'accueil -->
-    <article class="carte accueil" id="ecran-accueil">
+    <!-- Écran d'accueil : choix du mode -->
+    <section class="accueil" id="ecran-accueil">
       <h1>Présidentielle 2027</h1>
-      <p>Vous êtes candidat. Pendant <strong>50 tours</strong>, vous trancherez des dossiers tirés des programmes et déclarations des candidats déclarés.</p>
-      <p>Six indicateurs partent de 50. Si l'un d'eux tombe à <strong>0</strong>, votre campagne s'arrête.</p>
-      <p class="discret">L'auteur de chaque mesure n'est révélé qu'après votre décision. Les effets sont des estimations simplifiées, discutables, et ne constituent pas une évaluation des programmes.</p>
-      <fieldset class="difficulte">
-        <legend>Difficulté</legend>
-        <label><input type="radio" name="diff" value="2" checked> Découverte <span class="discret">(1 unité = 2 points)</span></label>
-        <label><input type="radio" name="diff" value="3"> Normale <span class="discret">(3 points)</span></label>
-        <label><input type="radio" name="diff" value="4"> Exigeante <span class="discret">(4 points)</span></label>
+      <p class="discret">Des dossiers tirés des programmes et déclarations des candidats déclarés. L'auteur de chaque mesure n'est révélé qu'après votre décision.</p>
+
+      <div class="modes">
+        <article class="carte mode">
+          <div class="etiquette">Mode 1</div>
+          <h2>Campagne</h2>
+          <p>Vous êtes candidat. Pendant <strong>50 tours</strong>, acceptez ou rejetez des mesures. Six indicateurs partent de 50 : si l'un d'eux tombe à <strong>0</strong>, votre campagne s'arrête.</p>
+          <fieldset class="difficulte">
+            <legend>Difficulté</legend>
+            <label><input type="radio" name="diff" value="2" checked> Découverte <span class="discret">(1 unité = 2 points)</span></label>
+            <label><input type="radio" name="diff" value="3"> Normale <span class="discret">(3 points)</span></label>
+            <label><input type="radio" name="diff" value="4"> Exigeante <span class="discret">(4 points)</span></label>
+          </fieldset>
+          <button class="bouton principal" id="commencer" type="button">Commencer la campagne</button>
+        </article>
+
+        <article class="carte mode">
+          <div class="etiquette">Mode 2</div>
+          <h2>Exploration</h2>
+          <p>Parcourez librement les mesures des candidats, dossier par dossier, et découvrez qui propose quoi. Pas d'indicateurs, ni victoire ni défaite : passez au bilan quand vous voulez pour voir de quels candidats vous êtes le plus proche.</p>
+          <button class="bouton principal" id="explorer" type="button">Explorer les mesures</button>
+        </article>
+      </div>
+
+      <p class="discret">Les effets du mode Campagne sont des estimations simplifiées, discutables, et ne constituent pas une évaluation des programmes.</p>
+    </section>
+
+    <!-- Exploration : choix des thèmes, après le choix du mode -->
+    <article class="carte" id="ecran-themes" hidden>
+      <div class="etiquette">Exploration</div>
+      <h1>Quels thèmes voulez-vous explorer ?</h1>
+      <p class="discret">Tous les thèmes sont sélectionnés par défaut. Touchez un thème pour l'ajouter ou le retirer.</p>
+      <fieldset class="filtre-themes">
+        <legend>Thèmes <span class="discret" id="themes-compte"></span></legend>
+        <div class="filtre-actions">
+          <button class="bouton lien" id="themes-tous" type="button">Tous</button>
+          <button class="bouton lien" id="themes-aucun" type="button">Aucun</button>
+        </div>
+        <div class="puces" id="themes-liste"></div>
       </fieldset>
-      <button class="bouton principal" id="commencer">Commencer la campagne</button>
+      <div class="actions-themes">
+        <button class="bouton" id="themes-retour" type="button">← Retour</button>
+        <button class="bouton principal" id="explorer-commencer" type="button">Explorer</button>
+      </div>
     </article>
 
-    <!-- Dossier en cours -->
-    <article class="carte dossier" id="ecran-dossier" hidden>
-      <div class="etiquette" id="d-theme"></div>
-      <h2 id="d-titre"></h2>
-      <ol class="fil" id="d-fil" aria-label="Réponses déjà données"></ol>
-      <p class="question" id="d-question"></p>
+    <!-- Dossier en cours : carte à faire glisser (droite = accepter, gauche = refuser) -->
+    <section class="zone-dossier" id="ecran-dossier" hidden>
+      <article class="carte-swipe" id="d-carte" tabindex="-1" aria-describedby="d-aide">
+        <div class="tampon tampon-gauche" aria-hidden="true"></div>
+        <div class="tampon tampon-droite" aria-hidden="true"></div>
+        <div class="etiquette" id="d-theme"></div>
+        <h2 id="d-titre"></h2>
+        <ol class="fil" id="d-fil" aria-label="Réponses déjà données"></ol>
+        <p class="question" id="d-question"></p>
+      </article>
       <div class="reponses" id="d-reponses"></div>
-    </article>
+      <p class="aide discret" id="d-aide">Faites glisser la carte, ou utilisez les flèches ← → du clavier.</p>
+    </section>
 
     <!-- Détail de la décision : affiché pendant l'animation des jauges -->
-    <article class="carte mesure" id="ecran-mesure" hidden aria-live="polite">
-      <div class="etiquette" id="m-etiquette"></div>
-      <h2 id="m-titre"></h2>
-      <div id="m-contenu"></div>
-      <button class="bouton principal" id="m-suivant" type="button">Dossier suivant</button>
-    </article>
+    <section class="zone-dossier" id="ecran-mesure" hidden>
+      <article class="carte-swipe carte-mesure" id="m-carte" tabindex="-1" aria-live="polite" aria-describedby="m-aide">
+        <div class="tampon tampon-gauche" aria-hidden="true">Suivant</div>
+        <div class="tampon tampon-droite" aria-hidden="true">Suivant</div>
+        <div class="etiquette" id="m-etiquette"></div>
+        <h2 id="m-titre"></h2>
+        <div id="m-contenu"></div>
+      </article>
+      <div class="actions-mesure">
+        <button class="bouton principal" id="m-suivant" type="button">Dossier suivant</button>
+        <button class="bouton" id="m-bilan" type="button" hidden>Voir le bilan</button>
+      </div>
+      <p class="aide discret" id="m-aide">Faites glisser la carte d'un côté ou de l'autre, ou appuyez sur ← → ou Entrée.</p>
+    </section>
 
     <!-- Fin de partie -->
     <article class="carte fin" id="ecran-fin" hidden>
       <h1 id="f-titre"></h1>
       <p id="f-texte"></p>
       <ul class="effets" id="f-valeurs"></ul>
-      <details>
+      <div id="f-exploration" hidden></div>
+      <details id="f-details">
         <summary>Revoir vos décisions</summary>
         <ol class="historique" id="f-historique"></ol>
       </details>
-      <button class="bouton principal" id="rejouer">Nouvelle partie</button>
+      <button class="bouton principal" id="rejouer" type="button">Retour à l'accueil</button>
     </article>
   </main>
 
