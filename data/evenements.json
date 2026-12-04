@@ -1,0 +1,1008 @@
+[
+  {
+    "id": "E001",
+    "phase": "campagne",
+    "titre": "Une offre de financement",
+    "texte": "Un intermédiaire représentant une puissance étrangère propose de financer discrètement votre campagne, en échange de « gestes » une fois au pouvoir. Ce financement serait illégal.",
+    "type": "choix",
+    "options": [
+      {
+        "libelle": "Refuser",
+        "effet": {},
+        "consequence": "Votre équipe décline l'offre. La campagne continue avec ses moyens.",
+        "justification": "Refus discret, invisible pour l'opinion : la campagne continue sans changement."
+      },
+      {
+        "libelle": "Accepter",
+        "effet": {
+          "popularite": 4
+        },
+        "consequence": "Ces fonds permettent une campagne d'affichage et de meetings d'une ampleur nouvelle.",
+        "drapeaux": [
+          "financement_etranger"
+        ],
+        "declenche": {
+          "delai": [
+            8,
+            18
+          ],
+          "probabilite": 0.9,
+          "parmi": [
+            {
+              "id": "E151"
+            },
+            {
+              "id": "E152"
+            }
+          ]
+        },
+        "justification": "Moyens supplémentaires importants : affichage et meetings élargissent l'audience. Suites judiciaires gérées ailleurs.",
+        "a_revoir": "popularite: gain réel d'une campagne plus riche incertain"
+      }
+    ]
+  },
+  {
+    "id": "E002",
+    "phase": "campagne",
+    "titre": "Une rumeur sur votre vie privée",
+    "texte": "Une rumeur infondée sur votre vie privée circule largement sur les réseaux sociaux.",
+    "type": "choix",
+    "options": [
+      {
+        "libelle": "Ignorer",
+        "effet": {
+          "popularite": -3
+        },
+        "consequence": "Vous ne commentez pas. La rumeur continue de circuler.",
+        "declenche": {
+          "delai": [
+            1,
+            4
+          ],
+          "probabilite": 0.4,
+          "parmi": [
+            {
+              "id": "E051"
+            }
+          ]
+        },
+        "justification": "La rumeur continue de circuler sans réponse et entame l'image du candidat."
+      },
+      {
+        "libelle": "Démentir publiquement",
+        "effet": {
+          "popularite": -1
+        },
+        "consequence": "Votre démenti clôt le sujet, mais lui donne aussi une visibilité nouvelle.",
+        "justification": "Le démenti clôt le sujet mais lui donne une visibilité supplémentaire : coût faible.",
+        "a_revoir": "popularite: effet de l'amplification incertain"
+      }
+    ]
+  },
+  {
+    "id": "E003",
+    "phase": "campagne",
+    "titre": "Une dynamique dans les sondages",
+    "texte": "Plusieurs sondages consécutifs vous donnent en progression. La presse commence à parler de « dynamique ».",
+    "type": "subi",
+    "effet": {
+      "popularite": 4
+    },
+    "consequence": "Des électeurs indécis s'intéressent à votre candidature.",
+    "conditions": {
+      "seuils": {
+        "popularite": ">35"
+      }
+    },
+    "justification": "Une dynamique sondagière attire des indécis et nourrit un effet d'entraînement."
+  },
+  {
+    "id": "E004",
+    "phase": "campagne",
+    "titre": "Un trou d'air dans les sondages",
+    "texte": "Plusieurs sondages consécutifs vous donnent en recul. Des commentateurs doutent de votre capacité à vous qualifier.",
+    "type": "subi",
+    "effet": {
+      "popularite": -4
+    },
+    "consequence": "Une partie de vos soutiens hésite à s'engager davantage.",
+    "conditions": {
+      "seuils": {
+        "popularite": "<25"
+      }
+    },
+    "justification": "Un recul sondagier décourage des soutiens et nourrit un effet de spirale."
+  },
+  {
+    "id": "E005",
+    "phase": "campagne",
+    "titre": "Le passé d'un proche collaborateur",
+    "texte": "Des articles exhument des prises de position anciennes et controversées de l'un de vos plus proches collaborateurs.",
+    "type": "choix",
+    "options": [
+      {
+        "libelle": "Prendre vos distances",
+        "effet": {
+          "popularite": -1
+        },
+        "consequence": "Le collaborateur quitte votre équipe. L'affaire est close, au prix d'un départ remarqué.",
+        "justification": "Départ remarqué mais affaire close rapidement."
+      },
+      {
+        "libelle": "Le protéger",
+        "effet": {
+          "popularite": -3
+        },
+        "consequence": "Vous lui renouvelez votre confiance. Des journalistes continuent de fouiller.",
+        "declenche": {
+          "delai": [
+            2,
+            6
+          ],
+          "probabilite": 0.5,
+          "parmi": [
+            {
+              "id": "E052"
+            }
+          ]
+        },
+        "justification": "La polémique se prolonge, la presse continue de s'intéresser au collaborateur."
+      }
+    ]
+  },
+  {
+    "id": "E006",
+    "phase": "campagne",
+    "titre": "Des soupçons d'emplois fictifs",
+    "texte": "Un journal affirme que des membres de votre famille ont occupé des emplois fictifs à la mairie de la petite ville dont vous étiez maire.",
+    "type": "choix",
+    "options": [
+      {
+        "libelle": "Contester les accusations",
+        "effet": {
+          "popularite": -5
+        },
+        "consequence": "Vous dénoncez une manœuvre et annoncez porter plainte pour diffamation.",
+        "declenche": {
+          "delai": [
+            3,
+            12
+          ],
+          "probabilite": 0.5,
+          "parmi": [
+            {
+              "id": "E053"
+            }
+          ]
+        },
+        "justification": "Soupçons d'emplois fictifs contestés : l'affaire reste ouverte et occupe la campagne.",
+        "a_revoir": "popularite: contestation peut mobiliser le noyau dur"
+      },
+      {
+        "libelle": "Reconnaître des erreurs et rembourser",
+        "effet": {
+          "popularite": -3
+        },
+        "consequence": "Vous reconnaissez des « erreurs de gestion » et annoncez le remboursement des sommes en cause.",
+        "justification": "Aveu partiel et remboursement : choc immédiat mais sujet en partie refermé.",
+        "a_revoir": "popularite: un aveu peut aussi peser davantage"
+      }
+    ]
+  },
+  {
+    "id": "E007",
+    "phase": "campagne",
+    "titre": "Le grand meeting",
+    "texte": "Votre équipe prépare le meeting le plus important de la campagne et vous soumet deux formats.",
+    "type": "choix",
+    "options": [
+      {
+        "libelle": "Un meeting classique en salle",
+        "effet": {
+          "popularite": 2
+        },
+        "consequence": "La salle est pleine, le discours bien reçu. Un meeting réussi, sans surprise.",
+        "justification": "Meeting réussi et sans surprise : petit gain d'image."
+      },
+      {
+        "libelle": "Un grand rassemblement en plein air",
+        "effet": {},
+        "consequence": "Le pari est risqué : tout dépendra de l'affluence.",
+        "declenche": {
+          "delai": [
+            0,
+            0
+          ],
+          "probabilite": 1,
+          "parmi": [
+            {
+              "id": "E054"
+            },
+            {
+              "id": "E055"
+            }
+          ]
+        },
+        "justification": "Effet dépendant de l'affluence, non encore connu : pas d'effet immédiat.",
+        "a_revoir": "popularite: annonce ambitieuse pourrait valoir +1"
+      }
+    ]
+  },
+  {
+    "id": "E009",
+    "phase": "campagne",
+    "titre": "Un soutien inattendu",
+    "texte": "Une figure très populaire du monde sportif annonce publiquement qu'elle votera pour vous.",
+    "type": "subi",
+    "effet": {
+      "popularite": 2
+    },
+    "consequence": "L'annonce attire l'attention d'électeurs qui suivaient peu la campagne.",
+    "justification": "Soutien d'une personnalité populaire : attention d'électeurs peu impliqués."
+  },
+  {
+    "id": "E010",
+    "phase": "campagne",
+    "titre": "Votre programme contesté",
+    "texte": "Un institut indépendant publie une évaluation qui juge votre programme sous-financé de plusieurs dizaines de milliards d'euros.",
+    "type": "choix",
+    "options": [
+      {
+        "libelle": "Maintenir vos chiffres",
+        "effet": {
+          "popularite": -3
+        },
+        "consequence": "Vous contestez la méthode de l'institut. Le débat sur votre crédibilité budgétaire s'installe.",
+        "justification": "Le débat sur la crédibilité budgétaire s'installe et dure."
+      },
+      {
+        "libelle": "Revoir certaines promesses",
+        "effet": {
+          "popularite": -2
+        },
+        "consequence": "Vous annoncez un étalement de plusieurs mesures. Une partie de vos soutiens est déçue.",
+        "justification": "Étalement de mesures : soutiens déçus, mais crédibilité partiellement préservée."
+      }
+    ]
+  },
+  {
+    "id": "E020",
+    "suite": true,
+    "systeme": "debut_debat",
+    "phase": "campagne",
+    "titre": "Le débat d'entre-deux-tours",
+    "texte": "Le soir du grand débat télévisé est arrivé. Des millions de Français vous regardent. Vos cinq prochaines prises de position seront des annonces faites en direct, reprises partout dans la presse : leur effet sur votre popularité sera doublé.",
+    "type": "subi",
+    "effet": {},
+    "consequence": "Le débat commence."
+  },
+  {
+    "id": "E021",
+    "suite": true,
+    "systeme": "debat_gagne",
+    "phase": "campagne",
+    "titre": "Vainqueur du débat",
+    "texte": "À l'issue du débat, les sondages et la plupart des commentateurs vous désignent comme le vainqueur. Vos annonces ont convaincu.",
+    "type": "subi",
+    "effet": {
+      "popularite": 6
+    },
+    "consequence": "Les extraits de vos meilleures réponses circulent largement à la veille du scrutin.",
+    "justification": "Victoire nette au débat de l'entre-deux-tours, relayée à la veille du scrutin : gain d'opinion marqué mais borné, la plupart des électeurs ayant déjà fait leur choix.",
+    "a_revoir": "popularite : ampleur discutable (5 à 8), à caler avec l'équilibrage final"
+  },
+  {
+    "id": "E022",
+    "suite": true,
+    "systeme": "debat_nul",
+    "phase": "campagne",
+    "titre": "Un débat sans vainqueur",
+    "texte": "À l'issue du débat, les sondages ne départagent pas les deux candidats. Les commentateurs jugent l'échange équilibré.",
+    "type": "subi",
+    "effet": {},
+    "consequence": "Le débat ne modifie pas l'équilibre de la campagne.",
+    "justification": "Débat jugé équilibré par les sondages et les commentateurs : pas d'effet notable sur l'opinion."
+  },
+  {
+    "id": "E023",
+    "suite": true,
+    "systeme": "debat_perdu",
+    "phase": "campagne",
+    "titre": "Un débat manqué",
+    "texte": "À l'issue du débat, les sondages et la plupart des commentateurs désignent votre adversaire comme le vainqueur. Vos annonces n'ont pas convaincu.",
+    "type": "subi",
+    "effet": {
+      "popularite": -6
+    },
+    "consequence": "Vos passages les plus difficiles sont repris en boucle à la veille du scrutin.",
+    "justification": "Défaite nette au débat, passages difficiles repris à la veille du scrutin : perte d'opinion marquée, symétrique de la victoire.",
+    "a_revoir": "popularite : ampleur discutable (5 à 8), à caler avec l'équilibrage final"
+  },
+  {
+    "id": "E051",
+    "suite": true,
+    "phase": "campagne",
+    "titre": "Une polémique qui enfle",
+    "texte": "Des propos qui vous sont prêtés, sortis de leur contexte, tournent en boucle. Vos adversaires s'en emparent.",
+    "type": "subi",
+    "effet": {
+      "popularite": -3
+    },
+    "consequence": "La polémique occupe plusieurs jours de campagne.",
+    "justification": "Polémique sur des propos sortis de leur contexte : plusieurs jours de campagne perdus."
+  },
+  {
+    "id": "E052",
+    "suite": true,
+    "phase": "toutes",
+    "titre": "Nouvelles révélations sur votre collaborateur",
+    "texte": "De nouveaux écrits de votre collaborateur sont publiés. On vous reproche de l'avoir défendu.",
+    "type": "subi",
+    "effet": {
+      "popularite": -4
+    },
+    "consequence": "Votre jugement est mis en cause dans la presse.",
+    "justification": "Jugement du candidat mis en cause après l'avoir défendu : affaire qui dure."
+  },
+  {
+    "id": "E053",
+    "suite": true,
+    "phase": "toutes",
+    "titre": "Une enquête judiciaire",
+    "texte": "Le parquet ouvre une enquête préliminaire sur les emplois de votre famille à la mairie.",
+    "type": "subi",
+    "effet": {
+      "popularite": -5
+    },
+    "consequence": "L'affaire revient au premier plan de l'actualité.",
+    "justification": "Ouverture d'une enquête préliminaire : l'affaire revient au premier plan."
+  },
+  {
+    "id": "E054",
+    "suite": true,
+    "phase": "campagne",
+    "titre": "Un rassemblement réussi",
+    "texte": "La foule dépasse toutes les attentes. Les images du rassemblement font l'ouverture des journaux télévisés.",
+    "type": "subi",
+    "effet": {
+      "popularite": 5
+    },
+    "consequence": "Votre campagne donne une image de force.",
+    "justification": "Images d'une foule nombreuse en ouverture des journaux : image de force."
+  },
+  {
+    "id": "E055",
+    "suite": true,
+    "phase": "campagne",
+    "titre": "Un rassemblement clairsemé",
+    "texte": "Sous une pluie battante, l'esplanade reste à moitié vide. Les photos circulent abondamment.",
+    "type": "subi",
+    "effet": {
+      "popularite": -5
+    },
+    "consequence": "Vos adversaires ironisent sur votre capacité à mobiliser.",
+    "justification": "Images d'une esplanade à moitié vide largement diffusées : doute sur la capacité à mobiliser."
+  },
+  {
+    "id": "E101",
+    "phase": "mandat",
+    "titre": "Inondations",
+    "texte": "Des crues exceptionnelles frappent plusieurs départements. Des milliers de foyers sont sinistrés.",
+    "type": "choix",
+    "options": [
+      {
+        "libelle": "Mobiliser les dispositifs existants",
+        "effet": {
+          "budget": -2,
+          "popularite": -4,
+          "economie": -3,
+          "cohesion_sociale": -3,
+          "environnement": -2
+        },
+        "consequence": "Les dispositifs d'indemnisation habituels s'appliquent, avec leurs délais.",
+        "justification": "Crues : dégâts et pollutions locales ; indemnisation lente via régimes existants, mécontentement des sinistrés."
+      },
+      {
+        "libelle": "Débloquer un fonds d'urgence",
+        "effet": {
+          "budget": -3,
+          "popularite": -1,
+          "economie": -2,
+          "cohesion_sociale": -1,
+          "environnement": -2
+        },
+        "consequence": "Les aides arrivent rapidement, au prix d'une dépense imprévue.",
+        "justification": "Mêmes dégâts ; fonds d'urgence de l'ordre de 1 à 2 Md€, aides rapides qui limitent les tensions.",
+        "a_revoir": "budget: montant du fonds incertain"
+      }
+    ]
+  },
+  {
+    "id": "E102",
+    "phase": "mandat",
+    "titre": "Cyberattaque contre les hôpitaux",
+    "texte": "Une cyberattaque coordonnée paralyse les systèmes informatiques de dizaines d'hôpitaux. Des opérations sont reportées.",
+    "type": "choix",
+    "options": [
+      {
+        "libelle": "S'en remettre aux plans existants",
+        "effet": {
+          "budget": -1,
+          "popularite": -4,
+          "economie": -1,
+          "cohesion_sociale": -4,
+          "securite_defense": -5
+        },
+        "consequence": "Les hôpitaux reprennent leur activité en quelques semaines. Les failles demeurent.",
+        "justification": "Soins reportés, failles non corrigées : vulnérabilité des services publics exposée."
+      },
+      {
+        "libelle": "Lancer un plan de cybersécurité",
+        "effet": {
+          "budget": -4,
+          "popularite": -1,
+          "economie": -1,
+          "cohesion_sociale": -3,
+          "securite_defense": -2
+        },
+        "consequence": "Un plan d'investissement renforce la protection des hôpitaux et des services publics.",
+        "justification": "Mêmes perturbations ; plan d'investissement de quelques Md€ qui renforce la protection.",
+        "a_revoir": "budget: ampleur du plan incertaine"
+      }
+    ]
+  },
+  {
+    "id": "E103",
+    "phase": "mandat",
+    "titre": "Flambée des prix de l'énergie",
+    "texte": "Une crise internationale fait bondir les prix du gaz et de l'électricité. Les factures des ménages et des entreprises s'envolent.",
+    "type": "choix",
+    "options": [
+      {
+        "libelle": "Laisser jouer les prix",
+        "effet": {
+          "popularite": -8,
+          "economie": -7,
+          "cohesion_sociale": -7,
+          "securite_defense": -1,
+          "environnement": 3
+        },
+        "consequence": "Les prix restent élevés plusieurs mois. La consommation d'énergie recule.",
+        "justification": "Factures élevées pour ménages et entreprises pendant des mois ; baisse de la consommation d'énergie."
+      },
+      {
+        "libelle": "Instaurer un bouclier tarifaire",
+        "effet": {
+          "budget": -12,
+          "popularite": -2,
+          "economie": -2,
+          "cohesion_sociale": -1,
+          "securite_defense": -1
+        },
+        "consequence": "Les factures sont contenues, au prix d'une dépense publique importante.",
+        "justification": "Bouclier tarifaire coûtant plusieurs dizaines de Md€ ; factures contenues, activité préservée.",
+        "a_revoir": "budget: coût dépend de la durée de la crise"
+      }
+    ]
+  },
+  {
+    "id": "E104",
+    "phase": "mandat",
+    "titre": "Fermeture d'une grande usine",
+    "texte": "Un groupe industriel annonce la fermeture de son principal site en France. Deux mille emplois sont menacés.",
+    "type": "choix",
+    "options": [
+      {
+        "libelle": "Accompagner les salariés",
+        "effet": {
+          "budget": -1,
+          "popularite": -3,
+          "economie": -3,
+          "cohesion_sociale": -4
+        },
+        "consequence": "Un plan de reclassement et de formation est mis en place. Le site ferme.",
+        "justification": "Fermeture et 2 000 emplois perdus, atténuée par un plan de reclassement peu coûteux."
+      },
+      {
+        "libelle": "Entrer au capital pour sauver le site",
+        "effet": {
+          "budget": -3,
+          "popularite": 1,
+          "economie": -1
+        },
+        "consequence": "L'État devient actionnaire. Le site est maintenu, son avenir reste incertain.",
+        "justification": "Entrée au capital de l'ordre de quelques centaines de M€ à 1 Md€ ; emplois maintenus, avenir incertain.",
+        "a_revoir": "popularite: accueil d'une nationalisation partielle partagé"
+      }
+    ]
+  },
+  {
+    "id": "E105",
+    "phase": "mandat",
+    "titre": "Épidémie hivernale",
+    "texte": "Une épidémie de grippe particulièrement sévère sature les urgences hospitalières.",
+    "type": "choix",
+    "options": [
+      {
+        "libelle": "Laisser les hôpitaux gérer la crise",
+        "effet": {
+          "popularite": -4,
+          "economie": -2,
+          "cohesion_sociale": -5
+        },
+        "consequence": "Le pic passe en quelques semaines, au prix de fortes tensions dans les hôpitaux.",
+        "justification": "Urgences saturées, tensions fortes dans les hôpitaux, accès aux soins dégradé."
+      },
+      {
+        "libelle": "Déclencher un plan d'urgence sanitaire",
+        "effet": {
+          "budget": -2,
+          "popularite": -1,
+          "economie": -1,
+          "cohesion_sociale": -2
+        },
+        "consequence": "Des renforts et des lits supplémentaires sont mobilisés.",
+        "justification": "Renforts et lits supplémentaires pour moins de 2 Md€ ; tensions atténuées."
+      }
+    ]
+  },
+  {
+    "id": "E106",
+    "phase": "mandat",
+    "titre": "Embellie économique",
+    "texte": "La croissance du trimestre dépasse nettement les prévisions.",
+    "type": "subi",
+    "effet": {
+      "budget": 5,
+      "popularite": 2,
+      "economie": 5,
+      "cohesion_sociale": 1
+    },
+    "consequence": "Les recettes fiscales sont meilleures que prévu.",
+    "conditions": {
+      "tours": [
+        5,
+        30
+      ]
+    },
+    "justification": "Croissance supérieure aux prévisions : recettes fiscales supplémentaires de plusieurs Md€."
+  },
+  {
+    "id": "E107",
+    "phase": "mandat",
+    "titre": "Un grand événement sportif",
+    "texte": "La France accueille une compétition sportive internationale qui se déroule sans incident majeur.",
+    "type": "subi",
+    "effet": {
+      "popularite": 3,
+      "economie": 1,
+      "cohesion_sociale": 2
+    },
+    "consequence": "L'événement est salué à l'étranger et suivi par des millions de Français.",
+    "justification": "Compétition réussie : fierté collective, retombées touristiques et image internationale."
+  },
+  {
+    "id": "E108",
+    "phase": "mandat",
+    "titre": "Panne électrique géante",
+    "texte": "Une panne en cascade prive plusieurs régions d'électricité pendant une journée entière.",
+    "type": "choix",
+    "options": [
+      {
+        "libelle": "Diligenter une enquête technique",
+        "effet": {
+          "popularite": -3,
+          "economie": -3,
+          "cohesion_sociale": -2,
+          "securite_defense": -3
+        },
+        "consequence": "L'enquête pointe un concours de circonstances. Le réseau reste fragile.",
+        "justification": "Journée sans électricité dans plusieurs régions ; réseau toujours fragile."
+      },
+      {
+        "libelle": "Lancer un plan de modernisation du réseau",
+        "effet": {
+          "budget": -6,
+          "popularite": -1,
+          "economie": -2,
+          "cohesion_sociale": -2,
+          "securite_defense": -1,
+          "environnement": 1
+        },
+        "consequence": "Un programme d'investissement pluriannuel est annoncé.",
+        "justification": "Même choc ; programme pluriannuel de plusieurs Md€ par an, réseau mieux adapté aux renouvelables.",
+        "a_revoir": "environnement: lien avec les renouvelables indirect"
+      }
+    ]
+  },
+  {
+    "id": "E151",
+    "suite": true,
+    "phase": "mandat",
+    "titre": "Révélations dans la presse",
+    "texte": "Un journal d'investigation affirme que votre campagne présidentielle a été financée illégalement par une puissance étrangère.",
+    "type": "choix",
+    "options": [
+      {
+        "libelle": "Reconnaître les faits",
+        "effet": {
+          "popularite": -13,
+          "cohesion_sociale": -5,
+          "securite_defense": -6
+        },
+        "consequence": "Vos aveux provoquent un choc, mais l'affaire ne s'éternise pas.",
+        "justification": "Aveu d'un financement illégal par une puissance étrangère : scandale d'État avéré, souveraineté mise en cause.",
+        "a_revoir": "securite_defense: ampleur de l'atteinte à la crédibilité discutable"
+      },
+      {
+        "libelle": "Démentir en bloc",
+        "effet": {
+          "popularite": -5,
+          "cohesion_sociale": -2,
+          "securite_defense": -3
+        },
+        "consequence": "Votre démenti calme provisoirement les choses. La rédaction annonce poursuivre son enquête.",
+        "declenche": {
+          "delai": [
+            3,
+            8
+          ],
+          "probabilite": 0.6,
+          "parmi": [
+            {
+              "id": "E153"
+            }
+          ]
+        },
+        "justification": "Accusations graves démenties : choc atténué mais soupçon persistant. Suites gérées ailleurs."
+      }
+    ]
+  },
+  {
+    "id": "E152",
+    "suite": true,
+    "phase": "mandat",
+    "titre": "Le prix du financement",
+    "texte": "La puissance étrangère qui a financé votre campagne réclame son dû : un contrat d'armement et un silence diplomatique sur un dossier sensible. Elle laisse entendre qu'elle pourrait tout révéler.",
+    "type": "choix",
+    "options": [
+      {
+        "libelle": "Refuser de céder",
+        "effet": {
+          "securite_defense": -1
+        },
+        "consequence": "Vous refusez. La menace est prise au sérieux par votre entourage.",
+        "declenche": {
+          "delai": [
+            1,
+            3
+          ],
+          "probabilite": 1,
+          "parmi": [
+            {
+              "id": "E151"
+            }
+          ]
+        },
+        "justification": "Refus discret ; menace et tension avec la puissance étrangère, non publiques."
+      },
+      {
+        "libelle": "Céder à ses exigences",
+        "effet": {
+          "budget": 1,
+          "economie": 2,
+          "securite_defense": -6
+        },
+        "consequence": "Vous cédez. Le secret est gardé, pour l'instant.",
+        "drapeaux": [
+          "sous_influence"
+        ],
+        "declenche": {
+          "delai": [
+            5,
+            12
+          ],
+          "probabilite": 0.5,
+          "parmi": [
+            {
+              "id": "E151"
+            }
+          ]
+        },
+        "justification": "Contrat d'armement signé (recettes industrielles) mais silence diplomatique imposé : souveraineté compromise.",
+        "a_revoir": "popularite: 0 car secret ; economie/budget: gain du contrat incertain"
+      }
+    ]
+  },
+  {
+    "id": "E153",
+    "suite": true,
+    "phase": "mandat",
+    "titre": "Des preuves publiées",
+    "texte": "Le journal publie des documents qui contredisent votre démenti sur le financement de votre campagne.",
+    "type": "subi",
+    "effet": {
+      "popularite": -14,
+      "cohesion_sociale": -5,
+      "securite_defense": -6
+    },
+    "consequence": "L'opposition réclame une commission d'enquête.",
+    "justification": "Preuves publiques d'un financement étranger illégal et d'un mensonge : scandale d'État avéré."
+  },
+  {
+    "id": "E201",
+    "automatique": 0.3,
+    "phase": "mandat",
+    "titre": "Canicule",
+    "texte": "Une vague de chaleur exceptionnelle s'installe sur le pays depuis deux semaines. Les hôpitaux signalent une hausse des décès chez les personnes âgées.",
+    "type": "choix",
+    "options": [
+      {
+        "libelle": "Appliquer le plan canicule existant",
+        "effet": {
+          "popularite": -6,
+          "economie": -2,
+          "cohesion_sociale": -5,
+          "environnement": -3
+        },
+        "consequence": "Les dispositifs habituels sont activés. L'épisode laisse un bilan lourd.",
+        "justification": "Bilan lourd chez les personnes âgées ; dispositifs habituels jugés insuffisants."
+      },
+      {
+        "libelle": "Déclencher des mesures d'urgence",
+        "effet": {
+          "budget": -2,
+          "popularite": -2,
+          "economie": -4,
+          "cohesion_sociale": -2,
+          "environnement": -3
+        },
+        "consequence": "Restrictions d'activité, renforts sanitaires et accueil dans des lieux rafraîchis sont décidés.",
+        "justification": "Restrictions d'activité qui pèsent sur l'économie ; renforts et lieux rafraîchis limitent le bilan."
+      }
+    ],
+    "conditions": {
+      "seuils": {
+        "environnement": "<15"
+      }
+    }
+  },
+  {
+    "id": "E202",
+    "automatique": 0.3,
+    "phase": "mandat",
+    "titre": "Incendies de forêt",
+    "texte": "Des incendies d'une ampleur inédite ravagent des dizaines de milliers d'hectares. Des villages sont évacués.",
+    "type": "choix",
+    "options": [
+      {
+        "libelle": "Mobiliser les moyens existants",
+        "effet": {
+          "budget": -1,
+          "popularite": -4,
+          "economie": -2,
+          "cohesion_sociale": -2,
+          "securite_defense": -2,
+          "environnement": -7
+        },
+        "consequence": "Les pompiers maîtrisent les feux au bout de plusieurs semaines.",
+        "justification": "Dizaines de milliers d'hectares brûlés, villages évacués ; lutte longue avec les moyens existants."
+      },
+      {
+        "libelle": "Renforcer durablement la flotte aérienne",
+        "effet": {
+          "budget": -3,
+          "popularite": -2,
+          "economie": -2,
+          "cohesion_sociale": -2,
+          "environnement": -7
+        },
+        "consequence": "Des bombardiers d'eau supplémentaires sont commandés, et les moyens européens sollicités.",
+        "justification": "Mêmes dégâts ; commande de bombardiers d'eau (quelques centaines de M€ à 1 Md€) et appui européen."
+      }
+    ],
+    "conditions": {
+      "seuils": {
+        "environnement": "<15"
+      }
+    }
+  },
+  {
+    "id": "E203",
+    "automatique": 0.25,
+    "phase": "mandat",
+    "titre": "La Russie attaque la Pologne",
+    "texte": "Des forces russes franchissent la frontière polonaise. La Pologne, membre de l'Union européenne et de l'OTAN, invoque la clause de défense collective.",
+    "type": "choix",
+    "options": [
+      {
+        "libelle": "Privilégier sanctions et aide matérielle",
+        "effet": {
+          "budget": -6,
+          "popularite": -4,
+          "economie": -8,
+          "cohesion_sociale": -4,
+          "securite_defense": -13
+        },
+        "consequence": "La France livre des équipements et durcit les sanctions, sans engager de troupes au combat. Vos alliés s'interrogent.",
+        "justification": "Guerre en Europe : choc économique ; refus d'engager des troupes qui affaiblit la crédibilité auprès des alliés.",
+        "a_revoir": "popularite: une partie de l'opinion peut approuver la retenue"
+      },
+      {
+        "libelle": "Engager des troupes avec les alliés",
+        "effet": {
+          "budget": -12,
+          "popularite": -8,
+          "economie": -9,
+          "cohesion_sociale": -5,
+          "securite_defense": -7,
+          "environnement": -1
+        },
+        "consequence": "La France déploie des forces aux côtés de ses alliés de l'OTAN.",
+        "justification": "Guerre en Europe : engagement militaire coûteux (plus de 15 Md€), risques pour les soldats, alliances honorées.",
+        "a_revoir": "popularite: réaction de l'opinion à un engagement incertaine"
+      }
+    ],
+    "conditions": {
+      "seuils": {
+        "securite_defense": "<15"
+      }
+    }
+  },
+  {
+    "id": "E204",
+    "automatique": 0.3,
+    "phase": "mandat",
+    "titre": "Mouvement social et grève",
+    "texte": "Une grève reconductible paralyse les transports et plusieurs secteurs depuis une semaine. Les manifestations se multiplient.",
+    "type": "choix",
+    "options": [
+      {
+        "libelle": "Maintenir le cap",
+        "effet": {
+          "popularite": -4,
+          "economie": -6,
+          "cohesion_sociale": -6,
+          "securite_defense": -2
+        },
+        "consequence": "Le mouvement s'essouffle au bout de trois semaines, après d'importantes perturbations.",
+        "justification": "Trois semaines de paralysie des transports et de manifestations, puis essoufflement.",
+        "a_revoir": "popularite: une partie de l'opinion peut approuver la fermeté"
+      },
+      {
+        "libelle": "Ouvrir des négociations",
+        "effet": {
+          "budget": -4,
+          "popularite": -1,
+          "economie": -2,
+          "cohesion_sociale": -1
+        },
+        "consequence": "Un accord est trouvé, assorti de concessions salariales.",
+        "justification": "Accord rapide avec concessions salariales de quelques Md€ ; perturbations écourtées.",
+        "a_revoir": "budget: montant des concessions incertain"
+      }
+    ],
+    "conditions": {
+      "un_seuil": {
+        "economie": "<15",
+        "popularite": "<35"
+      }
+    }
+  },
+  {
+    "id": "E205",
+    "automatique": 0.2,
+    "phase": "mandat",
+    "titre": "Attentat raciste",
+    "texte": "Un homme radicalisé à l'extrême droite ouvre le feu sur des passants en raison de leurs origines. Le bilan est lourd. Le pays est sous le choc.",
+    "type": "choix",
+    "options": [
+      {
+        "libelle": "Renforcer le renseignement et la sécurité",
+        "effet": {
+          "budget": -2,
+          "popularite": -6,
+          "economie": -2,
+          "cohesion_sociale": -10,
+          "securite_defense": -8
+        },
+        "consequence": "Des moyens supplémentaires sont accordés au renseignement et la surveillance des milieux violents est renforcée.",
+        "justification": "Attentat de masse : choc national ; moyens de renseignement renforcés (moins de 2 Md€)."
+      },
+      {
+        "libelle": "Lancer un plan de prévention de la radicalisation",
+        "effet": {
+          "budget": -2,
+          "popularite": -8,
+          "economie": -2,
+          "cohesion_sociale": -8,
+          "securite_defense": -11
+        },
+        "consequence": "Un plan national mobilise écoles, associations et plateformes en ligne contre la radicalisation.",
+        "justification": "Attentat de masse : choc national ; plan de prévention mobilisant la société, effet sécuritaire immédiat faible.",
+        "a_revoir": "popularite: écart avec la réponse sécuritaire discutable"
+      }
+    ],
+    "conditions": {
+      "seuils": {
+        "cohesion_sociale": "<15"
+      }
+    }
+  },
+  {
+    "id": "E206",
+    "automatique": 0.2,
+    "phase": "mandat",
+    "titre": "Attentat intégriste",
+    "texte": "Un homme radicalisé par une idéologie religieuse intégriste ouvre le feu sur des passants. Le bilan est lourd. Le pays est sous le choc.",
+    "type": "choix",
+    "options": [
+      {
+        "libelle": "Renforcer le renseignement et la sécurité",
+        "effet": {
+          "budget": -2,
+          "popularite": -6,
+          "economie": -2,
+          "cohesion_sociale": -10,
+          "securite_defense": -8
+        },
+        "consequence": "Des moyens supplémentaires sont accordés au renseignement et la surveillance des milieux violents est renforcée.",
+        "justification": "Attentat de masse : choc national ; moyens de renseignement renforcés (moins de 2 Md€)."
+      },
+      {
+        "libelle": "Lancer un plan de prévention de la radicalisation",
+        "effet": {
+          "budget": -2,
+          "popularite": -8,
+          "economie": -2,
+          "cohesion_sociale": -8,
+          "securite_defense": -11
+        },
+        "consequence": "Un plan national mobilise écoles, associations et plateformes en ligne contre la radicalisation.",
+        "justification": "Attentat de masse : choc national ; plan de prévention mobilisant la société, effet sécuritaire immédiat faible.",
+        "a_revoir": "popularite: écart avec la réponse sécuritaire discutable"
+      }
+    ],
+    "conditions": {
+      "seuils": {
+        "cohesion_sociale": "<15"
+      }
+    }
+  },
+  {
+    "id": "E207",
+    "automatique": 0.3,
+    "phase": "mandat",
+    "titre": "Alerte sur la dette",
+    "texte": "Une agence de notation dégrade la note de la dette publique française. Les taux d'emprunt de l'État remontent.",
+    "type": "choix",
+    "options": [
+      {
+        "libelle": "Maintenir la trajectoire budgétaire",
+        "effet": {
+          "budget": -6,
+          "popularite": -1,
+          "economie": -1
+        },
+        "consequence": "Vous misez sur la croissance pour rassurer les marchés. La charge de la dette augmente.",
+        "justification": "Hausse des taux : charge de la dette accrue de plusieurs Md€ par an."
+      },
+      {
+        "libelle": "Annoncer un plan d'économies",
+        "effet": {
+          "budget": 2,
+          "popularite": -5,
+          "economie": -3,
+          "cohesion_sociale": -4
+        },
+        "consequence": "Des coupes budgétaires sont annoncées pour rassurer les créanciers.",
+        "justification": "Hausse des taux compensée par des coupes de plusieurs Md€ ; activité et services publics touchés."
+      }
+    ],
+    "conditions": {
+      "seuils": {
+        "budget": "<15"
+      }
+    }
+  }
+]

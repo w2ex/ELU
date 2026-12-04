@@ -26,8 +26,9 @@
       <div class="modes">
         <article class="carte mode">
           <div class="etiquette">Mode 1</div>
-          <h2>Campagne</h2>
-          <p>Vous êtes candidat. Pendant <strong>50 tours</strong>, acceptez ou rejetez des mesures. Six indicateurs partent de 50 : si l'un d'eux tombe à <strong>0</strong>, votre campagne s'arrête.</p>
+          <h2>Campagne et mandat</h2>
+          <p>Vous êtes candidat. Pendant <strong>20 tours de campagne</strong>, prenez position sur des dossiers : vos promesses ne font bouger que votre popularité, qui doit atteindre <strong>50</strong> au soir de l'élection.</p>
+          <p>Élu, vous gouvernez pendant <strong>30 tours</strong> : vos décisions agissent alors sur les six indicateurs. Ils partent de 35, la popularité de 20 ; si l'un d'eux tombe à <strong>0</strong>, la partie s'arrête.</p>
           <fieldset class="difficulte">
             <legend>Difficulté</legend>
             <label><input type="radio" name="diff" value="2" checked> Découverte <span class="discret">(1 unité = 2 points)</span></label>
@@ -97,10 +98,24 @@
       <p class="aide discret" id="m-aide">Faites glisser la carte d'un côté ou de l'autre, ou appuyez sur ← → ou Entrée.</p>
     </section>
 
+    <!-- Soir d'élection : fin de la campagne -->
+    <article class="carte election" id="ecran-election" hidden>
+      <div class="etiquette">Soir d'élection</div>
+      <h1 id="e-titre"></h1>
+      <p id="e-texte"></p>
+      <div class="jauge jauge-election" id="e-jauge">
+        <div class="jauge-entete"><span>Popularité</span><span id="e-score"></span></div>
+        <div class="piste"><div class="niveau"></div><div class="seuil" aria-hidden="true"></div></div>
+      </div>
+      <section id="e-programme"></section>
+      <button class="bouton principal" id="e-continuer" type="button"></button>
+    </article>
+
     <!-- Fin de partie -->
     <article class="carte fin" id="ecran-fin" hidden>
       <h1 id="f-titre"></h1>
       <p id="f-texte"></p>
+      <p class="discret" id="f-promesses" hidden></p>
       <ul class="effets" id="f-valeurs"></ul>
       <div id="f-exploration" hidden></div>
       <details id="f-details">

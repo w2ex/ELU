@@ -156,6 +156,29 @@ h2 { font-size: 1.3rem; margin: 4px 0 12px; }
 .effets .baisse { color: var(--baisse); font-weight: 600; }
 .effets .neutre { color: var(--discret); }
 
+/* --- Campagne : seule la popularité bouge ; repère du seuil d'élection ---- */
+.piste { position: relative; }
+.seuil { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--texte); border-radius: 1px; }
+.jauges .seuil, .jauge-election .seuil { top: 0; bottom: 0; }
+.jauges.phase-campagne .jauge:not(#j-popularite) { opacity: .45; }
+.phase { font-weight: 600; }
+.note-campagne { margin: 12px 0 0; font-size: .88rem; color: var(--discret); border-top: 1px dashed var(--bord); padding-top: 10px; }
+.election .jauge-election { margin: 18px 0 8px; }
+.election .jauge-election .piste { height: 12px; border-radius: 6px; }
+.election .jauge-entete { display: flex; justify-content: space-between; font-weight: 600; }
+#e-programme h2 { font-size: 1.05rem; margin: 22px 0 4px; }
+#e-programme > p { margin: 0 0 10px; }
+.carte-swipe.evenement { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 5%, var(--surface)); }
+.carte-swipe.evenement .etiquette { color: var(--accent); }
+.carte-swipe.debat { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent), var(--ombre); }
+.carte-swipe.debat .etiquette, .phase-debat { color: var(--accent); font-weight: 600; }
+.note-debat { color: var(--accent); }
+.carte-swipe.engagement { border: 2px dashed var(--accent); }
+.carte-swipe.engagement .etiquette { color: var(--accent); font-weight: 600; }
+.consequence { font-size: 1.05rem; line-height: 1.5; }
+.historique .ligne-evenement { color: var(--discret); }
+.historique .phase-etiquette { font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: var(--discret); margin-right: 6px; }
+
 details { margin-top: 18px; }
 summary { cursor: pointer; color: var(--accent); }
 .historique { padding-left: 22px; font-size: .9rem; }
