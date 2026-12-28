@@ -8,7 +8,18 @@
     economie: "Économie",
     cohesion_sociale: "Cohésion sociale",
     securite_defense: "Sécurité / Défense",
-    environnement: "Environnement",
+    environnement: "Écologie",
+  };
+  // Sur téléphone, seuls ces noms tiennent sous les anneaux
+  const NOMS_COURTS = { cohesion_sociale: "Cohésion", securite_defense: "Sécurité" };
+  // Icône de chaque indicateur, au centre de son anneau (24 × 24)
+  const ICONES = {
+    budget: '<path d="M18 6.5a7 7 0 1 0 0 11M4 10.3h9.5M4 13.7h9.5"/>',
+    popularite: '<path d="M12 20S3.5 15 3.5 9A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8.5 2c0 6-8.5 11-8.5 11z"/>',
+    economie: '<path d="M3 20h18M6 20v-6M11 20V9M16 20V4"/>',
+    cohesion_sociale: '<circle cx="8.5" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M2.5 19c0-4 2.5-6 6-6s6 2 6 6M16 14c3.5 0 5.5 2 5.5 5"/>',
+    securite_defense: '<path d="M12 3l7.5 3v5.5c0 5-3.5 8-7.5 9.5-4-1.5-7.5-4.5-7.5-9.5V6z"/>',
+    environnement: '<path d="M5 19C5 9 11 4 20 4c0 9-5 14-12 14M5 21c1-5 4-8 8-10"/>',
   };
   const $ = (id) => document.getElementById(id);
   const ecrans = ["ecran-accueil", "ecran-themes", "ecran-dossier", "ecran-mesure", "ecran-fin"];
@@ -125,16 +136,23 @@
     const zone = $("jauges");
     zone.replaceChildren();
     etat.indicateurs.forEach((k) => {
+      const anneau = el("div", { class: "anneau" });
+      // pathLength = 100 : la longueur de l'arc est directement la valeur de l'indicateur
+      anneau.innerHTML = `<svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle class="fond" cx="24" cy="24" r="20"/>
+        <circle class="arc" cx="24" cy="24" r="20" pathLength="100" transform="rotate(-90 24 24)"/>
+        <g class="icone" transform="translate(13.5 13.5) scale(.875)">${ICONES[k]}</g></svg>`;
       zone.append(
         el("div", { class: "jauge", id: `j-${k}`, role: "meter", "aria-label": NOMS[k], "aria-valuemin": "0", "aria-valuemax": "100" },
-          el("div", { class: "jauge-entete" }, el("span", {}, NOMS[k])),
-          el("div", { class: "piste" }, el("div", { class: "niveau" })))
+          anneau,
+          el("div", { class: "jauge-nom", "aria-hidden": "true" },
+            el("span", { class: "nom-long" }, NOMS[k]), el("span", { class: "nom-court" }, NOMS_COURTS[k] || NOMS[k])))
       );
     });
-    // Repère du seuil d'élection sur la jauge de popularité (pendant la campagne)
+    // Repère du seuil d'élection sur l'anneau de popularité (pendant la campagne)
     const seuil = el("div", { class: "seuil", title: `Seuil d'élection : ${etat.cfg.campagne.seuilPopularite}` });
-    seuil.style.left = `${etat.cfg.campagne.seuilPopularite}%`;
-    $("j-popularite").querySelector(".piste").append(seuil);
+    seuil.style.transform = `rotate(${etat.cfg.campagne.seuilPopularite * 3.6}deg)`;
+    $("j-popularite").querySelector(".anneau").append(seuil);
     zone.hidden = false;
     majJauges();
   }
@@ -147,8 +165,28 @@
     if (s) s.hidden = !campagne;
   }
 
+  /** Ampleur d'une variation, en nombre de chevrons : 1 à 3 points, 4 à 7, 8 et plus. */
+  const ampleur = (d) => (Math.abs(d) >= 8 ? 3 : Math.abs(d) >= 4 ? 2 : 1);
+
+  /** Chevrons empilés, vers le haut (hausse) ou vers le bas (baisse). */
+  function chevrons(d) {
+    const n = ampleur(d);
+    const [pointe, base] = d > 0 ? [1.5, 5.5] : [5.5, 1.5];
+    const trace = Array.from({ length: n }, (_, i) => `M1.5 ${base + 5 * i}L6.5 ${pointe + 5 * i}L11.5 ${base + 5 * i}`).join("");
+    const h = 5 * n + 2;
+    return `<svg viewBox="0 0 13 ${h}" style="aspect-ratio: 13 / ${h}"><path d="${trace}"/></svg>`;
+  }
+
+  /** Variations en toutes lettres, pour les lecteurs d'écran : « Budget : forte baisse ». */
+  function annoncerVariations(delta) {
+    const force = ["légère ", "forte ", "très forte "];
+    $("annonce").textContent = etat.indicateurs.filter((k) => arrondi(delta[k]))
+      .map((k) => `${NOMS[k]} : ${force[ampleur(delta[k]) - 1]}${delta[k] > 0 ? "hausse" : "baisse"}`).join(", ");
+  }
+
   /** Retire les badges et contours laissés par la décision précédente. */
   function effacerVariations() {
+    $("annonce").textContent = "";
     document.querySelectorAll(".variation").forEach((b) => b.remove());
     document.querySelectorAll(".jauge").forEach((j) => j.classList.remove("touchee-hausse", "touchee-baisse", "flash-hausse", "flash-baisse"));
   }
@@ -180,11 +218,15 @@
     majCompteur(apresDossier);
     if (exploration()) return; // pas d'indicateurs en mode Exploration
     majPhase();
+    if (delta) annoncerVariations(delta);
     etat.indicateurs.forEach((k) => {
       const v = etat.valeurs[k];
       const j = $(`j-${k}`);
-      j.querySelector(".niveau").style.width = `${Math.max(0, Math.min(100, v))}%`;
+      const arc = j.querySelector(".arc");
+      arc.style.strokeDasharray = `${Math.max(0, Math.min(100, v))} 100`;
+      arc.style.opacity = v > 0 ? 1 : 0; // sinon, l'extrémité arrondie laisserait un point à 0
       j.setAttribute("aria-valuenow", String(arrondi(v)));
+      j.classList.toggle("critique", v < etat.cfg.seuilAlerte);
       j.classList.toggle("danger", v <= 15);
       j.classList.toggle("alerte", v > 15 && v <= 30);
 
@@ -193,10 +235,11 @@
       if (!d) return;
       // Badge de variation, visible jusqu'à effacerVariations()
       j.querySelectorAll(".variation").forEach((b) => b.remove());
-      const badge = el("span", { class: `variation ${d > 0 ? "hausse" : "baisse"}`, "aria-hidden": "true" }, d > 0 ? `+${d}` : `${d}`);
-      j.querySelector(".jauge-entete").append(badge);
+      const badge = el("span", { class: `variation ${d > 0 ? "hausse" : "baisse"}`, "aria-hidden": "true" });
+      badge.innerHTML = chevrons(d);
+      j.querySelector(".anneau").append(badge);
       j.classList.add(d > 0 ? "touchee-hausse" : "touchee-baisse");
-      // Éclair sur la barre
+      // Éclair autour de l'anneau
       j.classList.remove("flash-hausse", "flash-baisse");
       void j.offsetWidth; // relance l'animation si elle était déjà en cours
       j.classList.add(d > 0 ? "flash-hausse" : "flash-baisse");
@@ -597,13 +640,14 @@
     const contenu = $("m-contenu");
     const etiqueter = (precision) => habillerCarte($("m-carte"), $("m-etiquette"), etat.dossier.theme, precision);
     if (res.promesse) {
-      const cfg = etat.cfg.mandat.engagements;
       const p = res.promesse;
       etiqueter(res.tenue ? "Promesse tenue" : "Promesse rompue");
       $("m-titre").textContent = p.decision;
       const explication = res.tenue
-        ? `La mesure s'applique : ses effets touchent désormais vos indicateurs. Tenir parole vous vaut +${cfg.bonusTenue} en popularité.`
-        : `Vous renoncez à cette promesse${p.debat ? ", faite en direct pendant le débat" : ""} : ${p.debat ? cfg.malusRompueDebat : cfg.malusRompue} en popularité.`;
+        ? `La mesure s'applique : ses effets touchent désormais vos indicateurs. Tenir parole vous fait gagner en popularité.`
+        : p.debat
+          ? "Vous renoncez à une promesse faite en direct pendant le débat : votre popularité chute lourdement."
+          : "Vous renoncez à cette promesse : votre popularité en souffre.";
       contenu.replaceChildren(el("p", { class: "consequence" }, explication), ...p.retenues.map(blocRetenue));
     } else if (res.retenues.length) {
       etiqueter(res.retenues.length > 1 ? "Mesure retenue — proposée par plusieurs candidats" : "Mesure retenue");
@@ -755,7 +799,6 @@
     $("f-promesses").hidden = true;
     $("accueil").hidden = true;
     $("tour").hidden = true;
-    $("f-valeurs").hidden = exploration();
     $("f-details").hidden = exploration();
     $("f-explorer").hidden = exploration(); // proposé après une partie seulement
     if (exploration()) {
@@ -788,16 +831,6 @@
     $("f-promesses").hidden = !etat.election || !etat.election.elu || !promesses.length;
     $("f-promesses").textContent = `Promesses de campagne : ${compte("tenue")} tenue${compte("tenue") > 1 ? "s" : ""}, ` +
       `${compte("rompue")} rompue${compte("rompue") > 1 ? "s" : ""}, ${compte("non_abordee")} non abordée${compte("non_abordee") > 1 ? "s" : ""} pendant le mandat.`;
-    $("f-valeurs").replaceChildren(
-      ...etat.indicateurs.map((k) => {
-        const v = Math.max(0, Math.min(100, etat.valeurs[k]));
-        const niveau = el("div", { class: "niveau" });
-        niveau.style.width = `${v}%`;
-        return el("li", { class: `jauge${v <= 15 ? " danger" : v <= 30 ? " alerte" : ""}` },
-          el("div", { class: "jauge-entete" }, el("span", {}, NOMS[k])),
-          el("div", { class: "piste" }, niveau));
-      })
-    );
     bilanAffinites($("f-affinites"), decisionsFinales());
     $("f-historique").replaceChildren(...etat.historique.map(ligneHistorique));
     montrer("ecran-fin");

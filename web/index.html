@@ -14,7 +14,7 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Moi, président 2027">
   <meta property="og:title" content="Moi, président 2027">
-  <meta property="og:description" content="Tranchez d'abord. Découvrez ensuite qui le propose. Un jeu de simulation politique non partisan.">
+  <meta property="og:description" content="Tranchez d'abord. Découvrez ensuite qui le propose. Un jeu de simulation politique.">
   <meta property="og:url" content="https://moi-president-2027.pages.dev/">
   <meta property="og:image" content="https://moi-president-2027.pages.dev/partage.png">
   <meta property="og:image:width" content="1200">
@@ -33,6 +33,7 @@
   </header>
 
   <section class="jauges" id="jauges" aria-label="Indicateurs" hidden></section>
+  <p class="hors-ecran" id="annonce" role="status"></p>
 
   <main id="scene">
     <!-- Écran d'accueil : le jeu en avant, l'exploration en simple lien -->
@@ -109,7 +110,6 @@
       <h1 id="f-titre"></h1>
       <p id="f-texte"></p>
       <p class="discret" id="f-promesses" hidden></p>
-      <ul class="effets" id="f-valeurs"></ul>
       <div class="bilan" id="f-affinites"></div>
       <details id="f-details">
         <summary>Revoir vos décisions</summary>

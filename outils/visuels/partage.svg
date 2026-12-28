@@ -5,11 +5,10 @@
   <path d="M1020 0H1080L1200 120V180Z" fill="#ef4135"/>
   <text x="80" y="235" font-size="76" font-weight="bold" fill="#ececef">Moi, président 2027</text>
   <text x="80" y="315" font-size="34" fill="#a0a0a8">Ferez-vous un bon candidat ?</text>
-  <g font-size="32" font-weight="bold" text-anchor="middle">
-    <rect x="80" y="400" width="250" height="88" rx="16" fill="#1e2024" stroke="#33363c" stroke-width="2"/>
-    <text x="205" y="455" fill="#ececef">← Non</text>
-    <rect x="360" y="400" width="250" height="88" rx="16" fill="#1e2024" stroke="#33363c" stroke-width="2"/>
-    <text x="485" y="455" fill="#ececef">Oui →</text>
+  <!-- Deux cartes, comme sur l'icône -->
+  <g stroke="#141518" stroke-width="2.5" transform="translate(693 95) scale(8.6)">
+    <rect x="10" y="24" width="21" height="30" rx="4" fill="#a0a0a8" transform="rotate(-16 20.5 39)"/>
+    <rect x="27" y="24" width="21" height="30" rx="4" fill="#ececef" transform="rotate(16 37.5 39)"/>
   </g>
-  <text x="80" y="560" font-size="26" fill="#a0a0a8">Jeu de simulation politique non partisan</text>
+  <text x="80" y="560" font-size="26" fill="#a0a0a8">Jeu de simulation politique</text>
 </svg>

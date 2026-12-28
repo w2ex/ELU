@@ -23,6 +23,7 @@ body {
   min-height: 100vh;
 }
 [hidden] { display: none !important; }
+.hors-ecran { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); } /* lu par les lecteurs d'écran seulement */
 
 .barre {
   display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px;
@@ -39,22 +40,44 @@ body {
 @media (max-width: 980px) { .ruban { width: 84px; height: 84px; } } /* la colonne centrale passe sous le coin */
 .tour { flex-basis: 100%; font-variant-numeric: tabular-nums; color: var(--discret); } /* sous le titre */
 
-/* Jauges */
+/* Indicateurs en jeu : six anneaux sur une ligne */
 .jauges {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 16px;
-  max-width: 760px; margin: 0 auto; padding: 14px 16px 16px;
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  max-width: 760px; margin: 0 auto; padding: 8px 16px 6px;
 }
-@media (max-width: 520px) { .jauges { grid-template-columns: repeat(2, 1fr); } }
+.jauges .jauge { text-align: center; }
+.anneau { position: relative; width: 56px; margin: 0 auto 3px; border-radius: 50%; }
+.anneau svg { display: block; width: 100%; fill: none; }
+.anneau .fond, .anneau .arc { stroke-width: 5; }
+.anneau .fond { stroke: var(--piste); }
+.anneau .arc { stroke: var(--accent); stroke-linecap: round; transition: stroke-dasharray .6s ease, stroke .3s; }
+.anneau .icone { stroke: var(--texte); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.jauge-nom { font-size: .8rem; white-space: nowrap; }
+.nom-court { display: none; }
+@media (max-width: 720px) {
+  .jauges { padding: 8px 10px 4px; }
+  .anneau { width: 48px; }
+  .jauge-nom { font-size: 10.5px; }
+  .nom-long { display: none; }
+  .nom-court { display: inline; }
+}
+.jauge.alerte .arc { stroke: var(--alerte); }
+.jauge.danger .arc, .jauge.danger .icone { stroke: var(--baisse); }
+.jauge.danger .jauge-nom { color: var(--baisse); font-weight: 600; }
+/* Sous le seuil d'alerte, l'anneau pulse */
+.jauge.critique .anneau svg { animation: pulsation 1.6s ease-in-out infinite; }
+@keyframes pulsation { 50% { transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .jauge.critique .anneau svg { animation: none; } .anneau .arc { transition: none; } }
 .jauge { position: relative; }
-.jauge-entete { display: flex; justify-content: space-between; font-size: .85rem; }
 
 /* Variation animée après une décision */
 .variation {
-  position: absolute; right: 0; bottom: 100%;
-  font-size: .8rem; font-weight: 700; font-variant-numeric: tabular-nums;
+  position: absolute; right: calc(100% - 19px); top: -5px; z-index: 1; /* à gauche : l'arc commence en haut à droite */
+  padding: 3px; border-radius: 8px; background: var(--fond);
   pointer-events: none;
   animation: variation .6s ease-out forwards;
 }
+.anneau .variation svg { width: 15px; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .variation.hausse { color: var(--hausse); }
 .variation.baisse { color: var(--baisse); }
 /* Le badge apparaît puis reste affiché tant que la carte de détail est visible */
@@ -64,10 +87,10 @@ body {
   100% { opacity: 1; transform: translateY(0); }
 }
 /* Contour discret qui reste sur les jauges modifiées */
-.jauge.touchee-hausse .piste { box-shadow: 0 0 0 2px color-mix(in srgb, var(--hausse) 35%, transparent); }
-.jauge.touchee-baisse .piste { box-shadow: 0 0 0 2px color-mix(in srgb, var(--baisse) 35%, transparent); }
-.jauge.flash-hausse .piste { animation: flash-hausse 1s ease-out; }
-.jauge.flash-baisse .piste { animation: flash-baisse 1s ease-out; }
+.jauge.touchee-hausse .anneau { box-shadow: 0 0 0 2px color-mix(in srgb, var(--hausse) 35%, transparent); }
+.jauge.touchee-baisse .anneau { box-shadow: 0 0 0 2px color-mix(in srgb, var(--baisse) 35%, transparent); }
+.jauge.flash-hausse .anneau { animation: flash-hausse 1s ease-out; }
+.jauge.flash-baisse .anneau { animation: flash-baisse 1s ease-out; }
 @keyframes flash-hausse { 0%, 40% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--hausse) 45%, transparent); } 100% { box-shadow: 0 0 0 0 transparent; } }
 @keyframes flash-baisse { 0%, 40% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--baisse) 45%, transparent); } 100% { box-shadow: 0 0 0 0 transparent; } }
 
@@ -89,9 +112,6 @@ a { color: var(--accent); }
 .ecartees li { margin: 6px 0; }
 .piste { height: 8px; background: var(--piste); border-radius: 4px; overflow: hidden; margin-top: 4px; }
 .niveau { height: 100%; background: var(--accent); border-radius: 4px; transition: width .5s ease, background-color .3s; }
-.jauge.alerte .niveau { background: var(--alerte); }
-.jauge.danger .niveau { background: var(--baisse); }
-.jauge.danger .jauge-entete { color: var(--baisse); font-weight: 600; }
 
 /* Cartes */
 main { max-width: 760px; margin: 0 auto; padding: 0 16px 40px; }
@@ -100,7 +120,7 @@ main { max-width: 760px; margin: 0 auto; padding: 0 16px 40px; }
   padding: 24px; box-shadow: var(--ombre); animation: entree .25s ease;
 }
 @media (prefers-reduced-motion: reduce) {
-  .carte, .jauge .piste { animation: none !important; }
+  .carte, .jauge .anneau { animation: none !important; }
   .niveau { transition: none; }
   .variation { animation: none; }
 }
@@ -134,17 +154,11 @@ h2 { font-size: 1.3rem; margin: 4px 0 12px; }
 
 /* Résultat */
 .decision { font-size: 1.15rem; font-weight: 600; margin: 6px 0 14px; }
-.effets { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-@media (max-width: 520px) { .effets { grid-template-columns: repeat(2, 1fr); } }
-.effets li {
-  border: 1px solid var(--bord); border-radius: 10px; padding: 8px 10px;
-  display: flex; justify-content: space-between; font-size: .9rem;
-}
 
 /* --- Campagne : seule la popularité bouge ; repère du seuil d'élection ---- */
 .piste { position: relative; }
-.seuil { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--texte); border-radius: 1px; }
-.jauges .seuil { top: 0; bottom: 0; }
+.anneau .seuil { position: absolute; inset: 0; } /* repère tourné autour de l'anneau */
+.anneau .seuil::before { content: ""; position: absolute; left: calc(50% - 1.5px); top: -2px; width: 3px; height: 10px; border-radius: 1.5px; background: var(--texte); box-shadow: 0 0 0 1.5px var(--fond); }
 .jauges.phase-campagne .jauge:not(#j-popularite) { opacity: .45; }
 .phase { font-weight: 600; }
 .note-campagne { margin: 12px 0 0; font-size: .88rem; color: var(--discret); border-top: 1px dashed var(--bord); padding-top: 10px; }
@@ -186,10 +200,6 @@ summary { cursor: pointer; color: var(--accent); }
 .historique li { margin: 6px 0; }
 .historique .chemin { color: var(--discret); }
 
-/* Bilan : jauges sans valeur chiffrée */
-#f-valeurs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 16px; margin: 16px 0 0; }
-@media (max-width: 520px) { #f-valeurs { grid-template-columns: repeat(2, 1fr); } }
-#f-valeurs li { display: block; border: 0; padding: 0; }
 
 /* --- Carte de dossier à faire glisser ------------------------------------ */
 .zone-dossier { display: flex; flex-direction: column; align-items: center; gap: 14px; overflow-x: clip; padding: 20px 0 8px; } /* en haut : place des tampons */

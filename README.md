@@ -11,7 +11,7 @@ Le joueur incarne un candidat. À chaque tour, le jeu lui propose une mesure iss
 | `economie` | Activité, croissance, emploi, compétitivité |
 | `cohesion_sociale` | Inégalités, sentiment de justice, accès aux services, lien social |
 | `securite_defense` | Sécurité intérieure, ordre public, capacité militaire, souveraineté |
-| `environnement` | Émissions, biodiversité, pollutions, ressources |
+| `environnement` | Affiché « Écologie » : émissions, biodiversité, pollutions, ressources |
 
 Ce dépôt contient le corpus de mesures, leur notation, les outils qui servent à les produire et une première démo jouable.
 
@@ -50,6 +50,7 @@ En mode Campagne et mandat :
   - Ces réglages se trouvent dans `CONFIG.campagne` et `CONFIG.mandat` de `web/engine.js`. Prévu ensuite : l'équilibrage d'ensemble.
 - Un dossier est un arbre de questions binaires : la racine est un oui/non, les nœuds intermédiaires sont des choix entre deux options, les feuilles sont des mesures. Répondre « non » applique l'inverse de l'effet moyen des feuilles situées sous la question ; le gain de popularité d'un refus est toutefois plafonné à +2 unités (`CONFIG.plafondRefusPopularite`).
 - Chaque question s'affiche sur une carte carrée qu'on fait glisser : à droite pour « Oui », à gauche pour « Non ». Pour un choix entre deux options, la gauche prend la première, la droite la seconde. Au repos, la carte s'incline légèrement toutes les 4 secondes, d'un côté puis de l'autre, en montrant la réponse correspondante, pour inviter au geste (`INVITATION` dans `web/app.js` ; désactivé si le système demande de réduire les animations). On peut glisser au doigt ou à la souris, utiliser les flèches ← → du clavier, ou cliquer sur les boutons sous la carte. La carte de détail qui suit chaque décision se fait glisser de la même façon, d'un côté ou de l'autre, pour passer au dossier suivant (ou avec ← →, Entrée, ou le bouton).
+- En jeu, chaque indicateur est un anneau autour d'une icône : orange à partir de 30, rouge à partir de 15, et pulsation sous le seuil d'alerte (10). Pendant la campagne, un repère marque les 50 de popularité à atteindre. Sur téléphone, les noms sont raccourcis (`NOMS_COURTS` dans `web/app.js`). Une variation s'affiche en chevrons, sans chiffre : un jusqu'à 3 points, deux de 4 à 7, trois à partir de 8 (`ampleur` dans `web/app.js`) ; elle est annoncée en toutes lettres aux lecteurs d'écran.
 - Les indicateurs partent de 35, sauf la popularité qui part de 20 ; la partie est perdue dès que l'un d'eux atteint 0, en campagne comme pendant le mandat (ils plafonnent à 100). Une alerte précède toujours cette fin (voir « Scénarios de fin »).
 - Un seul niveau de difficulté : une unité d'impact d'une mesure vaut 2 points.
 - Le nom des candidats n'apparaît jamais pendant la décision. Une fois le dossier tranché, une carte révèle la ou les mesures retenues (candidat, parti, statut, chiffrage, justification des effets, lien vers la source), ou, en cas de statu quo, les mesures écartées. Les jauges s'animent en même temps.
