@@ -3,16 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>ELU — démo</title>
+  <title>Moi, président 2027</title>
+  <meta name="description" content="Jeu de simulation politique non partisan : tranchez des mesures sans savoir qui les propose, puis découvrez leurs auteurs.">
+  <meta name="theme-color" content="#141518">
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icone-180.png">
+
+  <!-- Partage : og:url et og:image doivent être des adresses absolues, à changer si le domaine change -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Moi, président 2027">
+  <meta property="og:title" content="Moi, président 2027">
+  <meta property="og:description" content="Tranchez d'abord. Découvrez ensuite qui le propose. Un jeu de simulation politique non partisan.">
+  <meta property="og:url" content="https://moi-president-2027.pages.dev/">
+  <meta property="og:image" content="https://moi-president-2027.pages.dev/partage.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Moi, président 2027. Ferez-vous un bon candidat ?">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="ruban" aria-hidden="true"></div>
   <header class="barre">
-    <div class="marque">ELU <span class="version">démo</span></div>
-    <div class="barre-droite">
-      <div class="tour" id="tour" hidden></div>
-      <button class="bouton lien" id="accueil" type="button" hidden>Accueil</button>
-    </div>
+    <div class="marque" id="marque" hidden>Moi, président 2027</div>
+    <button class="bouton lien" id="accueil" type="button" hidden>Accueil</button>
+    <div class="tour" id="tour" hidden></div>
   </header>
 
   <section class="jauges" id="jauges" aria-label="Indicateurs" hidden></section>
@@ -20,7 +37,7 @@
   <main id="scene">
     <!-- Écran d'accueil : choix du mode -->
     <section class="accueil" id="ecran-accueil">
-      <h1>Présidentielle 2027</h1>
+      <h1>Moi, président 2027</h1>
       <p class="discret">Des dossiers tirés des programmes et déclarations des candidats déclarés. L'auteur de chaque mesure n'est révélé qu'après votre décision.</p>
 
       <div class="modes">
@@ -28,13 +45,7 @@
           <div class="etiquette">Mode 1</div>
           <h2>Campagne et mandat</h2>
           <p>Vous êtes candidat. Pendant <strong>20 tours de campagne</strong>, prenez position sur des dossiers : vos promesses ne font bouger que votre popularité, qui doit atteindre <strong>50</strong> au soir de l'élection.</p>
-          <p>Élu, vous gouvernez pendant <strong>30 tours</strong> : vos décisions agissent alors sur les six indicateurs. Ils partent de 35, la popularité de 20 ; si l'un d'eux tombe à <strong>0</strong>, la partie s'arrête.</p>
-          <fieldset class="difficulte">
-            <legend>Difficulté</legend>
-            <label><input type="radio" name="diff" value="2" checked> Découverte <span class="discret">(1 unité = 2 points)</span></label>
-            <label><input type="radio" name="diff" value="3"> Normale <span class="discret">(3 points)</span></label>
-            <label><input type="radio" name="diff" value="4"> Exigeante <span class="discret">(4 points)</span></label>
-          </fieldset>
+          <p>Élu, vous gouvernez pendant <strong>30 tours</strong> : vos décisions agissent alors sur les six indicateurs. Ils partent de 35, la popularité de 20 ; si l'un d'eux tombe sous 10, une alerte vous prévient ; à <strong>0</strong>, la partie s'arrête.</p>
           <button class="bouton principal" id="commencer" type="button">Commencer la campagne</button>
         </article>
 
@@ -47,6 +58,7 @@
       </div>
 
       <p class="discret">Les effets du mode Campagne sont des estimations simplifiées, discutables, et ne constituent pas une évaluation des programmes.</p>
+      <p class="discret"><a href="methode.html">Méthode et mentions légales</a></p>
     </section>
 
     <!-- Exploration : choix des thèmes, après le choix du mode -->
@@ -70,7 +82,7 @@
 
     <!-- Dossier en cours : carte à faire glisser (droite = accepter, gauche = refuser) -->
     <section class="zone-dossier" id="ecran-dossier" hidden>
-      <article class="carte-swipe" id="d-carte" tabindex="-1" aria-describedby="d-aide">
+      <article class="carte-swipe" id="d-carte" tabindex="-1">
         <div class="tampon tampon-gauche" aria-hidden="true"></div>
         <div class="tampon tampon-droite" aria-hidden="true"></div>
         <div class="etiquette" id="d-theme"></div>
@@ -79,12 +91,11 @@
         <p class="question" id="d-question"></p>
       </article>
       <div class="reponses" id="d-reponses"></div>
-      <p class="aide discret" id="d-aide">Faites glisser la carte, ou utilisez les flèches ← → du clavier.</p>
     </section>
 
     <!-- Détail de la décision : affiché pendant l'animation des jauges -->
     <section class="zone-dossier" id="ecran-mesure" hidden>
-      <article class="carte-swipe carte-mesure" id="m-carte" tabindex="-1" aria-live="polite" aria-describedby="m-aide">
+      <article class="carte-swipe carte-mesure" id="m-carte" tabindex="-1" aria-live="polite">
         <div class="tampon tampon-gauche" aria-hidden="true">Suivant</div>
         <div class="tampon tampon-droite" aria-hidden="true">Suivant</div>
         <div class="etiquette" id="m-etiquette"></div>
@@ -95,21 +106,7 @@
         <button class="bouton principal" id="m-suivant" type="button">Dossier suivant</button>
         <button class="bouton" id="m-bilan" type="button" hidden>Voir le bilan</button>
       </div>
-      <p class="aide discret" id="m-aide">Faites glisser la carte d'un côté ou de l'autre, ou appuyez sur ← → ou Entrée.</p>
     </section>
-
-    <!-- Soir d'élection : fin de la campagne -->
-    <article class="carte election" id="ecran-election" hidden>
-      <div class="etiquette">Soir d'élection</div>
-      <h1 id="e-titre"></h1>
-      <p id="e-texte"></p>
-      <div class="jauge jauge-election" id="e-jauge">
-        <div class="jauge-entete"><span>Popularité</span><span id="e-score"></span></div>
-        <div class="piste"><div class="niveau"></div><div class="seuil" aria-hidden="true"></div></div>
-      </div>
-      <section id="e-programme"></section>
-      <button class="bouton principal" id="e-continuer" type="button"></button>
-    </article>
 
     <!-- Fin de partie -->
     <article class="carte fin" id="ecran-fin" hidden>
@@ -117,7 +114,7 @@
       <p id="f-texte"></p>
       <p class="discret" id="f-promesses" hidden></p>
       <ul class="effets" id="f-valeurs"></ul>
-      <div id="f-exploration" hidden></div>
+      <div class="bilan" id="f-affinites"></div>
       <details id="f-details">
         <summary>Revoir vos décisions</summary>
         <ol class="historique" id="f-historique"></ol>

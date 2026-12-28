@@ -1,0 +1,249 @@
+[
+  {
+    "id": "F01",
+    "indicateur": "budget",
+    "phase": "mandat",
+    "alerte": {
+      "titre": "Plus personne ne prête",
+      "texte": "Pour la première fois, l'État ne trouve pas assez d'acheteurs pour sa dette. Il reste quelques semaines de trésorerie."
+    },
+    "fin": {
+      "titre": "La France en défaut",
+      "texte": "L'État cesse de rembourser ses dettes. Les banques ferment, l'épargne est gelée et les créanciers imposent une administration provisoire. Le pays ne se gouverne plus lui-même."
+    }
+  },
+  {
+    "id": "F02",
+    "indicateur": "budget",
+    "phase": "mandat",
+    "alerte": {
+      "titre": "Des salaires en retard",
+      "texte": "Les traitements des fonctionnaires et les pensions sont versés avec dix jours de retard. Des hôpitaux paient leurs fournisseurs à crédit."
+    },
+    "fin": {
+      "titre": "L'État ne répond plus",
+      "texte": "Faute de paie, casernes, hôpitaux et tribunaux se vident. Un matin, plus personne ne décroche au standard de l'Élysée."
+    }
+  },
+  {
+    "id": "F03",
+    "indicateur": "budget",
+    "phase": "mandat",
+    "alerte": {
+      "titre": "Tout doit disparaître",
+      "texte": "Pour payer ses échéances, l'État vend ses ports, ses autoroutes et ses forêts. Des experts étrangers viennent estimer les tableaux du Louvre."
+    },
+    "fin": {
+      "titre": "Vendue à la découpe",
+      "texte": "Versailles est devenu un hôtel privé et la tour Eiffel a été démontée pour être remontée ailleurs. Il ne reste rien à vendre, et rien à gouverner."
+    }
+  },
+  {
+    "id": "F04",
+    "indicateur": "popularite",
+    "phase": "mandat",
+    "alerte": {
+      "titre": "L'Élysée encerclé",
+      "texte": "Des centaines de milliers de personnes campent autour du palais et réclament votre départ. Des policiers retirent leur casque sous les acclamations."
+    },
+    "fin": {
+      "titre": "La chute du palais",
+      "texte": "Les grilles cèdent dans la nuit. Vous fuyez en hélicoptère pendant que la foule envahit votre bureau."
+    }
+  },
+  {
+    "id": "F05",
+    "indicateur": "popularite",
+    "phase": "mandat",
+    "alerte": {
+      "titre": "Bruits de bottes",
+      "texte": "Les services de renseignement signalent des réunions secrètes entre officiers. Plusieurs ministres sont injoignables."
+    },
+    "fin": {
+      "titre": "Le putsch",
+      "texte": "À l'aube, des blindés bloquent les ponts de Paris. Un général annonce à la télévision la suspension de la Constitution. Personne ne descend dans la rue pour vous défendre."
+    }
+  },
+  {
+    "id": "F06",
+    "indicateur": "popularite",
+    "phase": "mandat",
+    "alerte": {
+      "titre": "Le vide autour de vous",
+      "texte": "La moitié du gouvernement démissionne en une nuit. Au Parlement, une procédure de destitution réunit des élus de tous bords."
+    },
+    "fin": {
+      "titre": "Destitué",
+      "texte": "Le Parlement vote votre destitution à une majorité écrasante. Vous quittez l'Élysée entre deux gendarmes, sous les huées, et votre procès s'ouvre dans un mois."
+    }
+  },
+  {
+    "id": "F07",
+    "indicateur": "popularite",
+    "phase": "campagne",
+    "alerte": {
+      "titre": "Le parti s'impatiente",
+      "texte": "Vos meetings se jouent devant des salles vides. Des cadres de votre camp cherchent déjà un remplaçant."
+    },
+    "fin": {
+      "titre": "Lâché par les vôtres",
+      "texte": "Vos soutiens se retirent un à un et votre parti investit quelqu'un d'autre. Vous apprenez la fin de votre candidature à la radio."
+    }
+  },
+  {
+    "id": "F08",
+    "indicateur": "economie",
+    "phase": "mandat",
+    "alerte": {
+      "titre": "Ruée sur les banques",
+      "texte": "Les files s'allongent devant les distributeurs et les retraits sont plafonnés. Les prix changent plusieurs fois par jour."
+    },
+    "fin": {
+      "titre": "Le retour du troc",
+      "texte": "Les billets ne valent plus rien. On échange des bijoux contre de la farine et l'économie du pays a cessé d'exister."
+    }
+  },
+  {
+    "id": "F09",
+    "indicateur": "economie",
+    "phase": "mandat",
+    "alerte": {
+      "titre": "Rayons vides",
+      "texte": "Les faillites se comptent par milliers chaque semaine. Le carburant est rationné et les supermarchés n'ouvrent plus qu'un jour sur deux."
+    },
+    "fin": {
+      "titre": "Un pays qui se vide",
+      "texte": "Les usines sont éteintes et les villes plongées dans le noir. Des millions d'habitants se pressent aux frontières pour chercher ailleurs de quoi vivre."
+    }
+  },
+  {
+    "id": "F10",
+    "indicateur": "economie",
+    "phase": "mandat",
+    "alerte": {
+      "titre": "Six heures de courant par jour",
+      "texte": "Le pays n'a plus de quoi payer l'énergie qu'il importe. L'électricité est coupée dix-huit heures par jour et les usines s'arrêtent les unes après les autres."
+    },
+    "fin": {
+      "titre": "Le grand noir",
+      "texte": "Le réseau s'est effondré et personne n'a les moyens de le relancer. Sans lumière, sans chauffage et sans téléphone, le pays revient deux siècles en arrière."
+    }
+  },
+  {
+    "id": "F11",
+    "indicateur": "cohesion_sociale",
+    "phase": "mandat",
+    "alerte": {
+      "titre": "Les premières barricades",
+      "texte": "Des quartiers entiers se ferment aux personnes extérieures. Des milices rivales s'arment et les premiers échanges de tirs font des morts."
+    },
+    "fin": {
+      "titre": "La guerre civile",
+      "texte": "Le front traverse désormais les villes, les rues et parfois les familles. Il n'y a plus de nation à présider, seulement des camps."
+    }
+  },
+  {
+    "id": "F12",
+    "indicateur": "cohesion_sociale",
+    "phase": "mandat",
+    "alerte": {
+      "titre": "Des régions font sécession",
+      "texte": "Plusieurs régions cessent de reverser l'impôt et refusent d'appliquer les lois nationales. L'une d'elles annonce un référendum d'indépendance."
+    },
+    "fin": {
+      "titre": "La fin de la République",
+      "texte": "Une à une, les régions proclament leur indépendance. Des postes-frontières apparaissent sur les autoroutes. La France n'est plus qu'un souvenir sur les cartes."
+    }
+  },
+  {
+    "id": "F13",
+    "indicateur": "cohesion_sociale",
+    "phase": "mandat",
+    "alerte": {
+      "titre": "Le temps des dénonciations",
+      "texte": "Des listes de « traîtres » circulent et chacun soupçonne son voisin. Des tribunaux improvisés jugent des passants en pleine rue."
+    },
+    "fin": {
+      "titre": "La Terreur",
+      "texte": "Les tribunaux populaires ont remplacé la justice et la guillotine est de retour place de la Concorde. Ce matin, c'est votre nom qui est en tête de liste."
+    }
+  },
+  {
+    "id": "F14",
+    "indicateur": "securite_defense",
+    "phase": "mandat",
+    "alerte": {
+      "titre": "Des troupes à la frontière",
+      "texte": "Une puissance étrangère masse des divisions à nos portes. L'état-major estime que l'armée tiendrait quatre jours."
+    },
+    "fin": {
+      "titre": "L'occupation",
+      "texte": "L'armée a tenu trois jours. Un drapeau étranger flotte sur l'Arc de Triomphe et vous signez la capitulation."
+    }
+  },
+  {
+    "id": "F15",
+    "indicateur": "securite_defense",
+    "phase": "mandat",
+    "alerte": {
+      "titre": "Des villes perdues",
+      "texte": "Des organisations criminelles contrôlent plusieurs villes et y lèvent leur propre impôt. La police n'y entre plus."
+    },
+    "fin": {
+      "titre": "La capitale est tombée",
+      "texte": "Lourdement armés, les cartels prennent Paris en une nuit. Ils se partagent le territoire et l'État n'existe plus que sur le papier."
+    }
+  },
+  {
+    "id": "F16",
+    "indicateur": "securite_defense",
+    "phase": "mandat",
+    "alerte": {
+      "titre": "Une ogive manque à l'appel",
+      "texte": "Un inventaire révèle la disparition d'une arme nucléaire. Personne ne sait qui la détient, ni depuis combien de temps."
+    },
+    "fin": {
+      "titre": "L'éclair",
+      "texte": "À 8 h 12, une lumière blanche efface le centre de Paris. Il n'y a plus de gouvernement, plus de capitale et plus personne pour donner des ordres."
+    }
+  },
+  {
+    "id": "F17",
+    "indicateur": "environnement",
+    "phase": "mandat",
+    "alerte": {
+      "titre": "L'année sans pluie",
+      "texte": "Des fleuves se traversent à pied et les récoltes sont perdues. Des centaines de communes sont ravitaillées en eau par camion."
+    },
+    "fin": {
+      "titre": "Un territoire inhabitable",
+      "texte": "Les nappes sont vides et les sols ne sont plus que poussière. L'évacuation du pays commence : la France n'est plus habitable."
+    }
+  },
+  {
+    "id": "F18",
+    "indicateur": "environnement",
+    "phase": "mandat",
+    "alerte": {
+      "titre": "Le printemps silencieux",
+      "texte": "Les insectes pollinisateurs ont presque disparu. Les vergers ne donnent plus rien et des millions de poissons morts s'échouent sur les côtes."
+    },
+    "fin": {
+      "titre": "La grande famine",
+      "texte": "Sans pollinisation ni sols vivants, plus rien ne pousse. La famine emporte le pays, région après région."
+    }
+  },
+  {
+    "id": "F19",
+    "indicateur": "environnement",
+    "phase": "mandat",
+    "alerte": {
+      "titre": "La mer avance",
+      "texte": "Des tempêtes à répétition emportent les digues. Des villes côtières sont évacuées et l'eau salée gagne les terres agricoles."
+    },
+    "fin": {
+      "titre": "Le pays englouti",
+      "texte": "La mer a repris les côtes, les ports et les plaines. À Paris, on circule en barque entre les toits. Les survivants se réfugient sur les hauteurs."
+    }
+  }
+]

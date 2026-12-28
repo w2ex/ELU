@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="DejaVu Sans, sans-serif">
+  <rect width="1200" height="630" fill="#141518"/>
+  <path d="M900 0H960L1200 240V300Z" fill="#0055a4"/>
+  <path d="M960 0H1020L1200 180V240Z" fill="#fff"/>
+  <path d="M1020 0H1080L1200 120V180Z" fill="#ef4135"/>
+  <text x="80" y="235" font-size="76" font-weight="bold" fill="#ececef">Moi, président 2027</text>
+  <text x="80" y="315" font-size="34" fill="#a0a0a8">Ferez-vous un bon candidat ?</text>
+  <g font-size="32" font-weight="bold" text-anchor="middle">
+    <rect x="80" y="400" width="250" height="88" rx="16" fill="#1e2024" stroke="#33363c" stroke-width="2"/>
+    <text x="205" y="455" fill="#ececef">← Non</text>
+    <rect x="360" y="400" width="250" height="88" rx="16" fill="#1e2024" stroke="#33363c" stroke-width="2"/>
+    <text x="485" y="455" fill="#ececef">Oui →</text>
+  </g>
+  <text x="80" y="560" font-size="26" fill="#a0a0a8">Jeu de simulation politique non partisan</text>
+</svg>

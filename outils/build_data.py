@@ -1,6 +1,6 @@
 """Génère web/data.js à partir de data/dossiers.json, data/impacts_mesures.csv et data/evenements.json.
 
-Chaque feuille reçoit son effet : la moyenne des notes de ses mesures, en unités (1 unité = 1 à 4 points selon la difficulté).
+Chaque feuille reçoit son effet : la moyenne des notes de ses mesures, en unités (1 unité = 2 points en jeu).
 Les informations sur chaque mesure (candidat, source, chiffrage) sont exportées à part : le jeu ne les
 affiche qu'après la décision du joueur, pour que le choix reste fait à l'aveugle.
 
@@ -50,7 +50,7 @@ def convert(node):
 out = [{"id": d["id"], "titre": d["titre"], "theme": d["theme"], "racine": convert(d["racine"])} for d in dossiers]
 
 
-# Effets des événements, en points au niveau Découverte : ±15 au plus (±10 pour la campagne)
+# Effets des événements, en points : ±15 au plus (±10 pour la campagne)
 LIMITE = {False: 15, True: 10}
 
 
@@ -130,10 +130,36 @@ def charger_evenements():
     return sortie
 
 
+def charger_scenarios_fin():
+    """Scénarios de fin de partie (data/scenarios_fin.json) : une alerte, puis une fin, sans effet chiffré."""
+    scenarios = json.loads((ROOT / "data/scenarios_fin.json").read_text(encoding="utf-8"))
+    erreurs = []
+    ids = [s.get("id") for s in scenarios]
+    if len(ids) != len(set(ids)):
+        erreurs.append("identifiants en double")
+    for s in scenarios:
+        if s.get("indicateur") not in IND:
+            erreurs.append(f"{s.get('id')} : indicateur inconnu « {s.get('indicateur')} »")
+        if s.get("phase") not in ("campagne", "mandat"):
+            erreurs.append(f"{s.get('id')} : phase invalide « {s.get('phase')} »")
+        for carte in ("alerte", "fin"):
+            if not all((s.get(carte) or {}).get(c) for c in ("titre", "texte")):
+                erreurs.append(f"{s.get('id')} : « {carte} » doit avoir un titre et un texte")
+    # Toute défaite possible doit avoir son scénario (en campagne, seule la popularité bouge)
+    couverts = {(s.get("phase"), s.get("indicateur")) for s in scenarios}
+    for cle in [("campagne", "popularite")] + [("mandat", k) for k in IND]:
+        if cle not in couverts:
+            erreurs.append(f"aucun scénario pour {cle[1]} ({cle[0]})")
+    if erreurs:
+        sys.exit("Erreurs dans data/scenarios_fin.json :\n- " + "\n- ".join(erreurs))
+    return scenarios
+
+
 evenements = charger_evenements()
+scenarios_fin = charger_scenarios_fin()
 dest = ROOT / "web/data.js"
 dest.parent.mkdir(exist_ok=True)
 dest.write_text("// Fichier généré par outils/build_data.py — ne pas modifier à la main.\n"
-                f"window.GAME_DATA = {json.dumps({'indicateurs': IND, 'dossiers': out, 'mesures': mesures, 'evenements': evenements}, ensure_ascii=False)};\n",
+                f"window.GAME_DATA = {json.dumps({'indicateurs': IND, 'dossiers': out, 'mesures': mesures, 'evenements': evenements, 'scenariosFin': scenarios_fin}, ensure_ascii=False)};\n",
                 encoding="utf-8")
-print(f"{len(out)} dossiers, {len(evenements)} événements -> {dest}")
+print(f"{len(out)} dossiers, {len(evenements)} événements, {len(scenarios_fin)} scénarios de fin -> {dest}")

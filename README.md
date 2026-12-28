@@ -1,4 +1,4 @@
-# ELU
+# Moi, président 2027
 
 Jeu de simulation politique **non partisan** sur la présidentielle 2027.
 
@@ -31,22 +31,27 @@ L'écran d'accueil propose deux modes :
 
   Dans le bilan, les barres d'affinité et l'encadré du candidat le plus proche prennent la couleur habituellement associée au parti de chaque candidat (table `COULEURS_PARTIS` de `web/app.js`). Ces couleurs n'apparaissent qu'une fois les décisions prises.
 
+Dans les deux modes, la carte d'un dossier et celle de sa résolution portent un liseré de la couleur du thème, avec une icône à côté de son nom (table `THEMES` de `web/app.js`, à compléter si un thème est ajouté). Le liseré est en tirets pour les engagements de campagne. Les événements n'ont pas de thème : ils gardent leur carte violette, avec une icône de cloche.
+
 En mode Campagne et mandat :
 
+- Une carte d'ouverture (`CARTE_INTRO` dans `web/app.js`) pose le contexte et rappelle le geste ; elle ne compte pas comme un tour.
 - La partie se joue en deux phases. À chaque tour, un **dossier** tiré au hasard parmi les 213 de `data/dossiers.json` ; un dossier ne revient pas d'une phase à l'autre.
   - **Campagne** (20 tours) : les réponses sont des promesses. Seul leur effet sur la popularité s'applique ; les effets sur les cinq autres indicateurs s'accumulent dans le **programme** du joueur, sans être appliqués. La campagne ne tire donc que des dossiers dont au moins une mesure touche la popularité (149 sur 213) ; le mandat tire parmi tous les dossiers restants.
   - **Débat d'entre-deux-tours** : les 5 derniers tours de la campagne (16 à 20). Une carte l'ouvre ; ses 5 dossiers sont des annonces faites en direct, dont l'effet sur la popularité est **doublé**. Aucun autre événement ne l'interrompt. Une carte de verdict le conclut, d'après la somme des effets de popularité des 5 réponses (en unités, avant doublement) : débat gagné à partir de +3 (bonus de popularité), perdu à -1 ou moins (malus), nul entre les deux. Réglages : `CONFIG.campagne.debat`.
-  - **Soir d'élection** : le joueur est élu si sa popularité atteint 50 à la fin du 20e tour. L'écran récapitule aussi ses engagements (voir ci-dessous). Sinon, la partie s'arrête (« Élection perdue »).
-  - **Mandat** (30 tours) : les décisions agissent sur les six indicateurs. La partie est gagnée si le mandat va à son terme.
-  - **Engagements** : chaque mesure retenue en campagne devient une promesse (un statu quo n'engage à rien). Au soir de l'élection, 10 promesses au plus sont choisies, celles du débat en priorité ; chacune prend la place d'un dossier du mandat, à un tour tiré au hasard. **Tenir** la promesse applique les effets de la mesure sur les cinq autres indicateurs (la popularité, déjà gagnée en campagne, ne compte pas deux fois) et rapporte +2 en popularité ; la **rompre** coûte -6 en popularité, -10 pour une promesse du débat. Ces points valent pour la difficulté Découverte (×1,5 en Normale, ×2 en Exigeante) et sont identiques pour toutes les promesses, quel que soit leur contenu. Le bilan de fin compte les promesses tenues, rompues et non abordées. Réglages : `CONFIG.mandat.engagements`.
+  - **Soir d'élection** : le joueur est élu si sa popularité atteint 50 à la fin du 20e tour. Une carte textuelle raconte la victoire ou la défaite (`CARTES_ELECTION` dans `web/app.js`), avec une pluie de confettis en cas de victoire (`CONFETTIS`). En cas de défaite, la partie s'arrête (« Élection perdue »).
+  - **Bilan de fin de partie** : à la fin du mandat ou en cas d'échec (popularité à 0, élection perdue, mandat interrompu), l'écran de fin reprend le bilan du mode Exploration : candidat le plus proche, affinités avec chaque candidat et par thème, mesures retenues. Il porte sur toute la partie ; une promesse revenue pendant le mandat ne compte qu'une fois, avec la dernière décision (tenue ou rompue).
+  - **Mandat** (30 tours) : les décisions agissent sur les six indicateurs. La partie est gagnée si le mandat va à son terme : une carte de victoire (`CARTE_VICTOIRE` dans `web/app.js`) le marque avant le bilan.
+  - **Engagements** : chaque mesure retenue en campagne devient une promesse (un statu quo n'engage à rien). Au soir de l'élection, 10 promesses au plus sont choisies, celles du débat en priorité ; chacune prend la place d'un dossier du mandat, à un tour tiré au hasard. **Tenir** la promesse applique les effets de la mesure sur les cinq autres indicateurs (la popularité, déjà gagnée en campagne, ne compte pas deux fois) et rapporte +2 en popularité ; la **rompre** coûte -6 en popularité, -10 pour une promesse du débat. Ces points sont identiques pour toutes les promesses, quel que soit leur contenu. Le bilan de fin compte les promesses tenues, rompues et non abordées. Réglages : `CONFIG.mandat.engagements`.
   - **Événements** : un nombre fixe d'événements aléatoires par phase (4 en campagne, 6 pendant le mandat), placés à des tours tirés au hasard. Un événement s'affiche sur une carte avant le dossier du tour, sans compter comme un tour : il est soit subi, soit tranché entre deux réactions. En campagne, il ne touche que la popularité. S'y ajoutent, hors quota :
     - les **conséquences différées** : une réaction peut déclencher un événement de suite, tout de suite ou quelques tours plus tard, éventuellement pendant le mandat ;
-    - les **événements automatiques** : ils peuvent survenir dès qu'un indicateur passe sous un seuil (canicule si l'environnement est bas, alerte sur la dette si le budget est bas…), au plus un par tour.
+    - les **événements automatiques** : ils peuvent survenir dès qu'un indicateur passe sous un seuil (canicule si l'environnement est bas, alerte sur la dette si le budget est bas…), au plus un par tour ;
+    - les **alertes de fin** (`data/scenarios_fin.json`), décrites plus bas.
   - Ces réglages se trouvent dans `CONFIG.campagne` et `CONFIG.mandat` de `web/engine.js`. Prévu ensuite : l'équilibrage d'ensemble.
-- Un dossier est un arbre de questions binaires : la racine est un oui/non, les nœuds intermédiaires sont des choix entre deux options, les feuilles sont des mesures. Répondre « non » applique l'inverse de l'effet moyen des feuilles situées sous la question.
-- Chaque question s'affiche sur une carte carrée qu'on fait glisser : à droite pour « Oui », à gauche pour « Non ». Pour un choix entre deux options, la gauche prend la première, la droite la seconde. On peut glisser au doigt ou à la souris, utiliser les flèches ← → du clavier, ou cliquer sur les boutons sous la carte. La carte de détail qui suit chaque décision se fait glisser de la même façon, d'un côté ou de l'autre, pour passer au dossier suivant (ou avec ← →, Entrée, ou le bouton).
-- Les indicateurs partent de 35, sauf la popularité qui part de 20 ; la partie est perdue dès que l'un d'eux atteint 0, en campagne comme pendant le mandat (ils plafonnent à 100).
-- La difficulté fixe la valeur d'une unité d'impact : 2, 3 ou 4 points.
+- Un dossier est un arbre de questions binaires : la racine est un oui/non, les nœuds intermédiaires sont des choix entre deux options, les feuilles sont des mesures. Répondre « non » applique l'inverse de l'effet moyen des feuilles situées sous la question ; le gain de popularité d'un refus est toutefois plafonné à +2 unités (`CONFIG.plafondRefusPopularite`).
+- Chaque question s'affiche sur une carte carrée qu'on fait glisser : à droite pour « Oui », à gauche pour « Non ». Pour un choix entre deux options, la gauche prend la première, la droite la seconde. Au repos, la carte s'incline légèrement toutes les 4 secondes, d'un côté puis de l'autre, en montrant la réponse correspondante, pour inviter au geste (`INVITATION` dans `web/app.js` ; désactivé si le système demande de réduire les animations). On peut glisser au doigt ou à la souris, utiliser les flèches ← → du clavier, ou cliquer sur les boutons sous la carte. La carte de détail qui suit chaque décision se fait glisser de la même façon, d'un côté ou de l'autre, pour passer au dossier suivant (ou avec ← →, Entrée, ou le bouton).
+- Les indicateurs partent de 35, sauf la popularité qui part de 20 ; la partie est perdue dès que l'un d'eux atteint 0, en campagne comme pendant le mandat (ils plafonnent à 100). Une alerte précède toujours cette fin (voir « Scénarios de fin »).
+- Un seul niveau de difficulté : une unité d'impact d'une mesure vaut 2 points.
 - Le nom des candidats n'apparaît jamais pendant la décision. Une fois le dossier tranché, une carte révèle la ou les mesures retenues (candidat, parti, statut, chiffrage, justification des effets, lien vers la source), ou, en cas de statu quo, les mesures écartées. Les jauges s'animent en même temps.
 
 ### Événements (`data/evenements.json`)
@@ -58,7 +63,7 @@ Le catalogue compte 36 événements : 9 de campagne, 8 de mandat, 7 automatiques
 | `id`, `titre`, `texte` | Identifiant (`E001`…) et textes affichés |
 | `phase` | `campagne`, `mandat` ou `toutes` |
 | `type` | `subi` (un `effet` unique) ou `choix` (deux `options`, la première à gauche, la seconde à droite) |
-| `effet` | Effet en **points** par indicateur, par exemple `{"popularite": 6, "budget": -4}` : de -15 à +15 pendant le mandat, de -10 à +10 en campagne (popularité seulement). Ces points valent pour la difficulté Découverte ; ils sont multipliés par 1,5 en Normale et par 2 en Exigeante |
+| `effet` | Effet en **points** par indicateur, par exemple `{"popularite": 6, "budget": -4}` : de -15 à +15 pendant le mandat, de -10 à +10 en campagne (popularité seulement). |
 | `consequence` | Texte affiché après la réaction |
 | `drapeaux` | Marques posées par la réaction (ex. `financement_etranger`), utilisables dans les conditions d'autres événements |
 | `declenche` | Conséquence différée : `{"delai": [min, max], "probabilite": 0.9, "parmi": [{"id": "E101", "poids": 1}]}`. Le délai se compte en tours ; si l'événement visé appartient à l'autre phase, il attend cette phase |
@@ -73,7 +78,18 @@ Le catalogue compte 36 événements : 9 de campagne, 8 de mandat, 7 automatiques
 
 Les seuils des événements automatiques (15) sont fixés sous la valeur de départ des indicateurs (35) : un indicateur « bas » est un indicateur qui a nettement reculé. Ils seront revus à l'équilibrage.
 
-**Notation des effets.** Les textes et la mécanique (seuils, suites, probabilités) s'écrivent dans `data/evenements.json` ; les effets sont notés à l'aveugle par un noteur qui ne voit que les consignes et les textes :
+### Scénarios de fin (`data/scenarios_fin.json`)
+
+Une défaite se raconte en deux temps. Quand un indicateur passe sous 10 (`CONFIG.seuilAlerte`), une carte d'**alerte** annonce une catastrophe ; s'il tombe ensuite à 0, une carte de **fin** en donne le dénouement, puis vient le bilan. Le fichier compte 19 scénarios : trois par indicateur pour le mandat, et un pour la popularité pendant la campagne. Champs : `id` (`F01`…), `indicateur`, `phase` (`campagne` ou `mandat`), `alerte` et `fin` (`titre`, `texte`).
+
+- Le scénario est tiré au sort à l'alerte et conservé jusqu'à la fin de la partie. L'alerte n'a lieu qu'une fois par indicateur et par phase, même si l'indicateur remonte puis redescend.
+- L'alerte est garantie : tant qu'elle n'a pas eu lieu, l'indicateur s'arrête à 1. Au tour où elle survient, les autres événements ne peuvent pas non plus le faire tomber à 0 : le joueur tranche au moins un dossier après avoir été prévenu.
+- Aucune alerte n'interrompt le débat d'entre-deux-tours : sans alerte préalable, la popularité y reste à 1 au minimum, et c'est l'élection qui départage.
+- Ces cartes n'ont aucun effet sur les indicateurs : il n'y a rien à noter à l'aveugle. Les textes ne désignent ni personne réelle, ni parti, ni communauté, ni pays agresseur, et n'attribuent la crise à aucune politique.
+
+### Notation des effets des événements
+
+Les textes et la mécanique (seuils, suites, probabilités) s'écrivent dans `data/evenements.json` ; les effets sont notés à l'aveugle par un noteur qui ne voit que les consignes et les textes :
 
 ```sh
 python3 -I outils/notation_evenements.py exporter entree.csv   # une ligne par réaction, sans les notes
@@ -83,7 +99,7 @@ python3 -I outils/notation_evenements.py importer notes.csv    # contrôle et re
 python3 outils/build_data.py
 ```
 
-Après toute modification de `data/dossiers.json`, `data/impacts_mesures.csv` ou `data/evenements.json`, régénérer les données du jeu :
+Après toute modification de `data/dossiers.json`, `data/impacts_mesures.csv`, `data/evenements.json` ou `data/scenarios_fin.json`, régénérer les données du jeu :
 
 ```sh
 python3 outils/build_data.py   # écrit web/data.js
@@ -101,9 +117,16 @@ data/
   impacts_mesures.csv         Notation retenue (deuxième passe, à l'aveugle)
   dossiers.json               Mesures regroupées en arbres de décision (213 dossiers)
   evenements.json             Événements aléatoires, automatiques et conséquences différées
+  scenarios_fin.json          Scénarios de défaite : alerte puis fin, par indicateur
   dossiers_a_relire.md        Fiche de relecture des dossiers à plusieurs feuilles
+  sondages_mesures.csv        Sondages d'opinion testant les mesures (décembre 2026), avec la vérification à l'aveugle
+  popularite_sondages.csv     Note de popularité issue des sondages et note à l'aveugle d'origine, par mesure
 web/                          Démo jouable (voir ci-dessus)
+  methode.html                Méthode, limites et mentions légales (chiffres à mettre à jour avec le corpus)
+  icone.svg, icone-180.png    Icône du site
+  partage.png                 Image d'aperçu pour les partages
 outils/
+  visuels/                    Sources SVG de partage.png et icone-180.png (export avec Inkscape)
   build_data.py               Génère web/data.js pour la démo
   merge.py                    Fusion et contrôle qualité des CSV par candidat
   consignes_aveugle.md        Consignes de notation à l'aveugle des impacts
@@ -127,7 +150,7 @@ outils/
 
 ### `data/impacts_mesures.csv`
 
-Une ligne par mesure, avec le même `id` que le corpus. Pour chaque indicateur, un entier de **-3 à +3** donne l'effet de la mesure **si elle est acceptée** (en jeu, une unité vaut 2 points). Un refus applique l'effet inverse, sauf si `refus_indicateur` et `refus_valeur` décrivent un effet propre au refus.
+Une ligne par mesure, avec le même `id` que le corpus. Pour chaque indicateur, un entier de **-3 à +3** donne l'effet de la mesure **si elle est acceptée** (en jeu, une unité vaut 2 points). Exception : la popularité va de **-6 à +3** pour les mesures notées d'après les sondages. `python3 -I outils/popularite_sondages.py` la calcule à partir de `data/sondages_mesures.csv` : sondages classés « exacte » ou « proche » et jugés exploitables par une vérification à l'aveugle ([outils/consignes_sondages_aveugle.md](outils/consignes_sondages_aveugle.md)), réalisés en 2022 ou après ; médiane des plus récents ; 55-65 % de soutien donne 0, puis un point par tranche de 8 points de pourcentage, de -6 à +3. Les autres mesures gardent leur note à l'aveugle. Le skill `/maj-sondage` refait une passe de recherche et met ces notes à jour. Un refus applique l'effet inverse, avec un gain de popularité plafonné à +2, sauf si `refus_indicateur` et `refus_valeur` décrivent un effet propre au refus.
 
 Les autres colonnes :
 

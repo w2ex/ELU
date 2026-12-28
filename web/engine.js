@@ -5,9 +5,11 @@
   const CONFIG = {
     valeurInitiale: 35, // valeur de départ des indicateurs…
     valeursInitiales: { popularite: 20 }, // …sauf ceux-ci
-    pointsParUnite: 2,
+    pointsParUnite: 2, // points par unité d'impact d'une mesure (niveau de difficulté unique)
+    plafondRefusPopularite: 2, // un « non » ne rapporte pas plus de 2 unités de popularité
     min: 0,
     max: 100,
+    seuilAlerte: 10, // sous cette valeur, un indicateur déclenche l'alerte de son scénario de fin
     mode: "jeu", // "jeu" : campagne puis mandat, avec indicateurs ; "exploration" : ni indicateurs ni fin
     themes: null, // exploration : liste des thèmes de dossiers retenus (null = tous)
     // Mode jeu : une campagne, puis, si le joueur est élu, un mandat.
@@ -23,16 +25,15 @@
     // `engagements` : promesses de campagne qui reviennent pendant le mandat, à la place de dossiers ordinaires.
     // Tenir une promesse applique ses effets (hors popularité, déjà comptée en campagne) et un bonus ;
     // la rompre coûte un malus de popularité, plus lourd pour une promesse faite pendant le débat.
-    // Bonus et malus sont en points au niveau Découverte, ajustés à la difficulté comme les événements.
+    // Bonus et malus sont en points, comme les effets des événements.
     mandat: {
       tours: 30, evenements: 6,
       engagements: { nombre: 10, bonusTenue: 2, malusRompue: -6, malusRompueDebat: -10 },
     },
   };
   const POPULARITE = "popularite";
-  // Les effets des événements sont notés en points au niveau Découverte (2 points par unité),
-  // puis multipliés par pointsParUnite / POINTS_REFERENCE : ×1, ×1,5 ou ×2 selon la difficulté.
-  const POINTS_REFERENCE = 2;
+  // Les effets des événements, bonus et malus sont notés directement en points (facteur 1).
+  const EN_POINTS = 1;
 
   /** Toutes les feuilles accessibles depuis un nœud. */
   function feuilles(node) {
@@ -41,12 +42,15 @@
     return node.options.flatMap((o) => feuilles(o.suite));
   }
 
-  /** Effet d'un « non » : inverse de l'effet moyen des feuilles sous le nœud (en unités). */
-  function effetNon(node, n) {
+  /**
+   * Effet d'un « non » : inverse de l'effet moyen des feuilles sous le nœud (en unités).
+   * Si `iPopularite` est donné, le gain de popularité d'un refus est plafonné à `plafond`.
+   */
+  function effetNon(node, n, iPopularite = -1, plafond = Infinity) {
     const fs = feuilles(node.oui);
     const moy = new Array(n).fill(0);
     for (const f of fs) f.effet.forEach((v, i) => (moy[i] += v / fs.length));
-    return moy.map((v) => -v);
+    return moy.map((v, i) => (i === iPopularite ? Math.min(-v, plafond) : -v));
   }
 
   function melanger(arr, rng) {
@@ -97,6 +101,9 @@
       dejaVus: new Set(),
       file: [], // événements à présenter avant le dossier du tour
       evenement: null, // événement en attente de réaction (avant le dossier courant)
+      scenariosFin: cfg.mode === "jeu" ? data.scenariosFin || [] : [],
+      alertes: {}, // « phase:indicateur » → { scenario, tour } : scénario de fin annoncé, conservé jusqu'au bout
+      fin: null, // scénario qui conclut la partie en cas de défaite
     };
     preparerTour(etat);
     return etat;
@@ -184,8 +191,41 @@
     return null;
   }
 
+  // --- Scénarios de fin ---------------------------------------------------------
+  const cleAlerte = (etat, k) => `${etat.phase}:${k}`;
+  const scenariosPour = (etat, k) => etat.scenariosFin.filter((s) => s.indicateur === k && s.phase === etat.phase);
+
   /**
-   * Prépare les événements du tour courant : conséquences arrivées à échéance, événement automatique,
+   * Un indicateur ne peut pas tomber à 0 sans que le joueur ait été alerté : tant que l'alerte n'a pas eu lieu,
+   * il s'arrête juste au-dessus. Au tour de l'alerte, les événements ne peuvent pas non plus conclure la partie :
+   * le joueur tranche au moins un dossier après avoir été prévenu.
+   */
+  function protege(etat, k, parEvenement) {
+    if (!scenariosPour(etat, k).length) return false;
+    const alerte = etat.alertes[cleAlerte(etat, k)];
+    return !alerte || (parEvenement && alerte.tour === etat.tour);
+  }
+
+  /**
+   * Alertes des indicateurs passés sous le seuil, sous forme d'événements subis sans effet. Le scénario est tiré
+   * au sort une fois pour toutes. Le débat n'est pas interrompu : l'indicateur y reste protégé.
+   */
+  function nouvellesAlertes(etat) {
+    if (enDebat(etat)) return [];
+    return etat.indicateurs.flatMap((k) => {
+      const possibles = scenariosPour(etat, k);
+      if (etat.valeurs[k] >= etat.cfg.seuilAlerte || !possibles.length || etat.alertes[cleAlerte(etat, k)]) return [];
+      const scenario = possibles[Math.floor(etat.rng() * possibles.length)];
+      etat.alertes[cleAlerte(etat, k)] = { scenario, tour: etat.tour };
+      return [{
+        id: `alerte-${scenario.id}`, alerte: k, phase: etat.phase, type: "subi", ...scenario.alerte,
+        options: [{ libelle: "Continuer", effet: etat.indicateurs.map(() => 0) }],
+      }];
+    });
+  }
+
+  /**
+   * Prépare les événements du tour courant : alertes de fin, conséquences arrivées à échéance, événement automatique,
    * puis événement aléatoire prévu.
    */
   function preparerTour(etat) {
@@ -204,6 +244,7 @@
       file.push(ev);
       return false;
     });
+    file.unshift(...nouvellesAlertes(etat));
     const auto = evenementAutomatique(etat);
     if (auto) file.push(auto);
     if (etat.planEvenements.has(etat.tour)) {
@@ -248,18 +289,22 @@
     etat.dejaVus.add(ev.id);
     etat.file.shift();
     etat.evenement = etat.file[0] || null;
-    // Effet en points (niveau Découverte), ajusté à la difficulté ; un événement de campagne ne touche que la popularité
-    const delta = appliquer(etat, option.effet, false, etat.cfg.pointsParUnite / POINTS_REFERENCE);
+    // Effet en points ; un événement de campagne ne touche que la popularité
+    const delta = appliquer(etat, option.effet, false, EN_POINTS, true);
     (option.drapeaux || []).forEach((d) => (etat.drapeaux[d] = etat.tour));
     if (option.declenche) programmerSuite(etat, option.declenche);
     etat.historique.push({
       type: "evenement", evenement: ev.id, titre: ev.titre, chemin: [],
-      decision: ev.type === "subi" ? "Événement" : option.libelle,
+      decision: ev.alerte ? "Alerte" : ev.type === "subi" ? "Événement" : option.libelle,
       retenues: [], ecartees: [], delta, phase: etat.phase,
     });
     let election = null;
     // Le verdict du débat clôt la campagne
     if (!verifierDefaite(etat) && (ev.systeme || "").startsWith("debat_") && ev.systeme !== "debut_debat") election = cloreCampagne(etat);
+    if (etat.statut === "en_cours" && !election) {
+      etat.file.unshift(...nouvellesAlertes(etat)); // l'événement a pu faire passer un indicateur sous le seuil
+      etat.evenement = etat.file[0] || null;
+    }
     return { evenement: ev, option, delta, election };
   }
 
@@ -286,6 +331,7 @@
     if (!tombe) return false;
     etat.statut = "defaite";
     etat.causeDefaite = tombe;
+    etat.fin = (etat.alertes[cleAlerte(etat, tombe)] || {}).scenario || null;
     etat.evenement = null;
     return true;
   }
@@ -303,8 +349,9 @@
    * En campagne, seule la popularité bouge : si `promesse`, les autres effets vont au programme,
    * sinon (événement) ils sont ignorés.
    * `facteur` : points par unité d'effet (par défaut pointsParUnite, pour les mesures).
+   * Un indicateur protégé (voir `protege`) s'arrête un point au-dessus du minimum.
    */
-  function appliquer(etat, effet, promesse = true, facteur = etat.cfg.pointsParUnite) {
+  function appliquer(etat, effet, promesse = true, facteur = etat.cfg.pointsParUnite, parEvenement = false) {
     const delta = {};
     if (etat.cfg.mode === "exploration") {
       etat.indicateurs.forEach((k) => (delta[k] = 0));
@@ -319,7 +366,8 @@
         delta[k] = 0;
         return;
       }
-      const apres = Math.min(etat.cfg.max, Math.max(etat.cfg.min, avant + Math.round(effet[i] * facteur)));
+      const plancher = protege(etat, k, parEvenement) ? etat.cfg.min + 1 : etat.cfg.min;
+      const apres = Math.min(etat.cfg.max, Math.max(plancher, avant + Math.round(effet[i] * facteur)));
       etat.valeurs[k] = apres;
       delta[k] = apres - avant;
     });
@@ -429,7 +477,7 @@
     // Effets de la mesure, sans la popularité (déjà gagnée en campagne)
     const d1 = appliquer(etat, tenue ? p.effet.map((v, k) => (k === i ? 0 : v)) : p.effet.map(() => 0));
     const points = tenue ? cfg.bonusTenue : p.debat ? cfg.malusRompueDebat : cfg.malusRompue;
-    const d2 = appliquer(etat, etat.indicateurs.map((k) => (k === POPULARITE ? points : 0)), false, etat.cfg.pointsParUnite / POINTS_REFERENCE);
+    const d2 = appliquer(etat, etat.indicateurs.map((k) => (k === POPULARITE ? points : 0)), false, EN_POINTS);
     const delta = {};
     etat.indicateurs.forEach((k) => (delta[k] = d1[k] + d2[k]));
     p.statut = tenue ? "tenue" : "rompue";
@@ -470,7 +518,7 @@
       if (reponse === "non") {
         etat.chemin.push("Non");
         const ecartees = feuilles(n.oui).flatMap((f) => f.mesures);
-        return terminerDossier(etat, "Statu quo : ne rien changer", effetNon(n, etat.indicateurs.length), [], ecartees);
+        return terminerDossier(etat, "Statu quo : ne rien changer", effetNon(n, etat.indicateurs.length, etat.indicateurs.indexOf(POPULARITE), etat.cfg.plafondRefusPopularite), [], ecartees);
       }
       if (reponse !== "oui") throw new Error("Réponse attendue : oui ou non");
       etat.chemin.push("Oui");

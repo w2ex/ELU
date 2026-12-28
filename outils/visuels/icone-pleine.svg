@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs><clipPath id="c"><rect width="64" height="64"/></clipPath></defs>
+  <g clip-path="url(#c)">
+    <rect width="64" height="64" fill="#1e2024"/>
+    <!-- Ruban tricolore, comme sur l'accueil -->
+    <path d="M22 0H32L64 32V42Z" fill="#0055a4"/>
+    <path d="M32 0H42L64 22V32Z" fill="#fff"/>
+    <path d="M42 0H52L64 12V22Z" fill="#ef4135"/>
+    <!-- Deux cartes, inclinées comme lorsqu'on les fait glisser à gauche ou à droite -->
+    <g stroke="#1e2024" stroke-width="2.5" transform="translate(-2.5 5)">
+      <rect x="10" y="24" width="21" height="30" rx="4" fill="#a0a0a8" transform="rotate(-16 20.5 39)"/>
+      <rect x="27" y="24" width="21" height="30" rx="4" fill="#ececef" transform="rotate(16 37.5 39)"/>
+    </g>
+  </g>
+</svg>
