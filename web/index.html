@@ -35,27 +35,22 @@
   <section class="jauges" id="jauges" aria-label="Indicateurs" hidden></section>
 
   <main id="scene">
-    <!-- Écran d'accueil : choix du mode -->
+    <!-- Écran d'accueil : le jeu en avant, l'exploration en simple lien -->
     <section class="accueil" id="ecran-accueil">
       <h1>Moi, président 2027</h1>
-      <p class="discret">Des dossiers tirés des programmes et déclarations des candidats déclarés. L'auteur de chaque mesure n'est révélé qu'après votre décision.</p>
+      <p class="discret">Présentez-vous, faites-vous élire, puis gouvernez.</p>
 
-      <div class="modes">
-        <article class="carte mode">
-          <div class="etiquette">Mode 1</div>
-          <h2>Campagne et mandat</h2>
-          <p>Vous êtes candidat. Pendant <strong>20 tours de campagne</strong>, prenez position sur des dossiers : vos promesses ne font bouger que votre popularité, qui doit atteindre <strong>50</strong> au soir de l'élection.</p>
-          <p>Élu, vous gouvernez pendant <strong>30 tours</strong> : vos décisions agissent alors sur les six indicateurs. Ils partent de 35, la popularité de 20 ; si l'un d'eux tombe sous 10, une alerte vous prévient ; à <strong>0</strong>, la partie s'arrête.</p>
-          <button class="bouton principal" id="commencer" type="button">Commencer la campagne</button>
-        </article>
+      <article class="carte jeu">
+        <h2>Menez campagne, puis gouvernez</h2>
+        <p>Prenez position sur de vrais dossiers, tirés des programmes et déclarations des candidats. L'auteur de chaque mesure n'est révélé qu'après votre décision.</p>
+        <ol class="etapes">
+          <li><strong>Campagne · 20 tours</strong><br>Atteignez 50 de popularité pour remporter l'élection.</li>
+          <li><strong>Mandat · 30 tours</strong><br>Tenez jusqu'au bout sans qu'aucun de vos six indicateurs ne tombe à&nbsp;0.</li>
+        </ol>
+        <button class="bouton principal" id="commencer" type="button">Commencer la campagne</button>
+      </article>
 
-        <article class="carte mode">
-          <div class="etiquette">Mode 2</div>
-          <h2>Exploration</h2>
-          <p>Parcourez librement les mesures des candidats, dossier par dossier, et découvrez qui propose quoi. Pas d'indicateurs, ni victoire ni défaite : passez au bilan quand vous voulez pour voir de quels candidats vous êtes le plus proche.</p>
-          <button class="bouton principal" id="explorer" type="button">Explorer les mesures</button>
-        </article>
-      </div>
+      <p class="vers-exploration">Envie de parcourir les mesures sans jouer ? <button class="bouton lien" id="explorer" type="button">Explorer librement →</button></p>
 
       <p class="discret">Les effets du mode Campagne sont des estimations simplifiées, discutables, et ne constituent pas une évaluation des programmes.</p>
       <p class="discret"><a href="methode.html">Méthode et mentions légales</a></p>
@@ -65,6 +60,7 @@
     <article class="carte" id="ecran-themes" hidden>
       <div class="etiquette">Exploration</div>
       <h1>Quels thèmes voulez-vous explorer ?</h1>
+      <p>Parcourez librement les mesures des candidats, dossier par dossier, et découvrez qui propose quoi. Pas d'indicateurs, ni victoire ni défaite : passez au bilan quand vous voulez pour voir de quels candidats vous êtes le plus proche.</p>
       <p class="discret">Tous les thèmes sont sélectionnés par défaut. Touchez un thème pour l'ajouter ou le retirer.</p>
       <fieldset class="filtre-themes">
         <legend>Thèmes <span class="discret" id="themes-compte"></span></legend>
@@ -119,7 +115,10 @@
         <summary>Revoir vos décisions</summary>
         <ol class="historique" id="f-historique"></ol>
       </details>
-      <button class="bouton principal" id="rejouer" type="button">Retour à l'accueil</button>
+      <div class="actions-fin">
+        <button class="bouton principal" id="rejouer" type="button">Retour à l'accueil</button>
+        <button class="bouton" id="f-explorer" type="button">Explorer les mesures</button>
+      </div>
     </article>
   </main>
 

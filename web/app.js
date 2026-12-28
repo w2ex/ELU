@@ -757,6 +757,7 @@
     $("tour").hidden = true;
     $("f-valeurs").hidden = exploration();
     $("f-details").hidden = exploration();
+    $("f-explorer").hidden = exploration(); // proposé après une partie seulement
     if (exploration()) {
       $("f-titre").textContent = "Bilan de votre exploration";
       $("f-texte").textContent = etat.statut === "terminee"
@@ -1034,9 +1035,14 @@
   // Le bouton « Dossier suivant » fait partir la carte à droite : son survol amorce ce mouvement
   amorcerAuSurvol($("m-suivant"), () => carteMesure, "droite");
   $("commencer").addEventListener("click", () => commencer("jeu"));
-  $("explorer").addEventListener("click", () => {
+  function choisirThemes() {
     montrer("ecran-themes");
     window.scrollTo(0, 0);
+  }
+  $("explorer").addEventListener("click", choisirThemes);
+  $("f-explorer").addEventListener("click", () => {
+    retourAccueil(); // efface la partie terminée
+    choisirThemes();
   });
   $("explorer-commencer").addEventListener("click", () => commencer("exploration"));
   $("themes-retour").addEventListener("click", () => montrer("ecran-accueil"));

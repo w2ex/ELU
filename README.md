@@ -19,7 +19,7 @@ Ce dépôt contient le corpus de mesures, leur notation, les outils qui servent 
 
 Ouvrir `web/index.html` dans un navigateur (aucun serveur nécessaire).
 
-L'écran d'accueil propose deux modes :
+L'écran d'accueil met en avant le mode Campagne et mandat ; l'Exploration y est un simple lien, et un bouton la propose aussi à la fin d'une partie. Les deux modes :
 
 - **Campagne et mandat** : le jeu décrit ci-dessous, avec indicateurs, élection, victoire et défaite.
 - **Exploration** : les dossiers des thèmes choisis (tous par défaut), dans un ordre aléatoire, avec les mêmes cartes et la révélation des candidats, mais sans indicateurs ni condition de fin. Après chaque dossier, le joueur peut continuer ou passer au **bilan**, qui présente :

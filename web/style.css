@@ -219,7 +219,8 @@ summary { cursor: pointer; color: var(--accent); }
   opacity: 0; pointer-events: none; background: var(--surface);
 }
 .tampon-droite { left: 18px; color: var(--accent); transform: rotate(-3deg); transform-origin: bottom left; } /* visible côté opposé au geste */
-.tampon-gauche { right: 18px; color: var(--accent); transform: rotate(3deg); transform-origin: bottom right; }
+.tampon-gauche { right: 18px; color: var(--accent); transform: rotate(3deg); transform-origin: bottom right; text-align: right; } /* texte du côté qui reste à l'écran */
+@media (max-width: 520px) { .tampon { max-width: 60%; } } /* lignes courtes : une réponse longue reste lisible jusqu'à la validation du geste */
 
 /* Boutons-légende sous la carte */
 .reponses { display: flex; justify-content: space-between; gap: 12px; width: min(100%, 440px); }
@@ -235,11 +236,17 @@ summary { cursor: pointer; color: var(--accent); }
 
 /* --- Accueil : choix du mode -------------------------------------------- */
 .accueil h1 { margin-top: 8px; }
-.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
-@media (max-width: 640px) { .modes { grid-template-columns: 1fr; } }
-.mode { display: flex; flex-direction: column; }
-.mode h2 { margin-top: 2px; }
-.mode .bouton.principal { margin-top: auto; }
+.jeu { margin: 20px 0 14px; }
+.jeu h2 { margin-top: 0; font-size: 1.5rem; }
+.etapes { list-style: none; counter-reset: etape; padding: 0; margin: 18px 0 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; }
+.etapes li { counter-increment: etape; position: relative; padding-left: 42px; }
+.etapes li::before { content: counter(etape); position: absolute; left: 0; top: 2px; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--accent); color: var(--accent); font-weight: 700; display: grid; place-items: center; box-sizing: border-box; }
+@media (max-width: 640px) { .etapes { grid-template-columns: 1fr; } }
+.jeu .bouton.principal { width: 100%; text-align: center; font-size: 1.1rem; }
+.vers-exploration { margin: 0 0 26px; text-align: center; color: var(--discret); }
+.vers-exploration .bouton.lien { white-space: nowrap; border: 0; background: none; color: var(--accent); font-size: inherit; text-decoration: underline; text-underline-offset: 3px; min-height: 40px; }
+.actions-fin { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.actions-fin .bouton { margin-top: 0; }
 
 /* En-tête pendant une partie */
 .bouton.lien { padding: 4px 10px; font-size: .9rem; }
