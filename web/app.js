@@ -67,10 +67,10 @@
     elu: {
       etiquette: "Soir d'élection",
       titre: "Vous remportez l'élection",
-      texte: "Il est 20 heures. Votre visage s'affiche sur tous les écrans du pays et la foule laisse éclater sa joie. La France vous a choisi pour la diriger. Demain, vous entrerez à l'Élysée : vos décisions engageront tout le pays, et personne n'a oublié vos promesses.",
+      texte: "Il est 20 heures. Votre visage s'affiche sur tous les écrans du pays et la foule laisse éclater sa joie. La France vous a choisi pour la diriger. Demain, vous entrerez à l'Élysée.",
       habillage: EVENEMENT,
-      bouton: "Commencer le mandat",
-      tampon: "Mandat",
+      bouton: "Entrer à l'Élysée",
+      tampon: "Élysée",
       confettis: true,
     },
     battu: {
@@ -79,6 +79,16 @@
       texte: "Il est 20 heures. Le visage qui s'affiche sur les écrans n'est pas le vôtre. À votre quartier général, les drapeaux retombent et les militants se taisent. Vous montez une dernière fois à la tribune pour reconnaître votre défaite. L'Élysée attendra.",
       habillage: EVENEMENT,
     },
+  };
+  // Prise de fonction, après l'élection remportée : ouvre le mandat, hors du moteur comme CARTE_INTRO
+  const CARTE_INVESTITURE = {
+    etiquette: "Prise de fonction",
+    titre: "Votre premier jour à l'Élysée",
+    texte: "Vous remontez le tapis rouge de la cour d'honneur. On vous confie les codes nucléaires, puis vingt et un coups de canon résonnent dans Paris. Les portes se referment, le silence retombe. Sur votre bureau, une pile de dossiers vous attend déjà.",
+    regle: "Désormais, vos décisions agissent sur les six indicateurs. Si l'un d'eux tombe à 0, votre mandat s'arrête. Et certaines de vos promesses vont se rappeler à vous.",
+    bouton: "Ouvrir le premier dossier",
+    tampon: "Premier dossier", // court : sur téléphone, il ne doit pas cacher les anneaux
+    type: "subi",
   };
   // Carte d'ouverture du mode jeu : elle pose le contexte, hors du moteur (ni tour, ni effet, ni historique)
   const CARTE_INTRO = {
@@ -253,7 +263,7 @@
   let cote = { gauche: null, droite: null };
   let verrou = false; // empêche une double réponse pendant les transitions
   let carteEvenement = false; // la carte affichée est un événement (et non une question de dossier)
-  let introEnCours = false; // la carte d'ouverture est affichée
+  let contexteEnCours = false; // une carte de contexte est affichée (début de campagne, prise de fonction)
   let derniereCarte = "dossier"; // nature de la dernière décision : "dossier" | "evenement"
 
   /** Affiche ce qui attend le joueur : un événement s'il y en a un, sinon la question du dossier. */
@@ -277,8 +287,8 @@
     cote = subi
       ? { gauche: { libelle: libelleSubi, reponse: 0 }, droite: { libelle: libelleSubi, reponse: 0 } }
       : { gauche: { libelle: ev.options[0].libelle, reponse: 0 }, droite: { libelle: ev.options[1].libelle, reponse: 1 } };
-    $("d-carte").querySelector(".tampon-gauche").textContent = cote.gauche.libelle;
-    $("d-carte").querySelector(".tampon-droite").textContent = cote.droite.libelle;
+    $("d-carte").querySelector(".tampon-gauche").textContent = ev.tampon || cote.gauche.libelle;
+    $("d-carte").querySelector(".tampon-droite").textContent = ev.tampon || cote.droite.libelle;
     $("d-reponses").replaceChildren(...(subi
       ? [bouton(`${libelleSubi} →`, () => carteDossier.jeter("droite"), "droite")]
       : [bouton(`← ${cote.gauche.libelle}`, () => carteDossier.jeter("gauche"), "gauche"),
@@ -529,8 +539,8 @@
 
   /** Réaction à un événement : variations sur les jauges et carte de conséquence. */
   function reagir(r) {
-    if (introEnCours) {
-      introEnCours = false;
+    if (contexteEnCours) {
+      contexteEnCours = false;
       afficherTour();
       return verrouillerReponses(350);
     }
@@ -601,11 +611,15 @@
     return el("p", { class: "source" }, "Source : ", a, date ? ` — ${date}` : "");
   }
 
+  /** « candidature retirée », à la suite du nom d'un candidat qui ne se présente plus (sinon rien). */
+  const estRetiree = (candidat) => candidat in (window.GAME_DATA.candidaturesRetirees || {});
+  const mentionRetrait = (c) => (estRetiree(c.candidat) ? el("span", { class: "candidature-retiree" }, " candidature retirée") : "");
+
   /** Bloc détaillé d'une mesure retenue. */
   function blocRetenue(id) {
     const m = window.GAME_DATA.mesures[id];
     const bloc = el("section", { class: "bloc-mesure" },
-      el("p", { class: "auteur" }, el("strong", {}, m.candidat), ` (${m.parti})`, el("span", { class: "statut" }, STATUTS[m.statut] || m.statut)),
+      el("p", { class: "auteur" }, el("strong", {}, m.candidat), ` (${m.parti})`, mentionRetrait(m), el("span", { class: "statut" }, STATUTS[m.statut] || m.statut)),
       el("p", { class: "intitule" }, m.intitule));
     if (m.detail) bloc.append(el("p", { class: "detail" }, el("span", { class: "etiquette" }, "Précisions et chiffrage"), el("br"), m.detail));
     if (m.justification && !exploration()) bloc.append(el("p", { class: "detail" }, el("span", { class: "etiquette" }, "Pourquoi ces effets"), el("br"), m.justification));
@@ -616,7 +630,7 @@
   /** Ligne compacte d'une mesure écartée. */
   function ligneEcartee(id) {
     const m = window.GAME_DATA.mesures[id];
-    return el("li", {}, m.intitule, " — ", el("strong", {}, m.candidat), ` (${m.parti}) · `,
+    return el("li", {}, m.intitule, " — ", el("strong", {}, m.candidat), ` (${m.parti})`, mentionRetrait(m), " · ",
       el("a", { href: m.source, target: "_blank", rel: "noopener noreferrer" }, "source"));
   }
 
@@ -790,7 +804,8 @@
     if (etat.statut !== "en_cours") return afficherFin();
     Moteur.dossierSuivant(etat);
     majJauges(); // passage au mandat : toutes les jauges redeviennent actives
-    afficherTour();
+    contexteEnCours = true;
+    afficherEvenement(CARTE_INVESTITURE);
     verrouillerReponses(350);
   }
 
@@ -881,7 +896,7 @@
     const out = [];
     liste.forEach((c, i) => {
       if (i) out.push(i === liste.length - 1 ? " et " : ", ");
-      out.push(pastille(c), c.candidat, el("span", { class: "parti" }, ` (${c.parti})`));
+      out.push(pastille(c), c.candidat, el("span", { class: "parti" }, ` (${c.parti})`), mentionRetrait(c));
     });
     return out;
   }
@@ -894,7 +909,7 @@
       barre.style.setProperty("--couleur", couleur(c));
       return el("li", {},
         el("div", { class: "classement-entete" },
-          el("span", {}, el("strong", {}, c.candidat), ` (${c.parti})`),
+          el("span", {}, el("strong", {}, c.candidat), ` (${c.parti})`, mentionRetrait(c)),
           el("span", { class: "discret" }, `${pct(c)} % · ${c.accords}/${c.rencontrees}`)),
         el("div", { class: "piste" }, barre));
     }));
@@ -964,7 +979,7 @@
         const premiers = tete(liste);
         const t = premiers[0];
         const resume = t.accords
-          ? [el("strong", {}, premiers.map((c) => c.candidat).join(", ")), el("span", { class: "discret" }, ` ${pct(t)} % (${t.accords}/${t.rencontrees})`)]
+          ? [el("strong", {}, premiers.map((c) => c.candidat + (estRetiree(c.candidat) ? " (candidature retirée)" : "")).join(", ")), el("span", { class: "discret" }, ` ${pct(t)} % (${t.accords}/${t.rencontrees})`)]
           : [el("span", { class: "discret" }, "aucune mesure retenue")];
         return el("details", {},
           el("summary", {}, el("span", { class: "theme-nom" }, theme), " — ", ...resume),
@@ -979,7 +994,7 @@
     if (!retenues.length) zone.append(el("p", { class: "discret" }, "Aucune : vous avez choisi le statu quo à chaque dossier."));
     [...parTheme.keys()].sort((x, y) => x.localeCompare(y, "fr")).forEach((theme) => {
       zone.append(el("h4", {}, theme), el("ul", { class: "recap" }, ...parTheme.get(theme).map((m) =>
-        el("li", {}, m.intitule, " — ", el("strong", {}, m.candidat), ` (${m.parti}) · `,
+        el("li", {}, m.intitule, " — ", el("strong", {}, m.candidat), ` (${m.parti})`, mentionRetrait(m), " · ",
           el("a", { href: m.source, target: "_blank", rel: "noopener noreferrer" }, "source")))));
     });
 
@@ -991,7 +1006,8 @@
     }
 
     zone.append(el("p", { class: "discret avertissement" },
-      "Ce calcul ne porte que sur les mesures rencontrées, issues d'un corpus limité (30 mesures au plus par candidat). " +
+      "Ce calcul ne porte que sur les mesures rencontrées, issues d'un corpus limité" +
+      (exploration() ? ". " : `, dont une partie est tirée au sort (${etat.cfg.dossiersSeulParCandidat} dossiers au plus par candidat parmi ceux où il est seul à s'exprimer). `) +
       "Il ne résume pas les programmes et ne constitue pas une consigne de vote."));
   }
 
@@ -1048,8 +1064,8 @@
     $("tour").hidden = false;
     $("accueil").hidden = false;
     derniereCarte = "dossier";
-    introEnCours = mode === "jeu";
-    if (introEnCours) afficherEvenement(CARTE_INTRO);
+    contexteEnCours = mode === "jeu";
+    if (contexteEnCours) afficherEvenement(CARTE_INTRO);
     else afficherTour();
   }
 

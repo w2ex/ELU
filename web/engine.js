@@ -10,6 +10,7 @@
     min: 0,
     max: 100,
     seuilAlerte: 10, // sous cette valeur, un indicateur déclenche l'alerte de son scénario de fin
+    dossiersSeulParCandidat: 15, // mode jeu : dossiers disponibles par partie où un candidat est seul à s'exprimer (null = pas de limite)
     mode: "jeu", // "jeu" : campagne puis mandat, avec indicateurs ; "exploration" : ni indicateurs ni fin
     themes: null, // exploration : liste des thèmes de dossiers retenus (null = tous)
     // Mode jeu : une campagne, puis, si le joueur est élu, un mandat.
@@ -60,6 +61,24 @@
       [a[i], a[j]] = [a[j], a[i]];
     }
     return a;
+  }
+
+  /**
+   * Limite la place de chaque candidat dans une partie : parmi les dossiers où un seul candidat s'exprime, on en garde
+   * `limite` au plus par candidat, tirés au sort. Les dossiers où plusieurs candidats s'expriment sont toujours gardés.
+   */
+  function echantillonner(dossiers, mesures, limite, rng) {
+    if (limite == null || !mesures) return dossiers;
+    const compte = {};
+    const ecartes = new Set();
+    melanger(dossiers, rng).forEach((dossier) => {
+      const auteurs = new Set(feuilles(dossier.racine).flatMap((f) => f.mesures).map((id) => mesures[id].candidat));
+      if (auteurs.size !== 1) return;
+      const [candidat] = auteurs;
+      compte[candidat] = (compte[candidat] || 0) + 1;
+      if (compte[candidat] > limite) ecartes.add(dossier);
+    });
+    return dossiers.filter((d) => !ecartes.has(d));
   }
 
   function nouvellePartie(data, rng = Math.random, config = {}) {
@@ -117,11 +136,13 @@
 
   /**
    * Dossiers du mode jeu : la campagne ne tire que des dossiers qui touchent la popularité (seul indicateur
-   * qui y bouge) ; le mandat tire parmi tous les autres. Un dossier ne revient pas d'une phase à l'autre.
+   * qui y bouge) ; le mandat tire parmi tous les autres. Les dossiers disponibles sont d'abord tirés au sort pour
+   * limiter les dossiers où un candidat est seul à s'exprimer (voir `echantillonner`). Un dossier ne revient pas d'une phase à l'autre.
    */
   function piocheJeu(data, cfg, rng) {
     const [utiles, autres] = [[], []];
-    melanger(data.dossiers, rng).forEach((d) => (touchePopularite(d, data.indicateurs) ? utiles : autres).push(d));
+    const disponibles = echantillonner(data.dossiers, data.mesures, cfg.dossiersSeulParCandidat, rng);
+    melanger(disponibles, rng).forEach((d) => (touchePopularite(d, data.indicateurs) ? utiles : autres).push(d));
     const campagne = utiles.slice(0, cfg.campagne.tours);
     const mandat = melanger([...utiles.slice(cfg.campagne.tours), ...autres], rng).slice(0, cfg.mandat.tours);
     return [...campagne, ...mandat];
@@ -577,7 +598,7 @@
     return { global: trier(global), parTheme: themes };
   }
 
-  const api = { CONFIG, feuilles, effetNon, nouvellePartie, repondre, reagir, dossierSuivant, tourDansPhase, enDebat, affinites };
+  const api = { CONFIG, feuilles, echantillonner, effetNon, nouvellePartie, repondre, reagir, dossierSuivant, tourDansPhase, enDebat, affinites };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Moteur = api;
 })(typeof window !== "undefined" ? window : globalThis);

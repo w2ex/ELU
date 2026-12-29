@@ -155,11 +155,24 @@ def charger_scenarios_fin():
     return scenarios
 
 
+def charger_candidatures_retirees():
+    """Candidats qui ne se présentent plus (data/candidatures_retirees.json) : leurs mesures restent dans le jeu."""
+    chemin = ROOT / "data/candidatures_retirees.json"
+    if not chemin.exists():
+        return {}
+    retirees = json.loads(chemin.read_text(encoding="utf-8"))
+    inconnus = set(retirees) - {m["candidat"] for m in mesures.values()}
+    if inconnus:
+        sys.exit(f"Erreur dans data/candidatures_retirees.json : candidat(s) inconnu(s) {sorted(inconnus)}")
+    return retirees
+
+
 evenements = charger_evenements()
+candidatures_retirees = charger_candidatures_retirees()
 scenarios_fin = charger_scenarios_fin()
 dest = ROOT / "web/data.js"
 dest.parent.mkdir(exist_ok=True)
 dest.write_text("// Fichier généré par outils/build_data.py — ne pas modifier à la main.\n"
-                f"window.GAME_DATA = {json.dumps({'indicateurs': IND, 'dossiers': out, 'mesures': mesures, 'evenements': evenements, 'scenariosFin': scenarios_fin}, ensure_ascii=False)};\n",
+                f"window.GAME_DATA = {json.dumps({'indicateurs': IND, 'dossiers': out, 'mesures': mesures, 'evenements': evenements, 'scenariosFin': scenarios_fin, 'candidaturesRetirees': candidatures_retirees}, ensure_ascii=False)};\n",
                 encoding="utf-8")
 print(f"{len(out)} dossiers, {len(evenements)} événements, {len(scenarios_fin)} scénarios de fin -> {dest}")

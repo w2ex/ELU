@@ -36,10 +36,11 @@ Dans les deux modes, la carte d'un dossier et celle de sa résolution portent un
 En mode Campagne et mandat :
 
 - Une carte d'ouverture (`CARTE_INTRO` dans `web/app.js`) pose le contexte et rappelle le geste ; elle ne compte pas comme un tour.
-- La partie se joue en deux phases. À chaque tour, un **dossier** tiré au hasard parmi les 213 de `data/dossiers.json` ; un dossier ne revient pas d'une phase à l'autre.
-  - **Campagne** (20 tours) : les réponses sont des promesses. Seul leur effet sur la popularité s'applique ; les effets sur les cinq autres indicateurs s'accumulent dans le **programme** du joueur, sans être appliqués. La campagne ne tire donc que des dossiers dont au moins une mesure touche la popularité (149 sur 213) ; le mandat tire parmi tous les dossiers restants.
+- La partie se joue en deux phases. À chaque tour, un **dossier** tiré au hasard parmi les 345 de `data/dossiers.json` ; un dossier ne revient pas d'une phase à l'autre.
+- Au début de chaque partie, le jeu garde tous les dossiers où plusieurs candidats s'expriment. Parmi ceux où un candidat est **seul à s'exprimer**, il en tire au sort **15 au plus par candidat** (`CONFIG.dossiersSeulParCandidat`, fonction `echantillonner` de `web/engine.js`). L'Exploration n'est pas concernée.
+  - **Campagne** (20 tours) : les réponses sont des promesses. Seul leur effet sur la popularité s'applique ; les effets sur les cinq autres indicateurs s'accumulent dans le **programme** du joueur, sans être appliqués. La campagne ne tire donc que des dossiers dont au moins une mesure touche la popularité (289 sur 345) ; le mandat tire parmi tous les dossiers restants.
   - **Débat d'entre-deux-tours** : les 5 derniers tours de la campagne (16 à 20). Une carte l'ouvre ; ses 5 dossiers sont des annonces faites en direct, dont l'effet sur la popularité est **doublé**. Aucun autre événement ne l'interrompt. Une carte de verdict le conclut, d'après la somme des effets de popularité des 5 réponses (en unités, avant doublement) : débat gagné à partir de +3 (bonus de popularité), perdu à -1 ou moins (malus), nul entre les deux. Réglages : `CONFIG.campagne.debat`.
-  - **Soir d'élection** : le joueur est élu si sa popularité atteint 50 à la fin du 20e tour. Une carte textuelle raconte la victoire ou la défaite (`CARTES_ELECTION` dans `web/app.js`), avec une pluie de confettis en cas de victoire (`CONFETTIS`). En cas de défaite, la partie s'arrête (« Élection perdue »).
+  - **Soir d'élection** : le joueur est élu si sa popularité atteint 50 à la fin du 20e tour. Une carte textuelle raconte la victoire ou la défaite (`CARTES_ELECTION` dans `web/app.js`), avec une pluie de confettis en cas de victoire (`CONFETTIS`). Une carte de prise de fonction (`CARTE_INVESTITURE`) ouvre ensuite le mandat, sans compter comme un tour. En cas de défaite, la partie s'arrête (« Élection perdue »).
   - **Bilan de fin de partie** : à la fin du mandat ou en cas d'échec (popularité à 0, élection perdue, mandat interrompu), l'écran de fin reprend le bilan du mode Exploration : candidat le plus proche, affinités avec chaque candidat et par thème, mesures retenues. Il porte sur toute la partie ; une promesse revenue pendant le mandat ne compte qu'une fois, avec la dernière décision (tenue ou rompue).
   - **Mandat** (30 tours) : les décisions agissent sur les six indicateurs. La partie est gagnée si le mandat va à son terme : une carte de victoire (`CARTE_VICTOIRE` dans `web/app.js`) le marque avant le bilan.
   - **Engagements** : chaque mesure retenue en campagne devient une promesse (un statu quo n'engage à rien). Au soir de l'élection, 10 promesses au plus sont choisies, celles du débat en priorité ; chacune prend la place d'un dossier du mandat, à un tour tiré au hasard. **Tenir** la promesse applique les effets de la mesure sur les cinq autres indicateurs (la popularité, déjà gagnée en campagne, ne compte pas deux fois) et rapporte +2 en popularité ; la **rompre** coûte -6 en popularité, -10 pour une promesse du débat. Ces points sont identiques pour toutes les promesses, quel que soit leur contenu. Le bilan de fin compte les promesses tenues, rompues et non abordées. Réglages : `CONFIG.mandat.engagements`.
@@ -116,12 +117,14 @@ data/
   matrice_themes.csv          Intensités par défaut de chaque indicateur, par thème
   impacts_mesures_passe1.csv  Première passe de notation des impacts
   impacts_mesures.csv         Notation retenue (deuxième passe, à l'aveugle)
-  dossiers.json               Mesures regroupées en arbres de décision (213 dossiers)
+  dossiers.json               Mesures regroupées en arbres de décision (345 dossiers)
   evenements.json             Événements aléatoires, automatiques et conséquences différées
+  candidatures_retirees.json  Candidats qui ne se présentent plus : mesures gardées, mention « candidature retirée » après la décision
   scenarios_fin.json          Scénarios de défaite : alerte puis fin, par indicateur
   dossiers_a_relire.md        Fiche de relecture des dossiers à plusieurs feuilles
   sondages_mesures.csv        Sondages d'opinion testant les mesures (décembre 2026), avec la vérification à l'aveugle
   popularite_sondages.csv     Note de popularité issue des sondages et note à l'aveugle d'origine, par mesure
+  mesures_equivalentes.json   Groupes de mesures équivalentes, repérés à l'aveugle : même note de popularité dans un groupe
 web/                          Démo jouable (voir ci-dessus)
   methode.html                Méthode, limites et mentions légales (chiffres à mettre à jour avec le corpus)
   icone.svg, icone-180.png    Icône du site
@@ -137,11 +140,11 @@ outils/
 
 ### `data/mesures_candidats.csv`
 
-382 mesures de 13 candidats : 30 par candidat, sauf Nathalie Arthaud (22). Colonnes :
+703 mesures de 13 candidats, de 22 (Nathalie Arthaud) à 93 (Bruno Retailleau) par candidat : le nombre n'est pas plafonné. Colonnes :
 
 | Colonne | Contenu |
 |---|---|
-| `id` | Identifiant `M001` à `M382` |
+| `id` | Identifiant `M001` à `M703` |
 | `candidat`, `parti` | Auteur de la mesure |
 | `theme` | Un des 18 thèmes de `matrice_themes.csv` |
 | `mesure` | Intitulé court (120 caractères au plus) |
@@ -151,7 +154,7 @@ outils/
 
 ### `data/impacts_mesures.csv`
 
-Une ligne par mesure, avec le même `id` que le corpus. Pour chaque indicateur, un entier de **-3 à +3** donne l'effet de la mesure **si elle est acceptée** (en jeu, une unité vaut 2 points). Exception : la popularité va de **-6 à +3** pour les mesures notées d'après les sondages. `python3 -I outils/popularite_sondages.py` la calcule à partir de `data/sondages_mesures.csv` : sondages classés « exacte » ou « proche » et jugés exploitables par une vérification à l'aveugle ([outils/consignes_sondages_aveugle.md](outils/consignes_sondages_aveugle.md)), réalisés en 2022 ou après ; médiane des plus récents ; 55-65 % de soutien donne 0, puis un point par tranche de 8 points de pourcentage, de -6 à +3. Les autres mesures gardent leur note à l'aveugle. Le skill `/maj-sondage` refait une passe de recherche et met ces notes à jour. Un refus applique l'effet inverse, avec un gain de popularité plafonné à +2, sauf si `refus_indicateur` et `refus_valeur` décrivent un effet propre au refus.
+Une ligne par mesure, avec le même `id` que le corpus. Pour chaque indicateur, un entier de **-3 à +3** donne l'effet de la mesure **si elle est acceptée** (en jeu, une unité vaut 2 points). Exception : la popularité va de **-6 à +3** pour les mesures notées d'après les sondages. `python3 -I outils/popularite_sondages.py` la calcule à partir de `data/sondages_mesures.csv` : sondages classés « exacte » ou « proche » et jugés exploitables par une vérification à l'aveugle ([outils/consignes_sondages_aveugle.md](outils/consignes_sondages_aveugle.md)), réalisés en 2022 ou après ; médiane des plus récents ; 55-65 % de soutien donne 0, puis un point par tranche de 8 points de pourcentage, de -6 à +3. Les mesures équivalentes (`data/mesures_equivalentes.json`) partagent leurs sondages, donc leur note ; un sondage écarté pour l'une d'elles ne compte pour aucune. Les autres mesures gardent leur note à l'aveugle. Le skill `/maj-sondage` refait une passe de recherche et met ces notes à jour. Un refus applique l'effet inverse, avec un gain de popularité plafonné à +2, sauf si `refus_indicateur` et `refus_valeur` décrivent un effet propre au refus.
 
 Les autres colonnes :
 
@@ -209,5 +212,5 @@ C'est ce que fait `/maj-mesures` à l'étape 3. À la main : on donne à un note
 
 ## État des données
 
-- Les sources vont de 2019 à novembre 2026 : certaines mesures peuvent avoir évolué depuis.
-- Presque toutes les lignes de `impacts_mesures.csv` (380 sur 382) ont une mention `a_revoir`. La notation doit encore être relue par un humain avant d'être utilisée en jeu.
+- Les sources vont de 2019 à décembre 2026 (sites officiels des candidats consultés le 29 décembre 2026) : certaines mesures peuvent avoir évolué depuis.
+- Presque toutes les lignes de `impacts_mesures.csv` (700 sur 703) ont une mention `a_revoir`. La notation doit encore être relue par un humain avant d'être utilisée en jeu.
