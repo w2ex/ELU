@@ -4,7 +4,7 @@
   <path d="M960 0H1020L1200 180V240Z" fill="#fff"/>
   <path d="M1020 0H1080L1200 120V180Z" fill="#ef4135"/>
   <text x="80" y="235" font-size="76" font-weight="bold" fill="#ececef">Moi, président 2027</text>
-  <text x="80" y="315" font-size="34" fill="#a0a0a8">Ferez-vous un bon candidat ?</text>
+  <text x="80" y="315" font-size="34" fill="#a0a0a8">Serez-vous à la hauteur ?</text>
   <!-- Deux cartes, comme sur l'icône -->
   <g stroke="#141518" stroke-width="2.5" transform="translate(693 95) scale(8.6)">
     <rect x="10" y="24" width="21" height="30" rx="4" fill="#a0a0a8" transform="rotate(-16 20.5 39)"/>
